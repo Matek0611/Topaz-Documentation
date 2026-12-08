@@ -7,6 +7,20 @@ tags:
 
 # Functions
 
+Import functions from `Core.Math`. Use the integer forms when the result must stay integral and the floating-point forms for fractional inputs. For example, `Abs` accepts `LongInteger`, while `FAbs` accepts `Double`.
+
+```topaz
+use Core.Math(DegToRad, IsFinite, InRange, EnsureRange);
+
+var Degrees := 120.0;
+PrintLine(InRange(Degrees, 0.0, 90.0));
+var Clamped := EnsureRange(Degrees, 0.0, 90.0);
+PrintLine(Clamped);
+PrintLine(IsFinite(DegToRad(Clamped)));
+```
+
+The output is `false`, `90`, and `true`. Check an input with `InRange` when values outside the bounds should be rejected. Use `EnsureRange` when the nearest boundary is an acceptable replacement. Convert degrees to radians before passing a value to a trigonometric function.
+
 ## Basic Math & Range Utilities
 
 | Function      | Parameters        | Return Type   |           Formula           | Description                                                                  |
@@ -55,7 +69,7 @@ Boolean functions to inspect IEEE 754 floating-point values.
 | `NCK`       | `(n, k): Natural`         | `Double`      | $\binom{n}{k} = \frac{n!}{k!(n-k)!}$ | Binomial coefficient ("$n$ choose $k$").                                                             |
 | `GCD`       | `x: array of LongNatural` | `LongNatural` |  $\operatorname{gcd}(a, b, \dots)$   | Greatest Common Divisor of two or more integers.                                                     |
 | `LCM`       | `x: array of LongNatural` | `LongNatural` |  $\operatorname{lcm}(a, b, \dots)$   | Least Common Multiple of two or more integers.                                                       |
-| `Hypot`     | `(x, y): Double`          | `Double`      |          $\sqrt{x^2 + y^2}$          | Computes the Euclidean distance / hypotenuse without overflow.                                       |
+| `Hypot`     | `(x, y): Double`          | `Double`      |          $\sqrt{x^2 + y^2}$          | Computes the Euclidean length of the vector `(x, y)`. |
 
 ## Special Functions
 

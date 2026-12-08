@@ -6,43 +6,24 @@ tags:
     - Development
 ---
 
+# GUI Events
 
-### Base Events
-
-| Name | Parameters | Description |
-|------|------------|-------------|
-|`Create`|`const Target: GUIComponent`|It is triggered immediately after the target component is created.|
-|`Destroy`|`const Target: GUIComponent`|It is triggered just before the target component is destroyed.|
-|`HitTest`|`const Target: GUIComponent`, `(X, Y): Integer`|Determines and returns what part of the component corresponds to a particular screen coordinate. This can happen, for example, when the cursor moves, when a mouse button is pressed or released.|
-|`CloseQuery`|`const Target: GUIComponent`|Returns a closing action of the target (`0`/`'none'` - do nothing, `1`/`'delete'` - remove component (default behavior), `2`/`'hide'` - hide component).|
-
-### Drawing Events
-
-| Name | Parameters | Description |
-|------|------------|-------------|
-|`Paint`|`const Target: GUIComponent`|Implements a custom handler used to draw the target control.|
-
-### Component Bounds Events
-
-| Name | Parameters | Description |
-|------|------------|-------------|
-
-
-### Mouse Events
-
-| Name | Parameters | Description |
-|------|------------|-------------|
-||||
-
-### Touch Events
-
-| Name | Parameters | Description |
-|------|------------|-------------|
-
-## Example
-
-Sample window with the red surface and custom title.
+Assign an [anonymous event](../../../language-reference/composition-oriented-programming/events.md) to a key in a component's `Events` map. Use the event name defined by that component. The example installs a `click` handler and triggers it programmatically so the result is observable without entering the event loop.
 
 ```topaz
-// todo
+use Core.GUI(Button);
+
+var Count := 0;
+var Trigger := Button();
+Trigger.Events['click'] := ^@VarArgs function(): Boolean;
+  Count += 1;
+  Result := true;
+end;
+
+Trigger.Fire('click');
+PrintLine(Count);
 ```
+
+The output is `1`. `@VarArgs` lets the callback receive arguments supplied by the event source. Do not assume that an application error event and a control click have the same arguments or use the return value in the same way.
+
+Use `try` and `except` inside a callback to recover from expected failures. `Application.Events['error']` can handle errors that reach the application boundary. It is not a substitute for local cleanup in `finally`.

@@ -9,7 +9,7 @@ tags:
 
 ## `Match`
 
-Determines whether the specified regular expression pattern finds a match within the input text.
+Tests whether the pattern matches anywhere in the input. Add `^` and `$` when validating the complete input rather than searching for a substring.
 
 ```topaz
 function Match((APattern, AText): UnicodeString): Boolean;
@@ -22,11 +22,11 @@ function Match((APattern, AText): UnicodeString): Boolean;
 
 ### Returns
 
-Returns `true` if the pattern matches the input text. Otherwise, `false`.
+Returns `true` if the pattern matches. Returns `false` if no match is found or if the pattern cannot compile.
 
 ## `Search`
 
-Searches the input text for all occurrences that match the regular expression pattern and captures their details.
+Searches the input for nonempty matches and captures their details.
 
 ```topaz
 function Search((APattern, AText): UnicodeString): RegExMatches;
@@ -39,7 +39,7 @@ function Search((APattern, AText): UnicodeString): RegExMatches;
 
 ### Returns
 
-A [`RegExMatches`][RegExMatches] structure containing detailed information about all matched substrings and their captured groups.
+A [`RegExMatches`][RegExMatches] array containing a capture map for each reported occurrence. If the pattern cannot compile or produces no results, the array is empty. Do not assume that `Search` enumerates zero-width matches. Test your pattern if adjacent matches matter, as the current search implementation advances past the end position before searching again.
 
 ## `Replace`
 
@@ -57,17 +57,17 @@ function Replace(
 1. `APattern` - the regular expression pattern to match.
 2. `AText` - the input string in which to perform the replacement.
 3. `AReplacement` - the replacement string to substitute for each match.
-4. *Optional* `ACount` - the maximum number of replacements to make. If set to a value less than 1 (default), all occurrences of the pattern are replaced.
+4. *Optional* `ACount` - leave this at `0` to replace throughout the input. A value of `1` replaces only the first match. The current implementation also stops after the first replacement for larger positive values, so do not use them to request an exact replacement count.
 
 ### Returns
 
-A new `UnicodeString` with the specified pattern occurrences replaced by the substitution string.
+A new `UnicodeString` with the replacements applied. A pattern that cannot compile returns an empty string. Use `$&` or `$0` in a replacement to insert the whole match, `$1` and higher numbers for indexed captures, `${name}` for a named capture, and `$$` for a literal dollar sign. Use an ordinary string for `${name}` so Topaz does not interpret it as string interpolation.
 
 ## Examples
 
 The following example demonstrates how to validate, extract, and reformat dates using the functions mentioned above:
 
-### 1. Validate if a string contains an ISO date (YYYY-MM-DD)
+### 1. Detect text shaped like an ISO date
 
 Code:
 
@@ -85,37 +85,29 @@ Output:
 true
 ```
 
+The pattern checks the shape only. It does not verify that the month and day form a valid calendar date.
+
 ### 2. Extract matches and named groups (year, month, day)
 
 Code:
 
 ```topaz linenums="1"
-PrintLine(
-  Core.RegEx.Search(
-    '(?<year>\d{4})-(?<month>\d{2})-(?<day>\d{2})', 
-    'Today is 2026-08-02, next week is 2026-08-09.'
-  )
-); 
+var Dates := Core.RegEx.Search(
+  '(?<year>\d{4})-(?<month>\d{2})-(?<day>\d{2})',
+  'Today is 2026-08-02, next week is 2026-08-09.'
+);
+for var DateMatch in Dates do
+  PrintLine(DateMatch['day'], '/', DateMatch['month'], '/', DateMatch['year']);
 ```
 
 Output:
 
 ```
-[
-  #[
-    `1`: `2026-08-02`, 
-    `year`: `2026`, 
-    `day`: `02`, 
-    `month`: `08`
-  ], 
-  #[
-    `year`: `2026`, 
-    `day`: `09`, 
-    `month`: `08`,
-    `2`: `2026-08-09`
-  ]
-]
+02/08/2026
+09/08/2026
 ```
+
+The pattern requires all three captures. For optional captures, check whether the key exists before reading it. See [Auxiliary Types](types.md) for the keys used by `Search`.
 
 ### 3. Reformat ISO dates (YYYY-MM-DD) to European format (DD/MM/YYYY)
 

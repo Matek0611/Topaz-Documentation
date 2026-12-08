@@ -9,6 +9,17 @@ tags:
 
 # Constants
 
+`Core.Math` exports these constants as `Double` values. Import the names you need and use the associated predicates for nonfinite values. In particular, use `IsNaN` to check for NaN rather than comparing a value with `NaN`.
+
+```topaz
+use Core.Math(PI, TAU, NaN, IsNaN);
+
+PrintLine(TAU = 2 * PI);
+PrintLine(IsNaN(NaN));
+```
+
+Both lines print `true`. The constants are stored at `Double` precision, even when a formula in this reference specifies the exact mathematical value.
+
 ## `PI`
 
 The mathematical constant $\pi=3.14159...$, to available precision. It is the ratio of a circle's circumference to its diameter. 

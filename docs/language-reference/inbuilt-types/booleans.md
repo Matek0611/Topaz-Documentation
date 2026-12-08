@@ -5,6 +5,8 @@ tags:
     - Language Reference
 ---
 
+# Booleans
+
 ## `Boolean`
 
 | Property | Value             |
@@ -12,8 +14,7 @@ tags:
 | Size     | 1 byte (8 bits)   |
 | Values   | `false` or `true` |
 
-The simple type `Boolean` is a logical data type. Its value can be assigned to many data types. 
-For instance, `true` equals `1`, `0` equals `false`, and `Boolean(-5)` equals `true`.
+`Boolean` is the logical type. Numeric conversion treats zero as `false` and nonzero values as `true`, so `Boolean(-5)` is `true`.
 
 ## Literals
 
@@ -25,7 +26,26 @@ const Truth := true; // inferred as boolean
 
 ## Logical operations and conversions
 
-All comparison operations result in logical values.
+Built-in comparisons produce Boolean values. For Boolean operands, `and` and `or` short-circuit. The `xor` operator evaluates both operands.
 
-[See comparison operators :material-arrow-top-right:](/language-reference/operations/comparison/){ .md-button }
+### Convert quantities to decisions
+
+Use a comparison when a specific condition matters. Converting a count with `Boolean` tests whether it is nonzero, not whether it is positive.
+
+```topaz
+var Adjustment := -5;
+PrintLine(Boolean(Adjustment));
+PrintLine(Adjustment > 0);
+```
+
+The first line is `true` because the value is nonzero. The second is `false` because the value is negative.
+
+See [Logical](../operations/logical.md) and [Comparison](../operations/comparison.md).
+
+## Syntax
+
+```bnf
+<Boolean Literal> ::= "true" | "false"
+<Boolean Declaration> ::= "var" <Identifier> ":" "Boolean" [":=" <Boolean Literal> | <Expression>] ";"
+```
 

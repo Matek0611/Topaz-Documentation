@@ -7,6 +7,8 @@ tags:
 
 # Standard Input/Output Utilities
 
+These global functions require no import. `Print` and `PrintLine` display each argument in order without automatically adding spaces between arguments. Include separators explicitly or pass a formatted string.
+
 ## `Print`
 Outputs one or more values to the standard output stream without appending a newline character.
 
@@ -17,7 +19,7 @@ function Print();
 
 ### Parameters
 
-One or more expressions or values of any type to display.
+Values to display in order. Call `PrintLine()` without arguments to print a blank line.
 
 ### Returns
 
@@ -70,4 +72,19 @@ None.
 
 ### Returns
 
-Returns the captured line of input as a Unicode string.
+Returns the captured line as a `UnicodeString`.
+
+## Prompt and read a line
+
+Use `Print` for a prompt that should remain on the same line. Use `ScanLine` for a response that can contain spaces. Use `Scan` only when a single character is appropriate.
+
+```topaz
+Print('Display name: ');
+var DisplayName := ScanLine();
+if DisplayName = '' then
+  PrintLine('No name entered.')
+else
+  PrintLine('Hello, ', DisplayName);
+```
+
+With `Ada Lovelace` as input, the response is `Hello, Ada Lovelace`. In an embedded interpreter, the host can supply input and receive output through [callbacks](../../extending-and-embedding.md).
