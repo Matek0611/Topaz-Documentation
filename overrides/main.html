@@ -7,6 +7,11 @@
     <p class="admonition-title">Planned Feature</p>
     <p>This feature is currently planned for a future update and is not yet available.</p>
 </div>
+{% elif "Experimental" in page.meta.tags %}
+<div class="admonition warning">
+    <p class="admonition-title">Experimental</p>
+    <p>This feature is available for testing. Its API or behavior may change.</p>
+</div>
 {% elif "Development" in page.meta.tags %}
 <div class="admonition warning">
     <p class="admonition-title">Under Development</p>

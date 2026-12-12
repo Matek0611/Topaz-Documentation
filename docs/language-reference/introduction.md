@@ -20,11 +20,11 @@ function Greet(Name: String): String;
   Result := Upper(Name);
 end;
 
-var Greeting := Greet('topaz');
+var Greeting := Greet('zofia');
 PrintLine(Greeting);
 ```
 
-`use Core.Text(Upper)` imports only `Upper`. `Greet` accepts a `String` and returns a `String`, and the call to `PrintLine` displays `TOPAZ`. Assigning `Result` sets the value the caller receives when the function finishes.
+`use Core.Text(Upper)` imports only `Upper`. `Greet` accepts a `String` and returns a `String`, and the call to `PrintLine` displays `ZOFIA`. Assigning `Result` sets the value the caller receives when the function finishes.
 
 ## Choose how to declare a value
 
@@ -63,7 +63,17 @@ The three totals are `2.5`, `5`, and `7.5`. If you require a display format with
 
 ## Where to go next
 
-The examples target the Topaz 2026.1 interpreter. Start with [source files](lexical-structure/source-files.md) and [compound statements](lexical-structure/compound-statements.md) for program structure, or see [functions](composition-oriented-programming/functions.md) and [components](composition-oriented-programming/components.md) for reusable code. Package APIs are documented in the [standard library](../standard-library/index.md).
+The examples target the Topaz 2026.1 interpreter. Use this map to find the rules for the part of the language you are working with.
+
+| Task | Reference |
+|---|---|
+| Understand bytecode, native compilation, and CPU targets | [How Topaz Works](how-topaz-works.md) |
+| Call native libraries or embed Topaz in a host application | [Extending and embedding](extending-and-embedding.md) |
+| Organize code into scripts and modules | [Source Files](lexical-structure/source-files.md), [Preprocessor Directives](lexical-structure/preprocessor.md) |
+| Choose a representation | [Strings](inbuilt-types/strings.md), [Arrays](inbuilt-types/arrays.md), [Maps](inbuilt-types/maps.md), [Records](inbuilt-types/records.md) |
+| Branch, iterate, or handle failures | [Compound Statements](lexical-structure/compound-statements.md), [Exceptions and Cleanup](lexical-structure/exceptions.md) |
+| Declare reusable APIs | [Functions](composition-oriented-programming/functions.md), [Components](composition-oriented-programming/components.md), [Properties](composition-oriented-programming/properties.md), [Features](composition-oriented-programming/features.md) |
+| Call built-in APIs or load a package | [Standard Library](../standard-library/index.md) |
 
 ## Syntax
 

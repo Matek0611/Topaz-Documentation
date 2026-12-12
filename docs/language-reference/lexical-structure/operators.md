@@ -42,10 +42,10 @@ The following operator spellings are recognized by the lexer.
 | Token | Meaning |
 |---|---|
 | `.` | Member access |
-| `..` | Range |
+| `..` | [Counted-loop bounds or a range type](../inbuilt-types/ranges.md) |
 | `=>` | Starts the expression body of an anonymous event |
-| `?` | Marks an expression for nil-conditional handling. It does not suppress missing-member errors. |
-| `??` | Nil coalescing |
+| `?` | [Parsed nil-condition marker](../operations/nil-operators.md#parsed-marker-not-safe-navigation). The current bytecode interpreter does not implement safe navigation. |
+| `??` | [Nil coalescing](../operations/nil-operators.md) |
 | `@` | Attribute application |
 | `^` | Starts an anonymous event expression |
 | `in` | Collection membership |

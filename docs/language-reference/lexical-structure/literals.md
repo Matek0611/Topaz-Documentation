@@ -53,7 +53,7 @@ var Quote := "It's";
 Enhanced strings use double quotes and support `${...}` interpolation:
 
 ```topaz
-var Name := 'Topaz';
+var Name := 'Jan';
 var Greeting := "Hello, ${Name}!";
 ```
 

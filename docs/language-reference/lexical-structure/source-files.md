@@ -46,6 +46,30 @@ PrintLine(Heading);
 
 The alias is local to the importing code. The source module still exports the original name `Upper`.
 
+### Load a module beside your script
+
+Save these files in the same directory. Run `main.tpz`, not the module file.
+
+=== "LabelTools.tpz"
+
+    ```topaz
+    module LabelTools;
+
+    function LabelFor(Id: String): String;
+      Result := 'Item ' + Id;
+    end;
+    ```
+
+=== "main.tpz"
+
+    ```topaz
+    use module LabelTools(LabelFor);
+
+    PrintLine(LabelFor('42'));
+    ```
+
+The output is `Item 42`. Use `use module LabelTools(LabelFor) in 'helpers'` if you move the module under `helpers`. If a relative `in` directory exists under the process working directory, it takes precedence over a directory of the same name beside the importing file. Keep module file names aligned with their declarations and check both locations when an import resolves unexpectedly.
+
 ## Compilation units
 
 Topaz supports script-style top-level statements as well as declarations. Top-level statements run as the script's entry point. Put imports and definitions before the code that uses them to make dependencies clear.
@@ -63,7 +87,7 @@ PrintLine(0);
 |end|
 ```
 
-The example prints `3`. The inactive branch is omitted before normal parsing. Use a regular `if` statement instead when the decision depends on a value determined while the script runs.
+The example prints `3`. The inactive branch is omitted before normal parsing. See [Preprocessor Directives](preprocessor.md) for parameterized macros, platform checks, and diagnostics.
 
 ## Syntax
 

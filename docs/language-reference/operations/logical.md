@@ -18,12 +18,7 @@ var D := true xor false;
 
 With a Boolean left operand, `false and Right` and `true or Right` do not evaluate `Right`. `xor` evaluates both operands and is true when exactly one is true. The same spellings perform [bitwise operations](bitwise.md) on integers.
 
-`Left ?? Right` is nil coalescing. If `Left` is not nil, the expression returns it without evaluating `Right`. Otherwise it evaluates and returns `Right`. It does not catch errors from evaluating `Left`.
-
-```topaz
-var Preferred := nil;
-PrintLine(Preferred ?? 'default');
-```
+For nil coalescing and the separate `?` syntax, see [Nil Operators](nil-operators.md).
 
 ## Guard a lookup with short-circuit evaluation
 

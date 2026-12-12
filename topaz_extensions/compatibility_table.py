@@ -1,5 +1,4 @@
 import json
-from html import escape
 import uuid
 from markdown.extensions import Extension
 from markdown.blockprocessors import BlockProcessor
@@ -7,7 +6,7 @@ from xml.etree import ElementTree as etree
 import topaz_extensions.icons as icons
 
 '''
-Format:
+Format (version and timeline are optional popup details):
 :::compatibility
 {
     "Windows": [
@@ -21,6 +20,14 @@ Format:
 '''
 
 class CompatibilityBlockProcessor(BlockProcessor):
+    @staticmethod
+    def append_icon(parent, markup):
+        namespace = 'http://www.w3.org/2000/svg'
+        icon = etree.fromstring(markup.replace(f' xmlns="{namespace}"', '', 1))
+        icon.set('xmlns', namespace)
+        icon.set('aria-hidden', 'true')
+        parent.append(icon)
+
     def test(self, parent, block):
         return block.strip().startswith(':::compatibility')
     
@@ -50,32 +57,55 @@ class CompatibilityBlockProcessor(BlockProcessor):
 
         return '\n'.join(json_lines)
     
-    def generate_compat_item(self, global_parent, parent, feature, system, icon, title, add_more, color_class):
+    def generate_compat_item(self, global_parent, parent, feature, system, icon, status, color_class, details):
         parent.set('class', color_class)
         compat_item = etree.SubElement(parent, 'div', {'class': 'compat-table-item'})
-        
-        etree.SubElement(compat_item, 'span').text = icon
 
-        if title:
-            etree.SubElement(compat_item, 'span').text = title
-        if add_more:
-            id = f'dg{uuid.uuid1().hex}'
-            dialog = etree.SubElement(global_parent, 'dialog', {'id': id, 'class': 'compat-dialog'})
-            top_bar = etree.SubElement(dialog, 'div', {'class': 'compat-dialog-topbar'})
+        status_icon = etree.SubElement(compat_item, 'span', {
+            'class': 'compat-status-icon', 'role': 'img', 'aria-label': status
+        })
+        self.append_icon(status_icon, icon)
+        version = details.get('version')
+        timeline = details.get('timeline')
+        if not version and not timeline:
+            return
 
-            if feature and system:
-                etree.SubElement(top_bar, 'h1', {'title': f'{feature} ({system})'}).text = f'{feature} (<em>{system}</em>)'
+        dialog_id = f'dg{uuid.uuid4().hex}'
+        title_id = f'{dialog_id}-title'
+        title = f'{feature} ({system})'
+        dialog = etree.SubElement(global_parent, 'dialog', {
+            'id': dialog_id, 'class': 'compat-dialog', 'aria-labelledby': title_id
+        })
+        top_bar = etree.SubElement(dialog, 'div', {'class': 'compat-dialog-topbar'})
+        etree.SubElement(top_bar, 'div', {'id': title_id, 'class': 'compat-dialog-title'}).text = title
 
-            etree.SubElement(top_bar, 'form', {'method': 'dialog'}).text = '<button class="dialog-close">&times;</button>'
+        close_form = etree.SubElement(top_bar, 'form', {'method': 'dialog'})
+        etree.SubElement(close_form, 'button', {
+            'class': 'dialog-close', 'type': 'submit', 'aria-label': 'Close details'
+        }).text = '\u00d7'
 
-            timeline_dl = etree.SubElement(etree.SubElement(dialog, 'div'), 'dl')
-            for part in add_more:
+        if version:
+            etree.SubElement(dialog, 'p').text = version
+        if timeline:
+            timeline_dl = etree.SubElement(dialog, 'dl')
+            for supported, note, date in timeline:
                 tdt = etree.SubElement(timeline_dl, 'dt', {'class': 'compat-table-dt'})
-                etree.SubElement(tdt, 'div').text = icons.ICON_DISC if part[0] else icons.ICON_SEMI_DISC
-                etree.SubElement(tdt, 'span').text = (f'<strong>{part[2]}</strong><br>' if part[2] else '') + part[1]
+                self.append_icon(etree.SubElement(tdt, 'div'), icons.ICON_DISC if supported else icons.ICON_SEMI_DISC)
+                entry = etree.SubElement(tdt, 'span')
+                if date:
+                    etree.SubElement(entry, 'strong').text = date
+                    etree.SubElement(entry, 'br').tail = note
+                else:
+                    entry.text = note
 
-            morebtn = etree.SubElement(compat_item, 'span', {'style': 'color: #555; cursor: pointer;', 'onclick': f'document.getElementById("{id}").showModal()'})
-            morebtn.text = icons.ICON_DOTS
+        more_button = etree.SubElement(compat_item, 'button', {
+            'class': 'compat-details-button',
+            'type': 'button',
+            'aria-label': f'Compatibility details for {title}',
+            'aria-haspopup': 'dialog',
+            'onclick': f'document.getElementById("{dialog_id}").showModal()'
+        })
+        self.append_icon(more_button, icons.ICON_DOTS)
     
     def generate_table(self, parent, data):
         global_parent = etree.SubElement(parent, 'div')
@@ -99,6 +129,14 @@ class CompatibilityBlockProcessor(BlockProcessor):
             for feature in {f["feature"] for features in data.values() for f in features}
         }
 
+        statuses = {
+            'full': (icons.ICON_FULL_COMPATIBILITY, 'Full support', 'compat-supported'),
+            'partial': (icons.ICON_PARTIAL_COMPATIBILITY, 'Partial support', 'compat-partial-support'),
+            'deprecated': (icons.ICON_DEPRECATED, 'Deprecated', 'compat-deprecated'),
+            'experimental': (icons.ICON_EXPERIMENTAL, 'Experimental', 'compat-experimental'),
+            'no': (icons.ICON_NO_COMPATIBILITY, 'No support', 'compat-no-support'),
+        }
+
         for fname, fvalue in fresult.items():
             trbody = etree.SubElement(tbody, 'tr')
             tdinfo = etree.SubElement(trbody, 'td')
@@ -107,23 +145,9 @@ class CompatibilityBlockProcessor(BlockProcessor):
             for system in data.keys():
                 tdinfo = etree.SubElement(trbody, 'td')
 
-                if system not in fvalue.keys():
-                    self.generate_compat_item(global_parent, tdinfo, fname, system, icons.ICON_NO_COMPATIBILITY, 'No', False, 'compat-no-support')
-                    continue
-
-                fivalue = fvalue[system]
-
-                match fivalue.get('support', ''):
-                    case 'full': 
-                        self.generate_compat_item(global_parent, tdinfo, fname, system, icons.ICON_FULL_COMPATIBILITY, fivalue.get('version', 'Yes'), fivalue.get('timeline', ''), 'compat-supported')
-                    case 'partial':
-                        self.generate_compat_item(global_parent, tdinfo, fname, system, icons.ICON_PARTIAL_COMPATIBILITY, fivalue.get('version', 'Partial'), fivalue.get('timeline', ''), 'compat-partial-support')
-                    case 'deprecated':
-                        self.generate_compat_item(global_parent, tdinfo, fname, system, icons.ICON_DEPRECATED, fivalue.get('version', 'Obsolete'), fivalue.get('timeline', ''), 'compat-deprecated')
-                    case 'experimental':
-                        self.generate_compat_item(global_parent, tdinfo, fname, system, icons.ICON_EXPERIMENTAL, fivalue.get('version', 'New'), fivalue.get('timeline', ''), 'compat-experimental')
-                    case _:
-                        self.generate_compat_item(global_parent, tdinfo, fname, system, icons.ICON_NO_COMPATIBILITY, fivalue.get('version', 'No'), fivalue.get('timeline', ''), 'compat-no-support')
+                details = fvalue.get(system, {})
+                icon, status, color_class = statuses.get(details.get('support'), statuses['no'])
+                self.generate_compat_item(global_parent, tdinfo, fname, system, icon, status, color_class, details)
     
     def generate_legend(self, element: etree.Element):
         container = etree.SubElement(element, 'div', {'class': 'compat-table-legend'})
@@ -138,7 +162,7 @@ class CompatibilityBlockProcessor(BlockProcessor):
 
         for item in items:
             citem = etree.SubElement(container, 'div', {'class': 'compat-table-legend-item'})
-            etree.SubElement(citem, 'div', {'class': 'compat-table-icon'}).text = item[0]
+            self.append_icon(etree.SubElement(citem, 'div', {'class': 'compat-table-icon'}), item[0])
             etree.SubElement(citem, 'span').text = item[1]
 
     def run(self, parent, blocks):

@@ -7,13 +7,6 @@ tags:
 
 # Booleans
 
-## `Boolean`
-
-| Property | Value             |
-|----------|-------------------|
-| Size     | 1 byte (8 bits)   |
-| Values   | `false` or `true` |
-
 `Boolean` is the logical type. Numeric conversion treats zero as `false` and nonzero values as `true`, so `Boolean(-5)` is `true`.
 
 ## Literals

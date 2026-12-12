@@ -10,7 +10,7 @@ tags:
 Maps associate keys with values. Map literals use `#[Key: Value]`:
 
 ```topaz
-var Options := #['Name': 'Topaz', 'Count': 3];
+var Options := #['City': 'Siedlce', 'Count': 3];
 var Count := Options['Count'];
 ```
 
@@ -18,7 +18,7 @@ A map type is declared as `map of (KeyType, ValueType)`:
 
 ```topaz
 var Scores: map of (String, Integer);
-Scores['Ada'] := 100;
+Scores['Jan Kowalski'] := 100;
 ```
 
 Map values may be read and assigned with square-bracket indexing. Use `Key in Map` to test for a key before looking it up: indexing a missing key raises an error, and `??` does not catch it. String keys are case-sensitive. A map literal constructs a `map of (Auto, Auto)`. For a map with explicit key and value types, declare it first and add entries by key.

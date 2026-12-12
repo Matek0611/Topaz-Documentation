@@ -86,6 +86,8 @@ end;
 
 Put recovery in `except` and unconditional cleanup in `finally`. If no typed handler matches, cleanup still runs before the exception propagates. A typed handler takes one statement, so wrap multiple recovery statements in `begin` and `end`.
 
+See [Exceptions and Cleanup](exceptions.md) for rethrowing an exception and returning through `finally`.
+
 ## Syntax
 
 ```bnf

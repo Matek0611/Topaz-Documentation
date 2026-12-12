@@ -11,7 +11,7 @@ Arrays are dynamically sized collection values with a declared element type:
 
 ```topaz
 var Numbers: array of Integer := [1, 2, 3];
-var Names: array of String := ['Ada', 'Grace'];
+var Names: array of String := ['Jan', 'Zofia'];
 ```
 
 A user type may alias an array:
@@ -50,6 +50,8 @@ PrintLine(Arrivals.Size());
 ```
 
 The results are `30`, `10`, and `3`. Use `Size()` before accessing the last element when the array might be empty. If entries need stable names rather than positional indexes, use a [map](maps.md).
+
+Array methods such as `Filter()` run immediately. Call `Items.Stream()` first to defer work until a terminal operation like `ToArray()` or `Count()`. The stream is single-use, but the array remains available. See [Start a stream from an existing array](../../standard-library/core-library/data-and-collections/sequences.md#start-a-stream-from-an-existing-array) for a complete example.
 
 ## Syntax
 

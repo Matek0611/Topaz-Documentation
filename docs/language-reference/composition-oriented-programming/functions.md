@@ -39,6 +39,31 @@ PrintLine(Count);
 
 Functions can be nested or overloaded by parameter type. Prefer fixed parameters when the caller must pass a known set of values. Supply a default when a parameter has an ordinary value that the caller may override. For example, `Twice(6)` returns `12`, while `Twice(6, 3)` returns `18`.
 
+## Parameters and return values
+
+| Declaration | What the caller provides | What the function can do |
+|---|---|---|
+| `Value: Integer` | An integer expression | Assignments to the scalar parameter do not reassign the caller's variable. |
+| `ref Value: Integer` | A writable compatible value with `ref` at the call site | Read and update the caller's storage. A literal cannot supply writable storage. |
+| `Scale: Integer := 2` | An argument or no argument at that position | Uses `2` when the caller leaves the argument out. |
+| `): Integer` | Nothing additional | Return an integer using `Result` or `exit Expression`. |
+
+### Choose between `Result` and `exit`
+
+```topaz
+function RateFor(Quantity: Integer): Integer;
+  if Quantity <= 0 then
+    exit 0;
+  Result := 10;
+  if Quantity >= 5 then
+    Result := 8;
+end;
+
+PrintLine(RateFor(0), ' ', RateFor(2), ' ', RateFor(5));
+```
+
+The output is `0 10 8`. `exit 0` returns immediately. The first assignment to `Result` does not return, so the bulk rate can replace it.
+
 ### Accept an open set of arguments
 
 `@VarArgs` exposes positional arguments as the zero-indexed `VarArgs` array. `@MapArgs` exposes named arguments in `MapArgs`. Write `Label: Value` at the call site and use the uppercase key inside the function. A function can accept both kinds of arguments.

@@ -9,7 +9,7 @@ hide:
 
 ## Releases
 
-Get the Topaz interpreter for your operating system. Currently, x64 and aarch64 platforms are supported.
+Get the Topaz interpreter for your operating system and CPU architecture. The supported architectures are x64 and ARM64 (AArch64). See [CPU architecture and portability](language-reference/how-topaz-works.md#cpu-architecture-and-portability) for how the interpreter build affects native execution.
 
 [Latest release :material-arrow-top-right:](https://github.com/Matek0611/Topaz-Interpreter/releases){ .md-button }
 

@@ -27,10 +27,14 @@ type ConsoleGreeter = component(Greeter)
 end;
 
 var Greeting := ConsoleGreeter.New();
-PrintLine(Greeting.Greet('Topaz'));
+PrintLine(Greeting.Greet('Jan'));
 ```
 
 `ConsoleGreeter` supplies the `Prefix` required by `Greeter`. A different component can use the same feature and supply a different prefix without changing the method.
+
+## Define a reusable property
+
+Features can declare read-only, write-only, and read-write [properties](properties.md#feature-properties). As with methods, the accessors run on the component instance. Use a feature property when several components share the same meaning and validation rules for a value. A `use` field declares a dependency of that behavior, not a public property or an allocation.
 
 ## Resolve a shared member name
 
@@ -63,6 +67,35 @@ PrintLine(Report.DescribeBoth());
 ```
 
 The public `Describe` call prints `compact`. The explicit calls in `DescribeBoth` print `compact / detailed`.
+
+## Resolve a shared property name
+
+```topaz
+type of
+  RawSize = feature
+    use Stored: Integer;
+    property Size: Integer get Self.Stored set Self.Stored := value;
+    property Raw: Integer get Self.Stored;
+  end;
+
+  PaddedSize = feature
+    use Stored: Integer;
+    property Size: Integer get Self.Stored + 1 set Self.Stored := value - 1;
+  end;
+
+  Tile = component(RawSize, PaddedSize)
+    private var Stored: Integer;
+    via PaddedSize.Size;
+  end;
+end;
+
+var Item := Tile();
+Item.Size := 10;
+PrintLine(Item.Size);
+PrintLine(Item.Raw);
+```
+
+The output is `10` followed by `9`. `via PaddedSize.Size` selects the padded setter and getter as a pair. The read-only `Raw` property still comes from `RawSize` and reads the same backing field.
 
 ## Syntax
 

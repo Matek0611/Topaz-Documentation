@@ -36,6 +36,16 @@ PrintLine(C.Value);
 
 The counter example prints `11`. Creating another counter constructs a separate instance with its own `Value`.
 
+## Component member reference
+
+| Member | Declare it to | How callers use it |
+|---|---|---|
+| Field | Keep state on an instance | Read a public field with dot syntax. Hide fields that enforce invariants behind properties or methods. |
+| Method | Perform an operation on an instance | Call it as `Instance.Method(Arguments)`. The instance is available as `Self` in the body. |
+| Property | Expose a value with controlled reads or writes | Use field-like syntax. The getter or setter runs when the property is accessed. |
+| Constructor | Set up a new instance | Call the type or one of its named constructors. |
+| Feature | Reuse behavior while supplying component-specific state | Compose the feature in the type declaration and provide the members it requires. |
+
 ## Separate internal state from the public interface
 
 Access members with dot syntax. `Self` refers to the current instance. Use a `private` field when callers should not be able to modify the stored value directly. Expose a read-only property for inspection and a method for any change that needs validation. See [Properties](properties.md) for an example that validates writes.
@@ -60,7 +70,7 @@ var Worker := Service.New();
 PrintLine(Worker.Label);
 ```
 
-`Worker.Label` returns `worker`. The `Named` feature defines how to obtain the label, but `Service` supplies and owns the `Name` field. Callers do not need access to that field to read the label.
+`Worker.Label` returns `worker`. The `Named` feature declares the property, and `Service` supplies and owns the `Name` field used by its getter. Callers do not need access to that field to read the label. See [Feature properties](properties.md#feature-properties) for a read-write example and the rules for choosing between properties with the same name.
 
 ## Syntax
 

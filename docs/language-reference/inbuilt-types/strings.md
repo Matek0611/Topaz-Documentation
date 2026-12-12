@@ -51,11 +51,11 @@ function DisplayName(First: String, Last: String): String;
   exit "${First} ${Last}";
 end;
 
-var Heading: UnicodeString := DisplayName('Ada', 'Lovelace');
+var Heading: UnicodeString := DisplayName('Zofia', 'Wiśniewska');
 PrintLine(Heading);
 ```
 
-The function prints `Ada Lovelace`. There is no conversion step between `String` and `UnicodeString` because they name the same representation. When a native function expects a `CString` or `CWideString`, check its actual encoding and lifetime requirements. A pointer to terminated native text is not a managed Topaz string value.
+The function prints `Zofia Wiśniewska`. There is no conversion step between `String` and `UnicodeString` because they name the same representation. When a native function expects a `CString` or `CWideString`, check its actual encoding and lifetime requirements. A pointer to terminated native text is not a managed Topaz string value.
 
 ## Syntax
 

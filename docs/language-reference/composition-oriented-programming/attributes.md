@@ -47,6 +47,8 @@ PrintLine(DocumentTitle());
 
 Calling `DocumentTitle` still returns `Release notes`. A custom attribute does not change how a function is called. Read custom metadata through `Core.Reflection`. In contrast, built-in attributes such as `@Async`, `@VarArgs`, and `@MapArgs` change how the interpreter exposes or invokes the declaration.
 
+For the built-in `@Kernel` attribute, see [GPU Computing](../../standard-library/core-library/math-and-computing/gpu.md#execute-a-kernel) for supported function signatures, threadgroup sizes, and dispatch examples.
+
 ## Syntax
 
 ```bnf

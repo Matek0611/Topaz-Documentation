@@ -1,9 +1,9 @@
 ---
+icon: material/window-maximize
 tags:
     - Standard Library
     - Core Library
     - GUI
-    - Development
 ---
 
 # Graphical User Interface
@@ -14,10 +14,17 @@ tags:
 |---|---|
 | Start the event loop and own the application lifetime | [Application](application.md) |
 | Configure a top-level window | [Window](window.md) |
+| Handle high-DPI displays and monitor changes | [Display scaling (DPI)](window.md#display-scaling-dpi) |
 | Build an interface from containers and controls | [Components](components.md) |
+| Arrange and resize controls using block, flex, or grid | [Layout](components.md#lay-out-children) |
+| Show, hide, or style scrollbars | [Scrollbars](components.md#scrollbars) |
+| Share commands between buttons, menus, and toolbars | [Actions and Menus](actions-and-menus.md) |
+| Draw on an image or implement a custom control | [Graphics and Custom Drawing](drawing.md) |
 | Respond to interaction | [Events](events.md) |
 | Choose built-in or bundled controls | [System components](system-components.md) |
 | Ask the user to choose files, fonts, or actions | [Native dialogs](dialogs.md) |
+| Add a tray icon, attach a menu, or send a Windows tray balloon | [Tray Icons](tray-icons.md) |
+| Display a notification with actions, input, or progress | [Crystal.Toasts](../../preinstalled-packages/crystal/toasts.md) |
 
 :::compatibility
 {
@@ -28,4 +35,6 @@ tags:
 :::
 
 The table identifies the backend present in source rather than promising identical visuals or feature coverage. Test layout, input, and window behavior on each desktop you ship to.
+
+For styled controls, component-based editors, docking, and ribbons, see the [Crystal component reference](../../preinstalled-packages/crystal/index.md). A built-in `Button` and a `CrystalButton` are different types. In particular, native controls typically use `Events['click']`, while many Crystal components expose an argument-free `OnClick` property.
 

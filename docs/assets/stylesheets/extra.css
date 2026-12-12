@@ -193,10 +193,36 @@ details[open]::details-content {
 
 .compat-table-item {
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    font-size: 0.6rem;
+    gap: 0.35rem;
+}
+
+.compat-status-icon,
+.compat-details-button {
+    flex-shrink: 0;
+}
+
+.compat-status-icon svg,
+.compat-details-button svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    max-width: none;
+}
+
+.compat-details-button {
+    display: inline-grid;
+    place-items: center;
+    min-width: 24px;
+    min-height: 24px;
+    color: var(--md-default-fg-color);
+    cursor: pointer;
+}
+
+.compat-details-button:focus-visible {
+    outline: 2px solid currentColor;
+    border-radius: 0.2rem;
 }
 
 .compat-table-legend {
@@ -260,22 +286,23 @@ details[open]::details-content {
     position: sticky;
     background: linear-gradient(to bottom, var(--md-primary-bg-color) 75%, transparent);
     z-index: 99;
-    height: 80px;
+    min-height: 80px;
+    padding-block: 0.75rem;
     display: flex;
     align-items: center;
     gap: 0.5rem;
     justify-content: space-between;
 }
 
-.compat-dialog-topbar h1 {
-    margin: 0;
-    padding: 0;
+.compat-dialog-title {
     font-size: 1.15rem;
     font-weight: 400;
-    max-width: 90%;
-    text-overflow: ellipsis;
-    overflow: hidden;
-    white-space: nowrap;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.compat-dialog-topbar form {
+    flex-shrink: 0;
 }
 
 .compat-dialog dl {
@@ -665,4 +692,52 @@ svg.railroad-diagram g.non-terminal rect {
     stroke-width: 2;
     stroke: var(--bnf-nonterminal-border);
     fill: var(--bnf-nonterminal-bg);
+}
+/* Screenshots of running examples */
+.md-typeset img.screenshot {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.4rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+.md-typeset .screenshot-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.md-typeset .screenshot-row img.screenshot {
+  max-width: calc(50% - 0.5rem);
+}
+
+/* Screenshots inside content tabs (home page) */
+.md-typeset .tabbed-block > p:has(> img.screenshot),
+.md-typeset .tabbed-block > p:has(> a > img.screenshot) {
+  margin: 1.5rem 0 0.5rem;
+  text-align: center;
+}
+.md-typeset .tabbed-block img.screenshot {
+  display: inline-block;
+  max-width: min(100%, 580px);
+}
+
+/* IDE screenshot inside the standard .window frame (keeps the title bar) */
+.window.window-tui {
+  max-width: 800px;
+  height: auto !important;
+}
+.window.window-tui .body {
+  padding: 0;
+  min-height: 0;
+  max-height: none;
+  line-height: normal;
+  overflow: hidden;
+  background: #fff;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+.window.window-tui .body img {
+  display: block;
+  width: 100%;
+  height: auto;
 }

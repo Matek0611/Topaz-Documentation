@@ -29,6 +29,19 @@ else
 
 Use `Accepted` to decide whether to use the selected value. On dismissal, read `Status` if you need to distinguish different outcomes. A bad option or unavailable native operation can instead raise an exception. `Print` collects settings but does not print the document. `Authenticate` delegates to the operating system and does not collect an application password.
 
+## Options by dialog family
+
+| Family | Input options | Result fields |
+|---|---|---|
+| File and folder | `Path` supplies an initial location. `Filter` groups labels and patterns in pairs such as `Topaz source\|*.tpz`. Use `Multiple: true` for a multi-selection open dialog and `DefaultExtension` for save dialogs. | `Path` is the first result or an empty string. `Paths` is the full array. Opening and saving remain the caller's responsibility. |
+| Color and font | Supply `Color` as a packed color value or initialize the font from `FontName`, `FontSize`, `Bold`, and `Italic`. | Read the matching fields from the accepted result. Assigning a result to a control or canvas is a separate step. |
+| Task | `Text` and `Detail` explain the decision. Pass an array of labels in `Buttons` and zero-based indexes in `DefaultButton` and `CancelButton`. | `Button` identifies the choice. Check `Accepted` before treating the selection as confirmation. |
+| Print | `Copies`, `FromPage`, and `ToPage` provide initial numeric settings. | `Printer`, `Copies`, `FromPage`, and `ToPage` report the selected settings. |
+
+Use `Owner` when a dialog must be associated with an existing window. `OwnerParent: true` uses the owner's parent instead and requires an `Owner`. Do not pass an already disposed window. Option names are case-insensitive, but duplicates and unknown keys raise errors. Use a single spelling for each key in an options map.
+
+## Platform compatibility
+
 :::compatibility
 {
   "Windows": [{"feature": "Print and Authenticate dialogs", "support": "partial", "version": "Native services required"}],

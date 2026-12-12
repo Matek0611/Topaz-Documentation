@@ -182,15 +182,30 @@ template: home_page.html
 
 === "Topaz GUI framework"
     ```topaz linenums="1"
-    use (Application, GUIColor) of Core.GUI;
-  
-    const Main := Application.NewWindow();
-    Main.Color := GUIColor($451388FF);
+    use Core.GUI(Window, Panel, TextLabel, Button, Application as App);
 
-    Application.MainWindow := Main;
-    Application.Title := 'Test';
-    Application.Run();
+    var Main := Window();
+    Main.Title := 'Test';
+    Main.Color := $E3D8F7FF;
+
+    var Content := Panel();
+    Content.Update(#['Display': 'flex', 'FlexDirection': 'column',
+      'Padding': 16, 'Gap': 8, 'Width': '100%', 'Height': '100%']);
+    var Hello := TextLabel();
+    Hello.Text := 'Hello from Topaz!';
+    var Greet := Button();
+    Greet.Text := 'Click me';
+    Content.AddChild(Hello);
+    Content.AddChild(Greet);
+    Main.AddElement(Content);
+
+    Main.Resize(360, 200);
+    Main.Center();
+    Main.Show();
+    App.Run();
     ```
+
+    ![A native window with a lavender background, a "Hello from Topaz!" label and a "Click me" button](assets/images/examples/home-gui.png){ .screenshot loading=lazy }
 
 ## Run Modes
 
@@ -198,7 +213,7 @@ template: home_page.html
     <div class="window">
         <div class="titlebar">Terminal</div>
         <div class="body">
-            <div class="window-line">__project&gt;__&nbsp;topaz -m fib.tpz 3 10</div>
+            <div class="window-line">__project&gt;__&nbsp;topaz fib.tpz 3 10</div>
             <div class="window-line">Fibonacci sequence from the 3rd to 10th term:</div>
             <div class="window-line">1&emsp;2&emsp;3&emsp;5&emsp;8&emsp;13&emsp;21&emsp;34</div>
             <div class="window-line">__project&gt;__&nbsp;<span class="cursor"></span></div>
@@ -231,12 +246,11 @@ template: home_page.html
     </div>
 
 === ":material-text-box-edit-outline: Text-based IDE"
-    <div class="window">
+    <div class="window window-tui">
         <div class="titlebar">Terminal</div>
         <div class="body">
-            <div class="window-line">_Coming soon..._</div>
+            <img src="assets/images/examples/ide.png" alt="The Topaz terminal IDE with a source code editor showing rest-live.tpz and a Messages panel" loading="lazy">
         </div>
     </div>
-    
 
 ## Blog Posts
