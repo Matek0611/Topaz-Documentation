@@ -7,46 +7,123 @@ tags:
 
 # Core.TUI
 
-`Core.TUI` is the built-in terminal drawing and input module. Use it in an interactive terminal. The `--tui` command-line option starts the terminal IDE and is not required for scripts. Most applications can use the [`TUI.Screen` package](../../preinstalled-packages/tui.md) instead of passing raw colors, styles, and event codes.
+`Core.TUI` is the built-in terminal drawing, input, and control module. It works in an interactive terminal; redirected standard input or output may not support interactive behavior. The `--tui` command-line option starts the terminal IDE and is not required by scripts.
 
-## Session and drawing functions
+The terminal surface is a cell-based drawing buffer. Coordinates start at `(0, 0)` in the upper-left corner. Draw a frame, call `Present()`, then use `Poll()` to receive an event. Native controls use the same surface: call each control's `Draw()` for every frame and pass input events to its `Handle()` method.
 
-Coordinates are zero-based, with `(0, 0)` in the upper-left corner. Dimensions are measured in cells. All listed arguments are required.
+## Session and surface
 
 | Function | Contract |
 |---|---|
-| `Open(): Boolean` | Starts a terminal session in raw mode. Returns `true` when the call completes, not a feature-support indication. |
-| `Close(): Boolean` | Ends the session and restores terminal mode. Returns `true` even when no session was open. The previous screen contents are not restored. |
-| `Width(): LongInteger`, `Height(): LongInteger` | Return the current dimensions, or `0` with no open session. |
-| `Clear(Background): Boolean` | Clears the drawing buffer to the specified background color. |
-| `Put(X, Y, Text, Foreground, Background, Styles): Boolean` | Writes text beginning at a cell. An empty string changes nothing. |
-| `Fill(X, Y, Width, Height, Char, Foreground, Background): Boolean` | Fills a rectangle using the first character of `Char`. An empty string uses a space. |
-| `Box(X, Y, Width, Height, Line, Foreground, Background): Boolean` | Draws a bordered rectangle. An out-of-range line code selects the single-line border. |
-| `Cursor(X, Y): Boolean` | Sets the cursor position for the next presentation. |
+| `Open(): Boolean` | Starts a terminal session. Returns `true` when the call completes; it is not a terminal-capability check. |
+| `Close(): Boolean` | Ends the session and restores terminal mode. Returns `true`, including when no session is open. It does not restore previous screen contents. |
+| `Width(): LongInteger`, `Height(): LongInteger` | Return the current surface size in cells. |
+| `SetSize(Width, Height): Boolean` | Resizes the drawing surface. |
+| `SetTheme(Theme): Boolean` | Selects a `TuiTheme`. |
 | `Present(): Boolean` | Writes the buffered frame to the terminal. |
+| `Snapshot(): String` | Returns the buffer's cell characters as newline-separated rows; it does not present the frame. |
 
-The drawing, cursor, and presentation calls return `false` if no session is open. Use color code `0` for terminal defaults. Codes `1` through `256` select palette indices `0` through `255`. For RGB, use `16777216 + Red * 65536 + Green * 256 + Blue` with channel values from `0` through `255`. Use `0` for no style flags and `1` for the single-line border. See the [wrapper constants](../../preinstalled-packages/tui.md#colors-styles-and-borders) for the other styles and borders.
-
-## Poll for input
-
-`Poll(Timeout): array of String` returns `[]` if no event was reported or no terminal session is open. Otherwise it returns `[kind, key, shift, x, y, buttons, wheel]` as seven decimal strings. Read the kind before using the remaining fields. For example, a resize has kind `'8'` and places the new width and height in `x` and `y`.
-
-Pass `-1` to wait indefinitely, `0` for a short poll, or a positive timeout in milliseconds. Consult the [event field and kind tables](../../preinstalled-packages/tui.md#read-input-and-resize-events) for the numeric meanings. The wrapper converts each string to an integer.
-
-## Example: display a terminal status
+Use `try`/`finally` so `Close()` runs when drawing or event handling fails:
 
 ```topaz
-use Core.TUI(Open, Close, Clear, Put, Present, Poll);
+use Core.TUI(Open, Close, Clear, Put, Present);
 
 Open();
 try
-  Clear(0);
-  Put(0, 0, 'Siedlce: system gotowy', 0, 0, 0);
+  Clear();
+  Put(0, 0, 'Topaz terminal application');
   Present();
-  Poll(3000);
 finally
   Close();
 end;
 ```
 
-In an interactive terminal, the status appears until an event arrives or the poll times out. `finally` closes the terminal session even if drawing raises an exception. See the [terminal compatibility table](../../preinstalled-packages/tui.md#platform-compatibility) for backend requirements.
+## Drawing
+
+`Rgb(Red, Green, Blue): Color` creates a color from integer channel values in the range `0..255`. The `Color` type is aliased into `Core.TUI`. Omit optional colors to use terminal defaults. Coordinates and dimensions are measured in character cells.
+
+| Function | Contract |
+|---|---|
+| `Clear([Background]): Boolean` | Fills the surface with spaces and the optional background color. |
+| `Put(X, Y, Text[, Foreground, Background, Styles]): Boolean` | Writes text from a cell. Optional `Styles` is an array of `TuiTextStyle`; an empty string changes nothing. |
+| `TextBlock(Text, X, Y, Width, Height[, Align, VerticalAlign, Foreground, Background]): Boolean` | Writes text within a rectangle using the specified alignment and layout. |
+| `Fill(X, Y, Width, Height[, Char, Foreground, Background]): Boolean` | Fills a rectangle with the first character of `Char`; an empty character uses a space. |
+| `Box(X, Y, Width, Height[, Style, Foreground, Background]): Boolean` | Draws a rectangle using a `TuiLineStyle`. |
+| `Line(X1, Y1, X2, Y2[, Char, Foreground, Background]): Boolean` | Draws a line between two cell coordinates. |
+| `Shadow(X, Y, Width, Height, Color): Boolean` | Draws a shadow for a rectangle. |
+| `Cursor(X, Y): Boolean` | Sets the terminal cursor position for the next presentation. |
+
+`TuiTextStyle` values are `Bold`, `Italic`, `Faint`, `Underline`, `Strikethrough`, `Overline`, `Blink`, and `Hidden`. `TuiLineStyle` values are `Single`, `Simple`, `Rounded`, `Heavy`, `Dashed`, `DashedHeavy`, and `Double`. `TuiAlign` has `Left`, `Center`, and `Right`; `TuiVerticalAlign` has `Top`, `Center`, and `Bottom`.
+
+## Events
+
+`Poll(Timeout): TuiEvent` waits for input and returns a typed event object. `Timeout` is in milliseconds: `-1` waits indefinitely, `0` does not wait, and a positive value sets the maximum wait. If the timeout expires without an event, `Kind` is `TuiEventKind.None`.
+
+| `TuiEvent` property | Meaning |
+|---|---|
+| `Kind: TuiEventKind` | Event kind: `None`, `Key`, `Shift`, `MouseDown`, `MouseUp`, `MouseMove`, `MouseWheel`, `MouseDoubleClick`, `Resize`, `Invalidate`, or `Closed`. Check this before interpreting other fields. |
+| `Key: Integer` | Key code for `Key` and `Shift` events; otherwise `0`. Printable keys are character codes. |
+| `Character: String` | Printable character for a `Key` event, or an empty string when the key is not printable. |
+| `Shift`, `Ctrl`, `Alt: Boolean` | Modifier state for `Key` and `Shift` events. |
+| `X`, `Y: Integer` | Mouse coordinates for mouse events; otherwise `0`. |
+| `Width`, `Height: Integer` | New surface dimensions for a `Resize` event; otherwise `0`. |
+| `Button: Integer` | Mouse-button bit mask for mouse events; otherwise `0`. |
+| `Wheel: Integer` | `-1` for wheel-up, `1` for wheel-down, or `0` when the event is not a wheel event. |
+
+`TuiKey` provides named values for `Backspace`, `Tab`, `Enter`, `Escape`, `Space`, arrow keys, `Delete`, `Home`, `End`, and `F10`. Compare `Character` for printable text and `Key` with `TuiKey` for named keys. Mouse button mask values are available from `TuiMouseButton`: `Left`, `Right`, `Middle`, `Extra1`, and `Extra2`.
+
+## Native controls
+
+Each control is created with cell-based bounds and is drawn explicitly. `TuiControl` members are inherited by the listed controls.
+
+| Type | Constructor and members |
+|---|---|
+| `TuiLabel` | `New(X, Y, Width, Height, Text)`; `Text`, `Alignment: TuiAlign`. |
+| `TuiButton` | `New(X, Y, Width, Height, Text)`; `Text`, read-only `Clicked`. |
+| `TuiCheckBox` | `New(X, Y, Width, Height, Text)`; `Text`, `Checked`. |
+| `TuiTextBox` | `New(X, Y, Width, Height, Text)`; `Text`. |
+| `TuiMemo` | `New(X, Y, Width, Height, Text)`; `Text`. |
+| `TuiListView` | `New(X, Y, Width, Height)`; `Add(Item)`, `Clear()`, read-only `Count` and `SelectedItem`, `SelectedIndex`. |
+| `TuiProgressBar` | `New(X, Y, Width, Height, Maximum)`; `Value`, `Maximum`. |
+
+| Inherited member | Contract |
+|---|---|
+| `X`, `Y`, `Width`, `Height` | Read-only control bounds in cells. |
+| `Visible`, `Enabled`, `Focused` | Read/write state. |
+| `SetBounds(X, Y, Width, Height)` | Changes the control bounds. |
+| `Draw()` | Draws the control on the current surface. Call it for each frame that should display the control. |
+| `Handle(Event): Boolean` | Gives the event to the control and reports whether it handled it. Forward each polled event to the controls that should respond to it. |
+
+This example shows the input and redraw loop with typed events and controls:
+
+```topaz
+use Core.TUI(Open, Close, Clear, Present, Poll, TuiEventKind,
+  TuiButton, TuiCheckBox, TuiTextBox);
+
+Open();
+try
+  var Name := TuiTextBox.New(1, 1, 24, 1, 'Topaz');
+  var Enabled := TuiCheckBox.New(1, 3, 18, 1, 'Enabled');
+  var Quit := TuiButton.New(1, 5, 12, 1, 'Quit');
+  var Running := True;
+
+  while Running do begin
+    Clear();
+    Name.Draw();
+    Enabled.Draw();
+    Quit.Draw();
+    Present();
+
+    const Input := Poll(-1);
+    Name.Handle(Input);
+    Enabled.Handle(Input);
+    Quit.Handle(Input);
+    if Quit.Clicked or
+       ((Input.Kind = TuiEventKind.Key) and (Input.Key = 27)) then
+      Running := False;
+  end;
+finally
+  Close();
+end;
+```
+

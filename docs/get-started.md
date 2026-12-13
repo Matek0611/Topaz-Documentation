@@ -271,7 +271,8 @@ Run `counter.tpz` the same way as the other scripts. A window titled **Click cou
 
 - Read [How Topaz Works](language-reference/how-topaz-works.md) to understand the interpreter, JIT compilation, and CPU architectures.
 - Set up [Topaz extensions](extensions/index.md) for Visual Studio Code or IntelliJ IDEA.
-- Use `topaz --tui` to open the terminal IDE. Run the active file from the **Code** menu or with **Ctrl+R**.
-- Read the [Language Reference](language-reference/introduction.md) for syntax, types, and functions.
+- Use `topaz --tui` to open the [terminal IDE](tools/terminal-ide.md). Run the active file from the **Run** menu or with **Ctrl+R**.
+- See the [command-line reference](tools/command-line.md) for options such as `-c`, `-i`, `-O`, and `--friendly-errors`.
+- Browse the [Language Reference](language-reference/index.md) for syntax, types, runtime behavior, and functions.
 - Browse the [Standard Library](standard-library/index.md) for APIs grouped by task.
 - Continue with [GUI components](standard-library/core-library/graphical-user-interface/components.md) or inspect the [Crystal toolkit](standard-library/preinstalled-packages/crystal/index.md) for higher-level controls.

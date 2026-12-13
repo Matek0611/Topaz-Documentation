@@ -134,15 +134,15 @@ The output is `1`, `4`, `9`, `16`, `25`, and `36` on separate lines. The six-ele
 
 :::compatibility
 {
-  "Windows": [{"feature": "Kernel execution", "support": "partial", "version": "Direct3D 12"}],
-  "macOS": [{"feature": "Kernel execution", "support": "partial", "version": "Metal"}],
+  "Windows": [{"feature": "Kernel execution", "support": "partial", "version": "Direct3D 12; 64-bit integers require device and compiler support"}],
+  "macOS": [{"feature": "Kernel execution", "support": "no", "version": "Metal kernel translation is not implemented"}],
   "Linux": [
-    {"feature": "Kernel execution", "support": "partial", "version": "Vulkan, OpenCL, or CPU fallback"}
+    {"feature": "Kernel execution", "support": "partial", "version": "Vulkan, OpenCL, or CPU fallback; device/compiler capabilities apply"}
   ]
 }
 :::
 
-On Windows, the Direct3D 12 target rejects explicit 64-bit integer kernel values. On macOS, the Metal target rejects `Double` kernel values. These restrictions do not apply to ordinary calls to `Core.GPU` math functions. Prefer `Integer` or `Single` for examples that need to run across platforms. Backend availability and floating-point capabilities depend on the build, driver, and device.
+On Windows, 64-bit integer kernel operations require a Direct3D 12 device and compiler path that support shader 64-bit integers; this is not available on every device. On Linux, Vulkan enables 64-bit shader integers only when the selected device advertises support. Metal kernel translation is not implemented in the current interpreter, so `@Kernel` execution is unavailable on macOS. These kernel limitations do not apply to ordinary calls to `Core.GPU` math functions, which run on the host. Backend availability and floating-point behavior depend on the build, driver, and device.
 
 ### Select a backend on Linux
 

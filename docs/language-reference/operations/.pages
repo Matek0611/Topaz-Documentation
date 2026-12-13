@@ -1,0 +1,8 @@
+arrange:
+  - index
+  - arithmetic
+  - comparison
+  - logical
+  - bitwise
+  - nil-operators
+  - typecasting

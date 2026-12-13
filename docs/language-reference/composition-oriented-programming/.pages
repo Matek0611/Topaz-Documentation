@@ -1,0 +1,8 @@
+arrange:
+  - index
+  - functions
+  - components
+  - features
+  - properties
+  - events
+  - attributes

@@ -32,10 +32,10 @@ Use a Topaz editor extension to highlight code, start scripts from the editor, a
 |---|---|
 | Edit with highlighting, snippets, and templates | Install the editor extension. No Topaz executable is required. |
 | Run a script or open the interactive console | Install the [`topaz` interpreter](../download.md) and make sure the extension can find it. |
-| Get diagnostics as you type, completion, hover documentation, or go to definition | Install `topaz-lsp` and configure the extension to find it. On IntelliJ IDEA, these features also require the IDE's built-in LSP client. |
+| Get diagnostics as you type, completion, hover documentation, or go to definition | Install [`topaz-lsp`](../tools/language-server.md) and configure the extension to find it. On IntelliJ IDEA, these features also require the IDE's built-in LSP client. |
 | Import preinstalled packages such as Crystal or AppKit | If the extension does not discover the packages, point it at the directory containing the `crystal` and `appkit` folders, not at an individual package. |
 
-`topaz` and `topaz-lsp` are separate executables. The interpreter runs your code. The language server analyzes it in the editor without running it. Neither integration includes a debugger, and finding references or renaming is limited to the active file.
+`topaz` and `topaz-lsp` are separate executables. The interpreter runs your code ([command-line reference](../tools/command-line.md)). The language server analyzes it in the editor without running it. If you prefer a terminal, the interpreter also includes a [terminal IDE](../tools/terminal-ide.md). Neither editor integration includes a debugger, and finding references or renaming is limited to the active file.
 
 ## Check your setup
 

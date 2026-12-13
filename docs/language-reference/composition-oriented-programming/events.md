@@ -32,6 +32,8 @@ PrintLine(Increment(41));
 
 Use a named alias for a typed event variable. Subscription or dispatch conventions, where provided, belong to the API exposing the event.
 
+An event prototype may carry `@Async`. Calling a value with that prototype returns a task; the callback body runs asynchronously. It cannot declare `ref` parameters. See [Asynchronous Functions](../concurrency/async-functions.md) for waiting on results, handling failures, and synchronization.
+
 ## Capture context in a callback
 
 An anonymous event can refer to a parameter of its enclosing function. Here each call to `MakeFormatter` creates a callback with its own prefix. Calling the two callbacks with the same input prints `Info: Saved` and `Error: Saved`.

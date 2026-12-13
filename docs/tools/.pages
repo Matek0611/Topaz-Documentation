@@ -1,0 +1,7 @@
+arrange:
+  - index
+  - command-line
+  - terminal-ide
+  - packages
+  - localization
+  - language-server

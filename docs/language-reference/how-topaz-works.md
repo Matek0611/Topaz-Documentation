@@ -61,6 +61,8 @@ topaz --optimization-level=1 runtime-demo.tpz
 
 Level `1` is the default. Level `0` disables the bytecode optimizer and automatic function and loop JIT. It does **not** disable explicit `@Native`, so the demonstration can still report native IR at level `0`. To compare the automatic paths, remove `@Native` and compare the calculation's output with the two settings. The CLI accepts levels `0` through `4`. Level `2` adds some bytecode cleanup, and higher values do not imply that more of the program will be compiled to native code.
 
+See [Optimization Levels](runtime/optimization.md) for the full level table and debugging considerations.
+
 To keep normal bytecode optimization while disabling the automatic JIT, set the environment variable `TOPAZ_NO_AUTOJIT` to a nonempty value before starting Topaz. This also leaves explicit `@Native` unaffected. Unset the variable to restore automatic JIT eligibility.
 
 ## CPU architecture and portability

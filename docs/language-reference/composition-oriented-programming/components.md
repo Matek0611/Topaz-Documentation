@@ -36,6 +36,8 @@ PrintLine(C.Value);
 
 The counter example prints `11`. Creating another counter constructs a separate instance with its own `Value`.
 
+An unnamed `constructor()` initializes instances created with the no-argument type form. It runs once for each constructed instance. `exit` inside a constructor ends that constructor immediately; it does not exit the caller or undo field assignments already made.
+
 ## Component member reference
 
 | Member | Declare it to | How callers use it |
@@ -49,6 +51,8 @@ The counter example prints `11`. Creating another counter constructs a separate 
 ## Separate internal state from the public interface
 
 Access members with dot syntax. `Self` refers to the current instance. Use a `private` field when callers should not be able to modify the stored value directly. Expose a read-only property for inspection and a method for any change that needs validation. See [Properties](properties.md) for an example that validates writes.
+
+Private instance and static fields are inaccessible from outside the component. An external read, write, or compound assignment raises a runtime exception. Component methods access their own fields through `Self`; a public property or method can expose only the operations intended for callers. A private static field can be accessed by a static method through `Self`, but not through an instance.
 
 A component satisfies a [feature's requirements](features.md) by supplying the declared fields:
 

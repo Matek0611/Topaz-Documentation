@@ -1,12 +1,14 @@
 ---
+icon: material/code-json
 tags:
     - Standard Library
     - Core Library
+    - Data
 ---
 
 # JSON
 
-Use `Core.Json.Document` when you need to parse a document once, navigate its structure, and make several changes. `Document.Parse(Text)` returns a document, `Root` exposes its first node, `Clone()` makes an independent document, and `ToJson()` serializes it.
+Use `Core.Json.Document` when you need to parse a document once, navigate its structure, and make several changes. `Document.Parse(Text)` returns a document, `Root` exposes its first node, `Clone()` makes an independent document, and `ToJson()` serializes it. For quick one-off lookups on JSON text, use the [text-oriented functions](#text-oriented-functions).
 
 ## Choose an API
 
@@ -14,6 +16,7 @@ Use `Core.Json.Document` when you need to parse a document once, navigate its st
 |---|---|
 | Check whether text is valid JSON | `IsValid(Text)` |
 | Walk or update multiple members | Parse a `Document` once and work with nodes. |
+| Read or change one value in JSON text | `Read(Json, Path)` and `Write(Json, Path, Value)`. See [text-oriented functions](#text-oriented-functions). |
 | Edit without changing the original | `Document.Clone()` before calling node setters. |
 | Embed a string in JSON text | `Quote(Text)` for a JSON string literal, including the surrounding quotes. |
 
@@ -108,7 +111,47 @@ PrintLine(Config.Root['label'].Kind = JsonKind.Null);
 
 The output is `9090`, `false`, `true`, and `true`. The period in `'service.port'` is part of the key. `label` is present and null, while `missing` is absent.
 
-The module also provides text-oriented utilities: `IsValid`, `Read`, `Kind`, `Count`, `Keys`, `Item`, `Quote`, `Write`, `Remove`, and `Format`. Use `Quote` for a JSON string literal rather than inserting unescaped input into JSON text.
+## Text-oriented functions
+
+For one-off lookups you can skip the `Document` component and work directly on JSON text. Each function parses its `Json` argument again, so prefer a `Document` when you read or change many values.
+
+These functions are lenient. They never raise for malformed JSON or a missing location. Instead they return an empty string, `-1`, an empty array, or the original text, as shown in the table. Use `IsValid` first when you must distinguish bad input from an absent value.
+
+| Function | Result |
+|---|---|
+| `IsValid(Json): Boolean` | `true` when the text parses as JSON. Empty or whitespace-only text is invalid. |
+| `Read(Json, Path): String` | The value at `Path` as text. Strings are returned without quotes, `true`, `false`, and `null` as words, numbers as written, and objects and arrays as compact JSON. An empty path returns the root. A missing location or invalid JSON returns `''`. |
+| `Kind(Json, Path): String` | `'object'`, `'array'`, `'string'`, `'number'`, `'boolean'`, or `'null'`. A missing location returns `''`. |
+| `Count(Json, Path): LongInteger` | The number of members of an object or elements of an array. Returns `-1` for scalars and missing locations. |
+| `Keys(Json, Path): array of String` | An object's keys in document order, or an empty array. |
+| `Item(Json, Path, Index): String` | The member or element at a zero-based `Index`, formatted like `Read`. An out-of-range index returns `''`. |
+| `Write(Json, Path, Value): String` | Returns new JSON text with `Value` stored at `Path`. See the rules below. |
+| `Remove(Json, Path): String` | Returns new JSON text without that object key or array element. A missing location leaves the content unchanged. Invalid input is returned as it was passed. |
+| `Format(Json, Indent): String` | Pretty-prints with `Indent` spaces per level. An `Indent` of `0` or less returns compact JSON. Invalid input is returned unchanged. |
+| `Quote(Text): String` | A JSON string literal for `Text`, including the surrounding quotes and escapes. |
+
+A **path** is a sequence of object keys separated by dots, with `[n]` for a zero-based array index, such as `limits.depth` or `tags[1]`. Unlike `Node[Key]`, text paths cannot address a key that contains `.` or `[`.
+
+`Write` parses `Value` as JSON first, so `'4'` stores a number and `'{"a":1}'` stores an object. Text that is not valid JSON is stored as a string. Missing intermediate objects are created, an array index beyond the end pads the array with `null`, and an existing key is replaced. Invalid `Json` starts from an empty object. If an intermediate location is a scalar, the content is returned without that change. Output from `Write`, `Remove`, and `Format` with `Indent <= 0` is compact JSON in the form `{ "a" : 1 }`. Do not compare it to the input text.
+
+```topaz
+use Core.Json(Read, Count, Write, Quote);
+
+var Text := '{"name":"Topaz","tags":["fast","small"],"limits":{"depth":3}}';
+PrintLine(Read(Text, 'tags[1]'));
+PrintLine(Count(Text, 'tags'));
+PrintLine(Write('{}', 'a.b', '"x"'));
+PrintLine(Quote('say "hi"'));
+```
+
+```text
+small
+2
+{ "a" : { "b" : "x" } }
+"say \"hi\""
+```
+
+Use `Quote` for a JSON string literal rather than inserting unescaped input into JSON text.
 
 ## Edit a copy
 

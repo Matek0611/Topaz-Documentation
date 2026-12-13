@@ -67,11 +67,15 @@ The examples target the Topaz 2026.1 interpreter. Use this map to find the rules
 
 | Task | Reference |
 |---|---|
+| Browse the complete language and runtime reference | [Language Reference index](index.md) |
+| Declare variables, constants, and types | [Declarations](declarations/index.md) |
 | Understand bytecode, native compilation, and CPU targets | [How Topaz Works](how-topaz-works.md) |
+| Select an optimization level | [Optimization Levels](runtime/optimization.md) |
 | Call native libraries or embed Topaz in a host application | [Extending and embedding](extending-and-embedding.md) |
 | Organize code into scripts and modules | [Source Files](lexical-structure/source-files.md), [Preprocessor Directives](lexical-structure/preprocessor.md) |
 | Choose a representation | [Strings](inbuilt-types/strings.md), [Arrays](inbuilt-types/arrays.md), [Maps](inbuilt-types/maps.md), [Records](inbuilt-types/records.md) |
-| Branch, iterate, or handle failures | [Compound Statements](lexical-structure/compound-statements.md), [Exceptions and Cleanup](lexical-structure/exceptions.md) |
+| Branch, iterate, or handle failures | [Statements](statements/index.md), [Compound Statements](lexical-structure/compound-statements.md), [Exceptions and Cleanup](lexical-structure/exceptions.md) |
+| Run work concurrently and protect shared state | [Concurrency](concurrency/index.md) |
 | Declare reusable APIs | [Functions](composition-oriented-programming/functions.md), [Components](composition-oriented-programming/components.md), [Properties](composition-oriented-programming/properties.md), [Features](composition-oriented-programming/features.md) |
 | Call built-in APIs or load a package | [Standard Library](../standard-library/index.md) |
 

@@ -43,6 +43,23 @@ for var Item in ['one', 'two'] do
 
 `while` checks its condition before the body, so it can run zero times. `repeat` checks afterward, so it always runs at least once. Use `for ... in` when the items come from a collection or generator. Use a counted `for` when the bounds are known. See [Ranges](../inbuilt-types/ranges.md) for custom steps.
 
+### Loop-body declarations
+
+Declare a value before a loop when its state must carry across iterations. A variable declared inside a `repeat` body is initialized for each pass:
+
+```topaz
+var Passes := 0;
+var Total := 0;
+repeat
+  Passes += 1;
+  var Current := Passes;
+  Total += Current;
+until Passes = 3;
+PrintLine(Total);
+```
+
+`Current` is local to the body and is initialized from the current `Passes` value each time; `Total` is declared outside so it can accumulate. The output is `6`.
+
 Use `inline if Condition then Value else OtherValue` when you need a conditional expression rather than a statement.
 
 ### Skip an item or stop scanning
@@ -87,6 +104,10 @@ end;
 Put recovery in `except` and unconditional cleanup in `finally`. If no typed handler matches, cleanup still runs before the exception propagates. A typed handler takes one statement, so wrap multiple recovery statements in `begin` and `end`.
 
 See [Exceptions and Cleanup](exceptions.md) for rethrowing an exception and returning through `finally`.
+
+## Synchronization
+
+Use `synchronized` to protect a statement or block that accesses shared state. See [Synchronized Statements](../concurrency/synchronized.md) for lock scope, cleanup, and deadlock precautions.
 
 ## Syntax
 

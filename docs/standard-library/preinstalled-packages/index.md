@@ -22,6 +22,8 @@ PrintLine(SubscriberCount('viewer.refresh'));
 
 With no subscriptions, the result is `0`.
 
+Terminal drawing and input are provided by the built-in [`Core.TUI`](../core-library/files-streams-and-console/terminal.md) module.
+
 ## Application and desktop libraries
 
 | Package | Modules and purpose |
@@ -29,7 +31,6 @@ With no subscriptions, the result is `0`.
 | [Crystal](crystal/index.md) | Desktop controls, views, editing, docking, ribbons, and themes built on `Core.GUI`. See also [shared design features](crystal/design.md) and [toast notifications](crystal/toasts.md). |
 | [AppKit](appkit.md) | Application events, localization, logging, and settings written in Topaz. |
 | [REST](rest.md) | Attribute-routed HTTP and HTTPS APIs, JSON responses, and socketless request tests. |
-| [TUI](tui.md) | Terminal drawing, keyboard and mouse events, and resize handling through `TUI.Screen`. |
 
 ## Native bindings
 

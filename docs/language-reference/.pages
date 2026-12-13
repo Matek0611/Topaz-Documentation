@@ -1,0 +1,13 @@
+arrange:
+  - index
+  - introduction
+  - declarations
+  - statements
+  - lexical-structure
+  - operations
+  - inbuilt-types
+  - composition-oriented-programming
+  - concurrency
+  - runtime
+  - how-topaz-works
+  - extending-and-embedding

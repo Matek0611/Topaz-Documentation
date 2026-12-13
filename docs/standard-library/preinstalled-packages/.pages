@@ -1,0 +1,6 @@
+arrange:
+  - index
+  - appkit
+  - crystal
+  - rest
+  - native-bindings

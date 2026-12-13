@@ -43,7 +43,7 @@ The [Preinstalled Packages](preinstalled-packages/index.md) reference explains h
 | Task | Packages |
 |---|---|
 | Build a desktop interface | [Crystal](preinstalled-packages/crystal/index.md), [shared design features](preinstalled-packages/crystal/design.md), and [toast notifications](preinstalled-packages/crystal/toasts.md) |
-| Build an interactive terminal interface | [TUI.Screen](preinstalled-packages/tui.md) |
+| Build an interactive terminal interface | [`Core.TUI`](core-library/files-streams-and-console/terminal.md) |
 | Manage settings, events, logs, and translations | [AppKit](preinstalled-packages/appkit.md) |
 | Build and test a local REST API | [REST](preinstalled-packages/rest.md) |
 | Call C library functions | [StdC](preinstalled-packages/native-bindings/stdc.md) |
@@ -52,30 +52,41 @@ The [Preinstalled Packages](preinstalled-packages/index.md) reference explains h
 
 ## Core library compatibility
 
-This table describes implementations in the source tree, not minimum operating-system versions or a certification matrix. Check the linked API pages for runtime dependencies and platform-specific behavior.
+This table summarizes the important backends in the current source tree. It is not a minimum-OS or device certification matrix; use the linked API pages for runtime prerequisites, tested behavior, and feature-specific limitations. A module import alone does not confirm that an optional native library, driver, or graphical session is available.
 
 :::compatibility
 {
 "Windows": [
 {"feature": "Math and regular expressions", "support": "full"},
 {"feature": "Standard I/O and streams", "support": "full"},
-{"feature": "OS integration", "support": "partial", "version": "Platform-dependent"},
+{"feature": "OS integration", "support": "partial", "version": "Win32 shell and theme APIs"},
 {"feature": "Desktop GUI", "support": "partial", "version": "Win32"},
-{"feature": "HTTP networking", "support": "full"}
+{"feature": "Dialogs", "support": "partial", "version": "Native Windows services"},
+{"feature": "GPU kernels", "support": "partial", "version": "Direct3D 12; 64-bit integers require device and compiler support"},
+{"feature": "HTTP networking", "support": "full", "version": "HTTP server listens on IPv4 loopback"},
+{"feature": "HTTPS/TLS", "support": "partial", "version": "Schannel; PKCS #12 server credentials supported"}
 ],
 "macOS": [
 {"feature": "Math and regular expressions", "support": "full"},
 {"feature": "Standard I/O and streams", "support": "full"},
-{"feature": "OS integration", "support": "partial", "version": "Platform-dependent"},
+{"feature": "OS integration", "support": "partial", "version": "OpenPath, Reveal, and IsDarkMode return false"},
 {"feature": "Desktop GUI", "support": "partial", "version": "Cocoa"},
-{"feature": "HTTP networking", "support": "full"}
+{"feature": "Dialogs", "support": "partial", "version": "Native services required"},
+{"feature": "GPU kernels", "support": "no", "version": "Metal kernel translation is not implemented; Core.GPU host functions remain available"},
+{"feature": "HTTP networking", "support": "full", "version": "HTTP server listens on IPv4 loopback"},
+{"feature": "HTTPS/TLS", "support": "partial", "version": "OpenSSL runtime required; PKCS #12 server credentials unavailable"}
 ],
 "Linux": [
 {"feature": "Math and regular expressions", "support": "full"},
 {"feature": "Standard I/O and streams", "support": "full"},
-{"feature": "OS integration", "support": "partial", "version": "Platform-dependent"},
-{"feature": "Desktop GUI", "support": "partial", "version": "GTK 3"},
-{"feature": "HTTP networking", "support": "full"}
+{"feature": "OS integration", "support": "partial", "version": "OpenPath, Reveal, and IsDarkMode return false"},
+{"feature": "Desktop GUI", "support": "partial", "version": "GTK 3 runtime and graphical session"},
+{"feature": "Dialogs", "support": "no", "version": "Not implemented in GTK backend"},
+{"feature": "GPU kernels", "support": "partial", "version": "Vulkan, OpenCL, or CPU fallback; device/compiler capabilities apply"},
+{"feature": "HTTP networking", "support": "full", "version": "HTTP server listens on IPv4 loopback"},
+{"feature": "HTTPS/TLS", "support": "partial", "version": "OpenSSL runtime required; PKCS #12 server credentials unavailable"}
 ]
 }
 :::
+
+The CPU JIT backends and their architecture names are listed under [runtime compatibility](../language-reference/runtime/optimization.md#cpu-targets). API availability and native compilation support are separate: an API can be usable even when a particular JIT or GPU backend is not.

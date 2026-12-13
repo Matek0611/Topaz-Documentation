@@ -9,7 +9,17 @@ tags:
 
 `Core` is the namespace for modules registered by the Topaz interpreter. You can import individual names with `use Core.Module(Member)`. You do not need to install a package to use these modules. Global language utilities such as `PrintLine` and the `System` object are not separate `Core` modules.
 
-The table lists the modules registered by the current interpreter source. A module being present does not guarantee that its backend is available on every host. See the linked references for requirements and compatibility.
+```topaz
+use Core.Text(Upper);
+use Core.Math(PI);
+
+PrintLine(Upper('topaz'));
+PrintLine(PI);
+```
+
+Use `use Core.Text(*)` to import all exported names, or `use Core.Text(Upper as Uppercase)` to give one a local alias. Import only the members needed to make dependencies and naming conflicts easier to see. See [Source Files](../../language-reference/lexical-structure/source-files.md#packages-and-modules) for module and package imports.
+
+The table lists the modules registered by the current interpreter source. A module being present does not guarantee that its backend is available on every host. The module reference pages document their public types, constructors, methods, properties, arguments, return values, and relevant error behavior. See the linked pages for requirements and compatibility.
 
 | Module | What to use it for |
 |---|---|
@@ -50,4 +60,3 @@ The interpreter creates `Core.Collections` but does not register public types, c
 - **`Core.Net` and `Core.HTTP`:** The former sends requests. The latter handles inbound requests on a loopback listener. Both use the interpreter's [TLS backend](networking-and-security/tls.md) for HTTPS.
 - **`Core.IO` and `Core.Streams`:** `ReadText()` reads a whole text file. `FileStream` supports incremental reads, writes, and seeking.
 - **`Core.Language` and `Core.Lsp`:** The former analyzes source text. The latter handles the protocol used to exchange results with an editor or another process.
-- **`Core.TUI` and `TUI.Screen`:** The former is built in. The [preinstalled wrapper](../preinstalled-packages/tui.md) adds named constants, drawing defaults, and integer event fields.

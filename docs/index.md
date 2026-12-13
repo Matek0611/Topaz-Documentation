@@ -175,7 +175,7 @@ template: home_page.html
         end;
     end;
 
-    const C = Container.New(20);
+    const C := Container.New(20);
     PrintLine(C.Show());
     PrintLine(C.Multiply(2));
     ```

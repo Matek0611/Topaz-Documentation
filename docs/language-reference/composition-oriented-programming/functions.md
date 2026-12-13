@@ -81,7 +81,7 @@ PrintSelection('draft', 'final', Label: 'Available versions');
 
 This prints a heading followed by `draft` and `final`. To make a named value optional, test for its key before reading it. This call syntax uses a colon, unlike [named attribute arguments](attributes.md), which use `:=`.
 
-Mark a function `@Async` to return a [task](../inbuilt-types/tasks.md) when called.
+Mark a function or method `@Async` to return a [task](../inbuilt-types/tasks.md) when called. Async event prototypes also return tasks when invoked. See [Asynchronous Functions](../concurrency/async-functions.md) for argument restrictions, waiting, errors, and cancellation.
 
 ## Functions and Procedures
 

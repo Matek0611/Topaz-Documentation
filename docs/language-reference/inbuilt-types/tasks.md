@@ -7,7 +7,7 @@ tags:
 
 # Tasks
 
-Calling a function marked `@Async` schedules its body and returns a task. The function's declared result type is the type produced by `Wait()`, not the task type itself:
+Calling a function marked `@Async` schedules its body and returns a task. The function's declared result type is the type produced by `Wait()`, not the task type itself. See [Asynchronous Functions](../concurrency/async-functions.md) for declaration and concurrency rules:
 
 ```topaz
 @Async function Work(Value: Integer): Integer;
@@ -28,6 +28,8 @@ PrintLine(Pending.Wait());
 | `IsDone` | Indicates whether the task has reached a terminal state. |
 | `&Result` | Waits for and returns the result, like `Wait()`. Escape `Result` because it is a keyword. |
 | `Error`, `ErrorCode` | Expose failure details after the task faults. |
+
+Tasks are produced by `@Async` functions, methods, and async event prototypes. Topaz does not use an `await` expression: call `Wait()` or read `&Result`. See [Asynchronous Functions](../concurrency/async-functions.md) for scheduling and cancellation behavior.
 
 ## Start independent work before waiting
 

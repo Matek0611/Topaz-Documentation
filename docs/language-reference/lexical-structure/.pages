@@ -1,0 +1,11 @@
+arrange:
+  - index
+  - source-files
+  - tokens
+  - keywords
+  - comments
+  - literals
+  - strings
+  - preprocessor
+  - compound-statements
+  - exceptions
