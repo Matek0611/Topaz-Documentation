@@ -1,6 +1,6 @@
 import re
 
-from pygments.lexer import RegexLexer, words, include, bygroups
+from pygments.lexer import RegexLexer, words, include, bygroups, using, this
 from pygments.token import Comment, Keyword, Name, Number, String, Operator, Text
 
 
@@ -51,6 +51,11 @@ class TopazLexer(RegexLexer):
         'root': [
             # whitespaces 
             (r'\s+', Text),
+            # assembly function: the body after the header is assembly
+            (r'(@Assembly\b)([^\n]*\n(?:\s*@[^\n]*\n)*)(\s*(?:function|generator)\b[^\n]*;[^\n]*\n)',
+             bygroups(Name.Decorator, using(this), using(this)), 'asm'),
+            # inline assembly block
+            (r'\basm\b(?=[ \t]*(?://[^\n]*)?$)', Keyword.Reserved, 'asm'),
             # single-line comments
             (r'//.*$', Comment.Single),
             (r'\|!.*$', Comment.Single),
@@ -88,6 +93,22 @@ class TopazLexer(RegexLexer):
             (r'[}{]', Operator),
             # identifiers
             (r'[^\W\d]\w*', Name)
+        ],
+        'asm': [
+            (r'^[ \t]*end\b', Keyword.Reserved, '#pop'),
+            (r'^([ \t]*)([a-z]+(?:\.[a-z]{2})?)(?![\w:])', bygroups(Text, Keyword)),
+            (r'\n', Text),
+            (r'[ \t\r]+', Text),
+            (r'//.*$', Comment.Single),
+            (r'\{', Comment.Multiline, 'comment'),
+            (r'[^\W\d]\w*(?=:)', Name.Label),
+            (r'\b(?:[wx](?:zr|\d+)|[sdo]\d+|v\d+\.(?:4s|4i|2d|2l))\b', Name.Builtin),
+            (r'#-?(?:\$[0-9a-f]+|\d+(?:\.\d+)?)', Number),
+            (r"'[^'\n]*'|\"[^\"\n]*\"", String),
+            (r'[\[\],.;:#-]', Operator),
+            (r'\$[0-9a-f]+|\d+(?:\.\d+)?', Number),
+            (r'[^\W\d]\w*', Name),
+            (r'.', Text)
         ],
         'comment': [
             (r'\}', Comment.Multiline, '#pop'),

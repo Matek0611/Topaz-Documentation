@@ -9,5 +9,6 @@ arrange:
   - composition-oriented-programming
   - concurrency
   - runtime
+  - assembly
   - how-topaz-works
   - extending-and-embedding

@@ -1,0 +1,13 @@
+title: Instruction Reference
+arrange:
+  - index
+  - data
+  - integer
+  - bits
+  - floating-point
+  - branches
+  - calls
+  - memory
+  - vectors
+  - atomics
+  - tasks

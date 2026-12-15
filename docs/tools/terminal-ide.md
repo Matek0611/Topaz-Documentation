@@ -1,6 +1,5 @@
 ---
 icon: material/application-edit-outline
-status: new
 description: Edit, run, and debug Topaz source in a terminal using the built-in IDE.
 tags:
     - Tools
@@ -88,7 +87,7 @@ An untitled tab can be run without saving. A tab that has a file name is run usi
 Select **Continue** to run on, or **Step** to execute one instruction and pause again. The debugger works on emitted bytecode, so a source line can span several steps, and [optimization levels](../language-reference/runtime/optimization.md) change what you see.
 
 !!! note "Experimental"
-    The debugger is a bytecode inspector, not a source-level debugger. It has no user-set source breakpoints, watch expressions, or expression evaluation. For source-level debugging, use an editor that supports it; the [editor extensions](../extensions/index.md) currently do not include a debugger either.
+    The debugger is a bytecode inspector, not a source-level debugger. It has no user-set source breakpoints, watch expressions, or expression evaluation. For source-level debugging, use an editor that supports it; the [editor extensions](extensions/index.md) currently do not include a debugger either.
 
 ## Settings
 
@@ -109,4 +108,4 @@ Autosave has two modes. **Overwrite source file** saves over the file itself. **
 - Interactive terminal capabilities determine mouse, color, and clipboard support. Use `--virtual-terminal` if formatting escape codes appear as plain text.
 - There are no undo or redo commands in the menus.
 - The IDE edits single modules. It does not manage projects or package manifests.
-- The IDE is not a language server. For completion, hover, and diagnostics as you type, use an [editor extension](../extensions/index.md).
+- The IDE is not a language server. For completion, hover, and diagnostics as you type, use an [editor extension](extensions/index.md).

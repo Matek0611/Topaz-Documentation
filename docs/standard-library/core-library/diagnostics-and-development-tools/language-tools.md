@@ -65,4 +65,4 @@ PrintLine(Reply.Root['result']['capabilities']['positionEncoding'].AsString());
 PrintLine(Host.State);
 ```
 
-The output is `start`, `utf-16`, and `Initializing`. The response preserves the request ID. The negotiated position encoding is for LSP positions, not UTF-8 byte offsets. See [Extensions](../../../extensions/index.md) to use these features through an editor rather than implementing a client.
+The output is `start`, `utf-16`, and `Initializing`. The response preserves the request ID. The negotiated position encoding is for LSP positions, not UTF-8 byte offsets. See [Extensions](../../../tools/extensions/index.md) to use these features through an editor rather than implementing a client.

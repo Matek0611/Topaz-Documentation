@@ -26,7 +26,7 @@ The Topaz lexer recognizes the reserved words below without regard to case. A re
 | Literal values | `true`, `false`, `nil` | Boolean values and the null pointer value. |
 | Source organization | `use`, `module`, `package` | Import modules or declare/load source and package units. |
 | Synchronized execution | `synchronized` | Protect a statement or block with the VM synchronization lock. |
-| Assembly and custom metadata | `asm`, `attribute` | Embed an assembly block or declare a custom attribute type. |
+| Assembly and custom metadata | `asm`, `attribute` | Embed a [Portable Assembly](../assembly/index.md) block or declare a custom attribute type. |
 | Built-in declaration hints | `platform`, `message`, `deprecated`, `experimental`, `unimplemented` | Attach platform, message, or status metadata to declarations. |
 
 This table lists reserved lexer words, not every operator token or built-in attribute name. Punctuation such as `+`, `:=`, `@`, `^`, and `..` has separate syntax. See [Operators](operators.md) and [Attributes](../composition-oriented-programming/attributes.md).

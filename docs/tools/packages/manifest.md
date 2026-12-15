@@ -1,6 +1,5 @@
 ---
 icon: material/file-cog-outline
-status: new
 description: Reference for the package.tpk manifest format.
 tags:
     - Tools

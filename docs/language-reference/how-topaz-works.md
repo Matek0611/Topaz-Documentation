@@ -29,6 +29,8 @@ The native compiler lowers supported operations into an intermediate representat
 
 `@External` and `@Kernel` serve different purposes. [`@External`](extending-and-embedding.md#call-a-native-library) calls code that already exists in a native library. [`@Kernel`](../standard-library/core-library/math-and-computing/gpu.md#execute-a-kernel) uses the compute-kernel path, whose available backends depend on the platform and device. Neither is the automatic CPU JIT.
 
+[Portable Assembly](assembly/index.md) is a further path: you write ARM64-style instructions, and eligible [`@Assembly` functions](assembly/performance.md) are translated straight to machine code on x86-64 and ARM64.
+
 ### Try a native function
 
 Save this as `runtime-demo.tpz`:

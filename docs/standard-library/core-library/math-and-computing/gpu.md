@@ -105,6 +105,43 @@ PrintLine(SumSquares([2, 3, 4]));
 
 The output is `29`. Only one work item runs the function body because the kernel does not use a thread index. The loop is useful as a simple reference implementation, but it is not a parallel reduction.
 
+### Constants and helper functions
+
+A kernel can read module constants and call ordinary Topaz functions; the helpers are inlined into the kernel. Helpers may use default parameters, early `exit`, loops, and array arguments, and their locals do not disturb the caller's.
+
+```topaz
+const Offset := 7;
+
+function Twice(Value: Integer): Integer;
+  Result := Value * 2;
+end;
+
+@Kernel([64, 1, 1])
+function Shift(Values: array of Integer): array of Integer;
+  var I := GlobalThreadIndex();
+  Result[I] := Twice(Values[I]) + Offset;
+end;
+
+PrintLine(Shift([1, 2, 3]));
+```
+
+```text
+[9, 11, 13]
+```
+
+### Math functions in kernels
+
+| Group | Functions |
+|---|---|
+| Integer and general | `Abs`, `Min`, `Max`, `Sign` |
+| Rounding | `Floor`, `Ceiling`, `Truncate` |
+| Powers and logarithms | `Sqrt`, `Exp`, `Ln`, `Log2`, `Log10`, `**` |
+| Trigonometry | `Sin`, `Cos`, `Tan`, `ArcSin`, `ArcCos`, `ArcTan` |
+| Hyperbolic | `Sinh`, `Cosh`, `Tanh` |
+| Floating point | `FAbs`, `PI` |
+
+Import them as usual, for example `use Core.Math(*);`. `Single` values stay in single precision through these functions, so expect small differences from `Double` results.
+
 ### `GlobalThreadIndex(): Integer`
 
 Use this intrinsic inside an array-returning kernel. It returns a zero-based, flat index across threadgroups, not an index that starts over in every group. The runtime schedules one logical work item per output element. It guards against extra invocations when the output length is not divisible by the group size.

@@ -31,7 +31,7 @@ The interpreter prints its version and exits. If you already have Topaz on your 
 
 ### Choose where to edit
 
-Any editor that saves plain text can create Topaz scripts. Save them with the `.tpz` extension, not `.txt`. You can also use the terminal IDE with `--tui` or configure a [Topaz editor extension](extensions/index.md) for Visual Studio Code or IntelliJ IDEA.
+Any editor that saves plain text can create Topaz scripts. Save them with the `.tpz` extension, not `.txt`. You can also use the terminal IDE with `--tui` or configure a [Topaz editor extension](tools/extensions/index.md) for Visual Studio Code or IntelliJ IDEA.
 
 The examples assume the script is in the current directory. If you keep your scripts elsewhere, pass a path to the script and quote paths that contain spaces.
 
@@ -270,7 +270,7 @@ Run `counter.tpz` the same way as the other scripts. A window titled **Click cou
 ## Next steps
 
 - Read [How Topaz Works](language-reference/how-topaz-works.md) to understand the interpreter, JIT compilation, and CPU architectures.
-- Set up [Topaz extensions](extensions/index.md) for Visual Studio Code or IntelliJ IDEA.
+- Set up [Topaz extensions](tools/extensions/index.md) for Visual Studio Code or IntelliJ IDEA.
 - Use `topaz --tui` to open the [terminal IDE](tools/terminal-ide.md). Run the active file from the **Run** menu or with **Ctrl+R**.
 - See the [command-line reference](tools/command-line.md) for options such as `-c`, `-i`, `-O`, and `--friendly-errors`.
 - Browse the [Language Reference](language-reference/index.md) for syntax, types, runtime behavior, and functions.

@@ -60,3 +60,24 @@ Functions, methods, constructors, destructors, operators, and generators introdu
 ## Imports and source declarations
 
 `use` imports names from a `Core` module, a source module, or a preinstalled package. A `module` declaration names a source module; neither statement is interchangeable with a `var` or `type` declaration. See [Source Files](../lexical-structure/source-files.md#packages-and-modules) for import forms, paths, aliases, and package lookup.
+
+## Syntax
+
+```bnf
+<Variable Declaration> ::= "var" <Variable Group> {"," <Variable Group>} ";"
+<Variable Group> ::= <Name> {"," <Name>} (":" <Type> [":=" <Expression>] | ":=" <Expression>)
+<Constant Declaration> ::= "const" <Constant Group> {"," <Constant Group>} ";"
+<Constant Group> ::= <Name> {"," <Name>} [":" <Type>] ":=" <Expression>
+<Type Declaration> ::= "type" <Name> "=" <Type Definition> ";"
+```
+
+Several groups can share one `var` statement:
+
+```topaz
+var A, B: Integer := 1, C := 'x';
+PrintLine("${A} ${B} ${C}");
+```
+
+```text
+1 1 x
+```

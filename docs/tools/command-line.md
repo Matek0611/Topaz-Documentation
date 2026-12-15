@@ -1,6 +1,5 @@
 ---
 icon: material/console-line
-status: new
 description: Run scripts, start the terminal IDE, and control the interpreter with command-line options.
 tags:
     - Tools

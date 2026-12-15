@@ -34,6 +34,10 @@ Set `TOPAZ_NO_AUTOJIT` to a nonempty value before starting the process to disabl
 
 When diagnosing a suspected optimization issue, run the same input at levels `0` and `1`, and compare output and errors. Keep the interpreter version, architecture, and environment the same. Level `0` is a diagnostic comparison, not a way to undo side effects.
 
+## Assembly code
+
+[Portable Assembly](../assembly/index.md) has its own path: eligible `@Assembly` functions are translated straight to machine code, and other blocks are lowered to Topaz code that follows the rules above. See [Assembly performance](../assembly/performance.md).
+
 ## CPU targets
 
 | Running interpreter architecture | Native CPU backend |

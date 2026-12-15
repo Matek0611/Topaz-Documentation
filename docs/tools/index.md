@@ -1,6 +1,5 @@
 ---
 icon: material/tools
-status: new
 description: Command-line interpreter, terminal IDE, packages, localization, and language server.
 tags:
     - Tools
@@ -50,4 +49,4 @@ Topaz ships as a small set of programs and file formats. This section documents 
 | `.tpk` | Package manifest, always named `package.tpk`. See [Manifest reference](packages/manifest.md). |
 | `.po`, `.pot` | Translation files and templates. See [Localization](localization.md). |
 
-For editor integrations, see [Extensions](../extensions/index.md).
+For editor integrations, see [Extensions](extensions/index.md).

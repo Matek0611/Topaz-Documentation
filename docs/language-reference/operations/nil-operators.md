@@ -56,3 +56,10 @@ PrintLine(City);
 ```
 
 The output is `Łuków`. If `city` is missing, the lookup is skipped. If the key is present but its value is `nil`, `??` keeps the default.
+
+## Syntax
+
+```bnf
+<Nil Coalescing> ::= <Operand> {"??" <Operand>}
+<Nil Marker> ::= <Operand> "?"
+```

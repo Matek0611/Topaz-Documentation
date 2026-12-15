@@ -31,6 +31,7 @@ Terminal drawing and input are provided by the built-in [`Core.TUI`](../core-lib
 | [Crystal](crystal/index.md) | Desktop controls, views, editing, docking, ribbons, and themes built on `Core.GUI`. See also [shared design features](crystal/design.md) and [toast notifications](crystal/toasts.md). |
 | [AppKit](appkit.md) | Application events, localization, logging, and settings written in Topaz. |
 | [REST](rest.md) | Attribute-routed HTTP and HTTPS APIs, JSON responses, and socketless request tests. |
+| [UnitTest](unittest/index.md) | Unit tests with attribute fixtures, fluent assertions, spies, and TAP, JSON, and JUnit reports. |
 
 ## Native bindings
 

@@ -1,6 +1,5 @@
 ---
 icon: material/server-network-outline
-status: new
 description: The topaz-lsp language server, its capabilities, and how to use it from any editor.
 tags:
     - Tools
@@ -9,7 +8,7 @@ tags:
 
 # Language server
 
-`topaz-lsp` is a [Language Server Protocol](https://microsoft.github.io/language-server-protocol/) server for Topaz. It analyzes source without running it and answers editor requests for diagnostics, completion, navigation, and formatting. The [Visual Studio Code](../extensions/vscode.md) and [IntelliJ IDEA](../extensions/intellij-idea.md) extensions start it for you. You can also connect it to any editor with LSP support.
+`topaz-lsp` is a [Language Server Protocol](https://microsoft.github.io/language-server-protocol/) server for Topaz. It analyzes source without running it and answers editor requests for diagnostics, completion, navigation, and formatting. The [Visual Studio Code](extensions/vscode.md) and [IntelliJ IDEA](extensions/intellij-idea.md) extensions start it for you. You can also connect it to any editor with LSP support.
 
 ```text
 topaz-lsp [--packages=<directory>] [--language=en|pl|auto]
@@ -44,7 +43,7 @@ The server reports these capabilities during `initialize`. Text synchronization 
 | Folding ranges | `textDocument/foldingRange` | |
 | Semantic tokens | `textDocument/semanticTokens/full` | Token types: `keyword`, `variable`, `operator`, `type`, `comment`, `number`, `string`, `function`, `property`, `enumMember`. No modifiers. |
 
-Not provided: workspace symbols, code actions, call hierarchy, document links, and debugging. The [editor extensions](../extensions/index.md) inherit these limits.
+Not provided: workspace symbols, code actions, call hierarchy, document links, and debugging. The [editor extensions](extensions/index.md) inherit these limits.
 
 ## Connect another editor
 

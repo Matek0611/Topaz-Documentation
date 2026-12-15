@@ -1,6 +1,5 @@
 ---
 icon: material/package-variant
-status: new
 description: How the interpreter finds packages and resolves use statements, and how to create your own package.
 tags:
     - Tools

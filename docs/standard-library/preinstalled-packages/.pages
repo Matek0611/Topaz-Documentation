@@ -3,4 +3,5 @@ arrange:
   - appkit
   - crystal
   - rest
+  - unittest
   - native-bindings

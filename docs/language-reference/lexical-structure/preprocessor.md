@@ -47,6 +47,20 @@ PrintLine('Other target');
 
 The first true branch is included. Later conditions and directives in inactive branches are not evaluated. Nest directives by giving each `|if ...|` its own `|end|`. Use `ndef(Name)` when a branch should apply only if the name has not been defined.
 
+## Syntax
+
+Each directive sits between vertical bars. `def`, `ndef`, `val`, `warn`, and `fatal` are alternative spellings.
+
+```bnf
+<Directive> ::= "|" <Directive Body> "|"
+<Directive Body> ::= <Define> | <Undefine> | <Value> | <Condition> | <Diagnostic>
+<Define> ::= ("define" | "def") <Name> ["(" <Parameters> ")"] [":=" <Expression>]
+<Undefine> ::= ("undefine" | "ndef") <Name>
+<Value> ::= ("value" | "val") <Expression>
+<Condition> ::= "if" <Expression> | "else" ["if" <Expression>] | "end"
+<Diagnostic> ::= ("warning" | "warn" | "error" | "fatal") <Message>
+```
+
 ## Reject an unsupported build
 
 Use `|error Message|` in an active branch when unsupported code should fail before execution. Native package modules use this pattern to reject an incompatible platform or pointer width. Do not use it to validate input already read by a running program.

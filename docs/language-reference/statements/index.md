@@ -40,3 +40,35 @@ PrintLine(Total);
 This prints `10`: zero is skipped, and the loop stops before adding `99`. Use `while` when the next iteration depends on a condition checked before each pass. Use `repeat` when the body must run at least once. Use a counted `for` for numeric bounds and `for ... in` for values from a collection or generator.
 
 Declare accumulators before a loop when their values must survive between iterations. A local declared in a `repeat` body is initialized for each pass; a loop-body local is not a substitute for state carried from the previous pass. See [Loop-body declarations](../lexical-structure/compound-statements.md#loop-body-declarations).
+
+## Syntax
+
+```bnf
+<Statement> ::= <Block Statement> | <If Statement> | <Case Statement> | <Loop Statement> | <Try Statement> | <Jump Statement> | <Synchronized Statement> | <Assembly Block> | <Assignment or Call> ";"
+<Loop Statement> ::= <While Statement> | <Repeat Statement> | <For Statement>
+<Jump Statement> ::= <Break Statement> | <Continue Statement> | <Exit Statement> | <Raise Statement> | <Yield Statement>
+<Break Statement> ::= "break" ["(" (<Levels> | "exit") ")"] ["if" <Expression>] ";"
+<Continue Statement> ::= "continue" ["(" (<Levels> | "exit") ")"] ["if" <Expression>] ";"
+<Exit Statement> ::= "exit" ["*"] [<Expression>] ";"
+<Raise Statement> ::= "raise" [<Expression>] ";"
+<Yield Statement> ::= "yield" <Expression> ";"
+```
+
+The blocks `if`, `case`, the loops, and `try` are described in [Compound Statements](../lexical-structure/compound-statements.md); `asm` is described in [Portable Assembly](../assembly/index.md).
+
+## Leave several loops
+
+`break(n)` and `continue(n)` act on the `n`-th enclosing loop. `exit*` ends the whole program, with an optional exit code, even from inside a function.
+
+```topaz
+for var I in [1, 2, 3] do begin
+  for var J in [1, 2, 3] do begin
+    break(2) if J = 2;
+    PrintLine("${I}-${J}");
+  end;
+end;
+```
+
+```text
+1-1
+```

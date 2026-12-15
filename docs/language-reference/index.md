@@ -21,6 +21,7 @@ Use this reference to look up Topaz syntax, runtime behavior, and built-in APIs.
 | [Composition-oriented programming](composition-oriented-programming/index.md) | Functions, components, features, properties, events, and attributes. |
 | [Concurrency](concurrency/index.md) | Async functions, tasks, synchronization, cancellation, and shared state. |
 | [Runtime](runtime/index.md) | Optimization levels, execution paths, and host integration. |
+| [Portable Assembly](assembly/index.md) | `asm` blocks, `@Assembly` functions, and the full instruction reference. |
 
 ## Runtime and integration
 

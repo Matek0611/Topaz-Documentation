@@ -120,7 +120,7 @@ Use `synchronized` to protect a statement or block that accesses shared state. S
 <Counted Bounds> ::= ":=" <Expression> ".." <Expression> [":" <Expression>]
 <Case Branch> ::= <Expression> {"," <Expression>} ":" <Statement>
 <Try Statement> ::= "try" {<Statement>} (<Except Clause> [<Finally Clause>] | <Finally Clause>) "end" ";"
-<Except Clause> ::= "except" ({<Statement>} | "of" <Typed Handler> {<Typed Handler>})
-<Typed Handler> ::= <Type Name> {"," <Type Name>} ":" <Statement>
+<Except Clause> ::= "except" ({<Statement>} | "of" <Typed Handler> {<Typed Handler>} ["else" {<Statement>}])
+<Typed Handler> ::= <Type Name> {"," <Type Name>} ["as" <Name>] ":" <Statement> {<Statement>}
 <Finally Clause> ::= "finally" {<Statement>}
 ```

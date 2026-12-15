@@ -1,6 +1,5 @@
 ---
 icon: material/translate
-status: new
 description: Change the language of interpreter messages and create new translations.
 tags:
     - Tools

@@ -6,7 +6,7 @@ tags:
 
 # Topaz for Visual Studio Code
 
-The Topaz extension adds syntax highlighting, bracket matching, auto-indent, snippets, and a basic outline to VS Code. With [`topaz-lsp`](../tools/language-server.md), it also provides semantic highlighting, completion, hover documentation, signature help, formatting, and inline diagnostics.
+The Topaz extension adds syntax highlighting, bracket matching, auto-indent, snippets, and a basic outline to VS Code. With [`topaz-lsp`](../language-server.md), it also provides semantic highlighting, completion, hover documentation, signature help, formatting, and inline diagnostics.
 
 ## Install the extension
 
@@ -57,7 +57,7 @@ Choose **Tasks: Run Task** and select **Run Topaz main script**. The task passes
 |---|---|
 | `script` | Required `.tpz` file to execute. A relative path is resolved from the task's workspace folder. |
 | `args` | Program arguments passed after the script path. Keep each argument in a separate array item. |
-| `interpreterOptions` | Options passed before the script path. Attach values with `=`, as in `--friendly-errors=false`; a detached value is read as the script name. See the [command-line reference](../tools/command-line.md#options). |
+| `interpreterOptions` | Options passed before the script path. Attach values with `=`, as in `--friendly-errors=false`; a detached value is read as the script name. See the [command-line reference](../command-line.md#options). |
 | `cwd` | Working directory for the process. Set this when your program opens relative paths from a different directory. |
 | `env` | Environment variables supplied to the task process. |
 | `optimizationLevel` | Optional interpreter optimization level from `0` to `4`. |

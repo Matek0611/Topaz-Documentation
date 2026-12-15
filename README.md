@@ -17,7 +17,7 @@ Zensical builds the sidebar from the directories and Markdown files. Put built-i
 
 ## Tools layout
 
-Put documentation for programs and file formats (interpreter command line, terminal IDE, package manifests, localization, language server) under `docs/tools/`. Verify behavior against the interpreter before documenting it: build or use `release/bin/topaz`, run the example, and record exact output and exit codes.
+Put documentation for programs and file formats (interpreter command line, terminal IDE, package manifests, localization, language server, editor extensions) under `docs/tools/`. Verify behavior against the interpreter before documenting it: build or use `release/bin/topaz`, run the example, and record exact output and exit codes.
 
 ## Tags and status markers
 

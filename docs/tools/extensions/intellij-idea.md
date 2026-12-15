@@ -52,7 +52,7 @@ Use **Tools > Topaz Interactive Console** to start the interpreter in interactiv
 | **Interpreter options** | Switches for Topaz itself, applied before the script path. |
 | **Environment variables** | Values supplied to the process. Choose whether to inherit the parent environment. |
 
-For example, set **Script** to `hello.tpz` from [Get started](../get-started.md) and choose the directory containing the file as the **Working directory**. The run console should show `Hello, Jan Kowalski!`. If you change a run configuration and get a different result from the command line, check the working directory and environment before changing the script.
+For example, set **Script** to `hello.tpz` from [Get started](../../get-started.md) and choose the directory containing the file as the **Working directory**. The run console should show `Hello, Jan Kowalski!`. If you change a run configuration and get a different result from the command line, check the working directory and environment before changing the script.
 
 ## Check feature availability
 

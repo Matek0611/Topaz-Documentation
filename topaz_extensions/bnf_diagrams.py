@@ -1,6 +1,7 @@
 import re
 import html
 import io
+import logging
 import uuid
 import railroad
 from markdown.extensions import Extension
@@ -340,7 +341,10 @@ class BnfRailroadPreprocessor(Preprocessor):
             try:
                 svg_html = convert_bnf_to_svg(code)
                 return f"\n\n{svg_html}\n\n"
-            except Exception:
+            except Exception as error:
+                # Keep the source block, but say why there is no diagram.
+                logging.getLogger("MARKDOWN").warning(
+                    "BNF diagram not generated (%s): %s", error, code.strip().splitlines()[:1])
                 return match.group(0)
 
         new_text = self.RE_BNF.sub(replace_match, text)

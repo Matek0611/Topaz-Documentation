@@ -39,6 +39,43 @@ end;
 
 The program prints `Recording failure`, `Releasing resources`, and `Invalid example state` in that order. The inner handler does not turn a failure into success. Rethrowing lets the outer handler decide what to do next.
 
+## Name the exception, list types, add a fallback
+
+In a typed handler, `as Name` gives the exception a name, several types can be separated with commas, and `else` handles anything no earlier type matched.
+
+```topaz
+use Core.Diagnostics(AssertTrue);
+
+try
+  AssertTrue(false, 'first');
+except of ERuntimeException as Problem:
+  PrintLine(Problem.&Message = exception.&Message);
+end;
+
+try
+  AssertTrue(false, 'second');
+except of Integer, Boolean:
+  PrintLine('not this one');
+else
+  PrintLine('fallback');
+end;
+```
+
+```text
+true
+fallback
+```
+
+## Syntax
+
+```bnf
+<Try Statement> ::= "try" {<Statement>} (<Except Clause> [<Finally Clause>] | <Finally Clause>) "end" ";"
+<Except Clause> ::= "except" ({<Statement>} | "of" <Typed Handler> {<Typed Handler>} ["else" {<Statement>}])
+<Typed Handler> ::= <Type Name> {"," <Type Name>} ["as" <Name>] ":" <Statement> {<Statement>}
+<Finally Clause> ::= "finally" {<Statement>}
+<Raise Statement> ::= "raise" [<Expression>] ";"
+```
+
 ## Return through `finally`
 
 ```topaz

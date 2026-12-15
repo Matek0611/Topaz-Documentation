@@ -15,7 +15,12 @@ Get the Topaz interpreter for your operating system and CPU architecture. The su
 
 ## License
 
-Topaz is based on the BSD 3-Clause license.
+Topaz is open source under the **Apache License 2.0**, except the logo and icons, which are [all rights reserved](https://github.com/Matek0611/Topaz-Interpreter/blob/main/ARTWORK.md). Copyright 2022-2026 Marcin Stefanowicz.
+
+- If you distribute Topaz or a modified version, including the runtime inside your application, include a copy of the license and the contents of [NOTICE](https://github.com/Matek0611/Topaz-Interpreter/blob/main/NOTICE), and mark any files you changed.
+- A "Made with Topaz" line in your application's About box is appreciated. It is a request, not a condition of the license.
+- The name and logo are covered by the [trademark note](https://github.com/Matek0611/Topaz-Interpreter/blob/main/TRADEMARKS.md).
+- Versions published before this change remain available under BSD-3-Clause.
 
 [See full content :material-arrow-top-right:](https://github.com/Matek0611/Topaz-Interpreter/blob/main/LICENSE){ .md-button }
 
