@@ -8,7 +8,7 @@ tags:
 
 # Assembly Performance
 
-Where your assembly runs depends on what it uses. Every path gives the **same results**; only speed differs.
+Where your assembly runs depends on what it uses. Every path gives the **same results**. Only speed differs.
 
 ## Direct translation to machine code
 
@@ -69,10 +69,34 @@ Run it with and without `TOPAZ_NO_AUTOJIT=1` and compare the times on your own m
 
 ## Not implemented yet
 
-- SIMD instructions for vectors.
+- Native SSE forms for the remaining vector instructions. Those run one lane at a time.
 - Direct translation of memory operands and calls, range-check hoisting, and inlining of assembly functions.
 - Moving an inline block into its own native function when the surrounding code cannot be compiled.
 - Testing on ARM64 hardware.
+
+## Platform support
+
+Portable assembly runs everywhere the interpreter runs. Direct machine code depends on the processor of the running interpreter, not on the operating system.
+
+:::compatibility
+{
+  "Windows": [
+    {"feature": "Portable execution", "support": "full", "version": "Lowered to Topaz code. Bytecode or JIT"},
+    {"feature": "Direct x86-64 machine code", "support": "full", "version": "Eligible numeric functions on x64 builds"},
+    {"feature": "Direct ARM64 machine code", "support": "partial", "version": "Implemented, but not yet tested on ARM64 hardware"}
+  ],
+  "macOS": [
+    {"feature": "Portable execution", "support": "full", "version": "Lowered to Topaz code. Bytecode or JIT"},
+    {"feature": "Direct x86-64 machine code", "support": "full", "version": "Eligible numeric functions on x64 builds"},
+    {"feature": "Direct ARM64 machine code", "support": "partial", "version": "Implemented, but not yet tested on ARM64 hardware"}
+  ],
+  "Linux": [
+    {"feature": "Portable execution", "support": "full", "version": "Lowered to Topaz code. Bytecode or JIT"},
+    {"feature": "Direct x86-64 machine code", "support": "full", "version": "Eligible numeric functions on x64 builds"},
+    {"feature": "Direct ARM64 machine code", "support": "partial", "version": "Implemented, but not yet tested on ARM64 hardware"}
+  ]
+}
+:::
 
 ## See also
 

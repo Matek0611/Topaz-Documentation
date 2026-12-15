@@ -25,6 +25,81 @@ PrintLine(AbsoluteLong(-42));
 
 On Windows the example prints `42`. It requires the bundled `StdC` package. Loading a module does not prove its native symbols are present because the loader resolves them when called.
 
+## Pass a Topaz function to native code
+
+Many C libraries take a function pointer, for example a comparer for `qsort`. `FunctionType(Result, Arg1, Arg2, ...)(Function)` wraps a Topaz function or anonymous function in a native callback and returns it as a `Pointer`.
+
+- The first argument is the result type. Write `nil` for a function that returns nothing.
+- The remaining arguments are the parameter types, in order.
+- Use the native-compatible types: integers, `Single`, `Double` and `Pointer`.
+- A parameter declared with `ref` is passed to native code by address. Name its type after the result, for example `FunctionType(nil, Double)(Scale)`.
+
+```topaz
+use StdC.StdLib(qsort, free);
+use StdC.Memory(Alloc, ReadInt32, WriteInt32);
+
+function Ascending(A: Pointer, B: Pointer): Integer;
+  var X := ReadInt32(A);
+  var Y := ReadInt32(B);
+  Result := 0;
+  if X < Y then Result := -1;
+  if X > Y then Result := 1;
+end;
+
+var Items := Alloc(16);
+try
+  var Values: array of Integer := [30, -1, 20, 5];
+  for var I := 0..3 do WriteInt32(Items, Values[I], I * 4);
+  qsort(Items, LongNatural(4), LongNatural(4),
+    FunctionType(Integer, Pointer, Pointer)(Ascending));
+  for var I := 0..3 do PrintLine(ReadInt32(Items, I * 4));
+finally
+  free(Items);
+end;
+```
+
+```text
+-1
+5
+20
+30
+```
+
+The C library calls `Ascending` for each comparison, and the array ends up sorted.
+
+### Call a callback from Topaz
+
+A callback that you keep in an untyped variable can also be called from Topaz. This is handy for testing it before you hand it to native code.
+
+```topaz
+function AddOne(Value: Integer): Integer;
+  exit Value + 1;
+end;
+
+var Step := 10;
+var Callback := FunctionType(Integer, Integer)(AddOne);
+var Add := FunctionType(Integer, Integer)(^function(V: Integer): Integer; Result := V + Step; end);
+
+PrintLine(Callback(41));
+PrintLine(Add(5));
+```
+
+```text
+42
+15
+```
+
+Once you store the callback in a `Pointer` variable, a field or an array element, it is only an address. Native code can call it, but Topaz code cannot.
+
+### Lifetime and threads
+
+- **Lifetime:** a callback stays valid while anything refers to it, such as a variable, a record field, an array element or native code that stored the pointer. Topaz releases it after the last reference goes away. A callback that is only a temporary argument stays alive while native code runs it.
+- **Closures:** an anonymous function keeps the variables it uses, as in the `Step` example above.
+- **Threads:** native code may call a callback from another thread. The call re-enters the interpreter.
+- **Errors:** raise no exception across the native boundary. Handle errors inside the callback and return a status.
+
+See [StdC](../standard-library/preinstalled-packages/native-bindings/stdc/stdlib.md) for `qsort` and `bsearch`.
+
 ## Host the interpreter
 
 Embedding runs Topaz inside your application process. It does not start the `topaz` command-line executable. Use a shared library and the `topaz.h` from the same interpreter source revision.
@@ -54,12 +129,12 @@ Install Lazarus with Free Pascal for the host's target architecture. From the ro
     lazbuild --ws=cocoa interpreter/tpzlib/topaz.lib.lpi
     ```
 
-Look in `release/bin` for `topazlib.dll` on Windows, `libtopazlib.so` on Linux, or `libtopazlib.dylib` on macOS. The public header is `interpreter/tpzlib/topaz.h`. Match the host process architecture to the library architecture. An ARM64 process cannot load an x64 library directly.
+Look in the `bin` folder of the Topaz folder for `topazlib.dll` on Windows, `libtopazlib.so` on Linux, or `libtopazlib.dylib` on macOS. The public header is `interpreter/tpzlib/topaz.h`. Match the host process architecture to the library architecture. An ARM64 process cannot load an x64 library directly.
 
 ### Use the C ABI from a host
 
 1. Call `TopazCreateInterpreter(&handle)` and check its Boolean result. The handle is opaque. Do not dereference it.
-2. Before running a program, use `TopazSetPackagesPath` if it imports preinstalled packages. Pass the directory that **contains** the package folders, such as `release/packages`. Check the return value.
+2. Before running a program, use `TopazSetPackagesPath` if it imports preinstalled packages. Pass the directory that **contains** the package folders, such as the `packages` folder of the Topaz folder. Check the return value.
 3. Optionally install callbacks with `TopazSetInterpreterEvent`. Use `TopazOutputCallback` for both output and error text. The callback receives a pointer and a length in UTF-16 code units. Copy the text before returning and do not assume the callback buffer is null-terminated. Keep callback functions and user data alive until execution finishes and the interpreter is freed or the callbacks are replaced.
 4. Run named source text with `TopazRunCode` or a script file with `TopazRunFile`. If the call returns `false`, read `TopazGetExitCode` and `TopazGetLastError` before the next run. You can call `TopazGetLastError(handle, NULL, 0)` to get the message length, then allocate that many `tpzchar` elements plus one for the terminator. An explicit nonzero script exit can have an exit code but no message.
 5. After execution has finished, call `TopazFreeInterpreter(&handle)` and check its result. Do not reuse the handle after freeing it.
@@ -173,19 +248,19 @@ Run the host from the interpreter checkout if that is where you created the proj
 === "Windows PowerShell"
 
     ```powershell
-    dotnet run --project .\TopazHost -- .\release\bin\topazlib.dll
+    dotnet run --project .\TopazHost -- .\bin\topazlib.dll
     ```
 
 === "Linux"
 
     ```sh
-    dotnet run --project ./TopazHost -- ./release/bin/libtopazlib.so
+    dotnet run --project ./TopazHost -- ./bin/libtopazlib.so
     ```
 
 === "macOS"
 
     ```sh
-    dotnet run --project ./TopazHost -- ./release/bin/libtopazlib.dylib
+    dotnet run --project ./TopazHost -- ./bin/libtopazlib.dylib
     ```
 
 The host prints `Hello from Topaz` through its output callback. The static delegate keeps the callback alive. The code uses .NET's platform calling convention and explicitly marshals Boolean returns as one byte. To check the error path, replace the Topaz source string with `var Count := ;`. The host should report a Topaz error, free the handle, and return a nonzero process exit code.

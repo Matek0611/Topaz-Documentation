@@ -26,7 +26,7 @@ Use built-in controls when their existing behavior matches your needs. Bundled `
 | Component | Appropriate use | State or behavior |
 |---|---|---|
 | `TextLabel` | Display status, a caption, or instructions | Assign `Text` when the displayed value changes. |
-| `Button` | Request a one-time action | Set its `Text` caption and attach a `click` handler through `Events`. |
+| `Button` | Request a one-time action | Set its `Text` caption and attach a `Click` handler through `Events`. |
 | `CheckBox` | Let the user enable or disable an option | Use `Checked` for the Boolean state rather than reading the caption. |
 | `Panel` | Lay out related controls | Attach visual children with `AddChild`. Use `Update` to set layout properties together. |
 | `ScrollView` | Make oversized content reachable | Attach content to the scroll container and [configure its scrollbars](components.md#scrollbars) there. |
@@ -39,7 +39,7 @@ Use the [desktop counter tutorial](../../../get-started.md#6-build-a-desktop-cou
 |---|---|
 | `TextLabel` | Assign `Text` to display a caption or a status. Use `Update` with `FontSize` for headings. |
 | `TextBox` | Read or set `Text`. Set `Placeholder` for an empty-field hint, `Multiline` for a text area, or `Password` to mask displayed characters. Masking does not turn the value into secure storage. |
-| `Button` | Set `Text` and handle `click`, or assign an `Action` for a command shared with other controls. `Source: Graphic` supplies an optional image. |
+| `Button` | Set `Text` and handle `Click`, or assign an `Action` for a command shared with other controls. `Source: Graphic` supplies an optional image. |
 | `CheckBox`, `ToggleSwitch` | Use `Checked: Boolean` for an independent on/off value. Set `Enabled` through `Update` to disable interaction without hiding the control. |
 | `RadioButton` | Give related controls the same `Group` setting and read `Checked` to determine the selected choice. Use a distinct group name for an independent set. |
 | `ComboBox`, `ListBox` | Add one choice with `AddItem(Text)`, or replace choices with the `Items` map setting using `|` between items. `SelectedIndex` is zero-based. Use `select` to respond to a selection. |

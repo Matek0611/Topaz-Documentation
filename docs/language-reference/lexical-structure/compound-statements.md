@@ -58,7 +58,7 @@ until Passes = 3;
 PrintLine(Total);
 ```
 
-`Current` is local to the body and is initialized from the current `Passes` value each time; `Total` is declared outside so it can accumulate. The output is `6`.
+`Current` is local to the body and is initialized from the current `Passes` value each time. `Total` is declared outside so it can accumulate. The output is `6`.
 
 Use `inline if Condition then Value else OtherValue` when you need a conditional expression rather than a statement.
 

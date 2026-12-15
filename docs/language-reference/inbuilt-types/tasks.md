@@ -48,6 +48,29 @@ PrintLine(Combined);
 
 The script prints `25` regardless of completion order. Handle failures around `Wait()` or `&Result`, where the task's error is propagated to the caller. Cancellation is a request rather than a guarantee that work never ran. In particular, do not use `Cancel()` to undo side effects.
 
+## Check a task without blocking
+
+`IsDone` and `Status` read the task's state and return immediately, while `Wait()` blocks until the task finishes.
+
+```topaz
+@Async function Square(Value: Integer): Integer;
+  exit Value * Value;
+end;
+
+var Pending := Square(7);
+PrintLine(Pending.Wait());
+PrintLine(Pending.IsDone);
+PrintLine(Pending.Status);
+```
+
+```text
+49
+true
+done
+```
+
+Use `Status` to tell the final states apart: `done` for a result, `faulted` for an error (read it from `Error`), and `canceled` after `Cancel()`. See [Asynchronous functions](../concurrency/async-functions.md#handle-a-failure) for failure and cancellation examples.
+
 ## Syntax
 
 ```bnf

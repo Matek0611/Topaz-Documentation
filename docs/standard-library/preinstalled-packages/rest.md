@@ -251,8 +251,14 @@ The package uses the interpreter's HTTP and TLS backends. HTTPS still binds to I
 
 :::compatibility
 {
-  "Windows": [{"feature": "HTTPS listener", "support": "partial", "version": "Uses Schannel. See the TLS reference for PEM and PKCS #12 credential requirements."}],
-  "macOS": [{"feature": "HTTPS listener", "support": "partial", "version": "Requires the OpenSSL runtime and uses PEM credentials."}],
-  "Linux": [{"feature": "HTTPS listener", "support": "partial", "version": "Requires the OpenSSL runtime and uses PEM credentials."}]
+  "Windows": [
+    {"feature": "HTTPS listener", "support": "full", "version": "Uses Schannel. See the TLS reference for PEM and PKCS #12 credential requirements."}
+  ],
+  "macOS": [
+    {"feature": "HTTPS listener", "support": "full", "version": "Requires the OpenSSL runtime and uses PEM credentials."}
+  ],
+  "Linux": [
+    {"feature": "HTTPS listener", "support": "full", "version": "Requires the OpenSSL runtime and uses PEM credentials."}
+  ]
 }
 :::

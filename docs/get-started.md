@@ -181,7 +181,7 @@ PrintLine(SubscriberCount('document.saved'));
 
 ### Set the package directory when discovery fails
 
-Pass `-p` followed by the directory containing the package folders, not the `appkit` folder itself. The commands below assume a `packages` directory in the current working directory. Substitute its actual path if it is elsewhere. In the interpreter source checkout, it is `release/packages`.
+Pass `-p` followed by the directory containing the package folders, not the `appkit` folder itself. The commands below assume a `packages` directory in the current working directory. Substitute its actual path if it is elsewhere. In the Topaz folder, it is `packages`.
 
 === "Windows PowerShell"
 
@@ -221,7 +221,7 @@ Status.Text := 'Clicks: 0';
 var Increment := Button();
 Increment.Text := 'Add one';
 
-Increment.Events['click'] := ^@VarArgs function(): Boolean;
+Increment.Events['Click'] := ^@VarArgs function(): Boolean;
   Clicks += 1;
   Status.Text := 'Clicks: ' + String(Clicks);
   Result := true;
@@ -252,8 +252,8 @@ Run `counter.tpz` the same way as the other scripts. A window titled **Click cou
 | [`Window()`](standard-library/core-library/graphical-user-interface/window.md) | Creates the top-level window. `Title` sets its caption and `Show()` makes it visible. |
 | [`Panel()`](standard-library/core-library/graphical-user-interface/components.md) | Groups the controls and manages their layout. `Update` applies the property map. `AddChild` attaches each control to the panel. |
 | `TextLabel()` | Creates a display-only control. Assign `Status.Text` whenever the displayed count changes. |
-| `Button()` | Creates a control the user can activate. Assign the visible label through `Text` and the behavior through the `click` entry in `Events`. |
-| [`Events['click']`](standard-library/core-library/graphical-user-interface/events.md) | Stores the callback. The `^` introduces an anonymous function and `@VarArgs` lets it accept arguments supplied by the event source. This callback does not need to read them. |
+| `Button()` | Creates a control the user can activate. Assign the visible label through `Text` and the behavior through the `Click` entry in `Events`. |
+| [`Events['Click']`](standard-library/core-library/graphical-user-interface/events.md) | Stores the callback. The `^` introduces an anonymous function and `@VarArgs` lets it accept arguments supplied by the event source. This callback does not need to read them. |
 | [`App.Run()`](standard-library/core-library/graphical-user-interface/application.md) | Starts the application event loop. Finish constructing the window and installing handlers before calling it. Code after it runs only when the loop returns. |
 
 ## If a command fails

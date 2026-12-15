@@ -25,7 +25,7 @@ The `#` is optional before a number, but writing it keeps constants easy to spot
 Constants are accepted only where an instruction's syntax says `operand`: `mov`, `movi`, the last operand of integer and bit instructions, `cmp`, `fcmp`, and a memory index. The `f...` [floating-point instructions](instructions/floating-point.md) take registers only.
 
 !!! note
-    A `'...'` string cannot contain an apostrophe, the same as in [Topaz strings](../lexical-structure/strings.md). Use `"..."` for such text.
+    Strings follow the [Topaz rules](../lexical-structure/strings.md). A `'...'` string has no escapes, so it cannot contain an apostrophe. Use `"..."` for such text, where `\"` writes a quote. Doubling a quote (`'it''s'`) is an error.
 
 ## Memory operands
 

@@ -33,7 +33,11 @@ The Topaz plugin adds highlighting, bracket matching, commenting, live templates
 
 Open **Settings > Languages & Frameworks > Topaz**. Set the interpreter path to run scripts and the language server path to enable editing assistance. If the project uses preinstalled packages, set **Packages directory** to the folder containing the packages, not an individual package folder.
 
-Empty executable paths use `TOPAZ_HOME`, then `release/bin` in a trusted project or up to three parent directories, then `PATH`. By default, the packages directory sits alongside the executable's directory, as in `release/packages` beside `release/bin`.
+Empty executable paths use `TOPAZ_HOME`, then the `bin` folder of a Topaz folder in a trusted project or up to three parent directories (in a source checkout that folder is `release`), then `PATH`. By default, the packages directory sits alongside the executable's directory, as in `packages` beside `bin` in the Topaz folder.
+
+To use a [package set](../packages/index.md#package-sets), enter it in **Package set**. Run configurations pass it to the interpreter as `--package-set`. Set **tpm.tpz** to the path of the [tpm](../packages/tpm.md) script when the plugin cannot find it.
+
+The **Topaz Packages** tool window, on the right side, shows the installed packages and uses `tpm` to install and remove them.
 
 ## Create and run a script
 

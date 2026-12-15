@@ -34,4 +34,4 @@ Use this reference to look up Topaz syntax, runtime behavior, and built-in APIs.
 
 ## How to read API references
 
-The grammar and behavior sections describe what the current interpreter accepts. A module or platform table distinguishes API presence from native backend availability; follow its links for required libraries, tested operations, and platform-specific limits. When documenting a behavior that depends on a backend, validate it on the target operating system and architecture rather than inferring it from a successful import.
+The grammar and behavior sections describe what the current interpreter accepts. A module or platform table distinguishes API presence from native backend availability. Follow its links for required libraries, tested operations, and platform-specific limits. When documenting a behavior that depends on a backend, validate it on the target operating system and architecture rather than inferring it from a successful import.

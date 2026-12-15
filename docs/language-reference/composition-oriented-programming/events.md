@@ -32,7 +32,7 @@ PrintLine(Increment(41));
 
 Use a named alias for a typed event variable. Subscription or dispatch conventions, where provided, belong to the API exposing the event.
 
-An event prototype may carry `@Async`. Calling a value with that prototype returns a task; the callback body runs asynchronously. It cannot declare `ref` parameters. See [Asynchronous Functions](../concurrency/async-functions.md) for waiting on results, handling failures, and synchronization.
+An event prototype may carry `@Async`. Calling a value with that prototype returns a task. The callback body runs asynchronously. It cannot declare `ref` parameters. See [Asynchronous Functions](../concurrency/async-functions.md) for waiting on results, handling failures, and synchronization.
 
 ## Capture context in a callback
 

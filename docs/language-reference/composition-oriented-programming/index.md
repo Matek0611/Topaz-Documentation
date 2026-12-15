@@ -7,7 +7,7 @@ tags:
 
 # Composition-Oriented Programming
 
-Topaz composes behavior through concrete components and reusable features instead of relying on class inheritance. Components own instance state; features describe reusable methods and required fields.
+Topaz composes behavior through concrete components and reusable features instead of relying on class inheritance. Components own instance state. Features describe reusable methods and required fields.
 
 | Task | Reference |
 |---|---|

@@ -46,46 +46,58 @@ The [Preinstalled Packages](preinstalled-packages/index.md) reference explains h
 | Build an interactive terminal interface | [`Core.TUI`](core-library/files-streams-and-console/terminal.md) |
 | Manage settings, events, logs, and translations | [AppKit](preinstalled-packages/appkit.md) |
 | Build and test a local REST API | [REST](preinstalled-packages/rest.md) |
-| Call C library functions | [StdC](preinstalled-packages/native-bindings/stdc.md) |
+| Call C library functions | [StdC](preinstalled-packages/native-bindings/stdc/index.md) |
 | Use POSIX or Linux-specific APIs | [Unix](preinstalled-packages/native-bindings/unix.md) and [Linux](preinstalled-packages/native-bindings/linux.md) |
 | Call platform frameworks or native APIs | [Windows](preinstalled-packages/native-bindings/windows.md), [Apple](preinstalled-packages/native-bindings/apple.md), and [ObjC](preinstalled-packages/native-bindings/objc.md) |
 
 ## Core library compatibility
 
-This table summarizes the important backends in the current source tree. It is not a minimum-OS or device certification matrix; use the linked API pages for runtime prerequisites, tested behavior, and feature-specific limitations. A module import alone does not confirm that an optional native library, driver, or graphical session is available.
+This table summarizes the important backends in the current source tree. It is not a minimum-OS or device certification matrix. Use the linked API pages for runtime prerequisites, tested behavior, and feature-specific limitations. A module import alone does not confirm that an optional native library, driver, or graphical session is available.
 
 :::compatibility
 {
-"Windows": [
-{"feature": "Math and regular expressions", "support": "full"},
-{"feature": "Standard I/O and streams", "support": "full"},
-{"feature": "OS integration", "support": "partial", "version": "Win32 shell and theme APIs"},
-{"feature": "Desktop GUI", "support": "partial", "version": "Win32"},
-{"feature": "Dialogs", "support": "partial", "version": "Native Windows services"},
-{"feature": "GPU kernels", "support": "partial", "version": "Direct3D 12; 64-bit integers require device and compiler support"},
-{"feature": "HTTP networking", "support": "full", "version": "HTTP server listens on IPv4 loopback"},
-{"feature": "HTTPS/TLS", "support": "partial", "version": "Schannel; PKCS #12 server credentials supported"}
-],
-"macOS": [
-{"feature": "Math and regular expressions", "support": "full"},
-{"feature": "Standard I/O and streams", "support": "full"},
-{"feature": "OS integration", "support": "partial", "version": "OpenPath, Reveal, and IsDarkMode return false"},
-{"feature": "Desktop GUI", "support": "partial", "version": "Cocoa"},
-{"feature": "Dialogs", "support": "partial", "version": "Native services required"},
-{"feature": "GPU kernels", "support": "no", "version": "Metal kernel translation is not implemented; Core.GPU host functions remain available"},
-{"feature": "HTTP networking", "support": "full", "version": "HTTP server listens on IPv4 loopback"},
-{"feature": "HTTPS/TLS", "support": "partial", "version": "OpenSSL runtime required; PKCS #12 server credentials unavailable"}
-],
-"Linux": [
-{"feature": "Math and regular expressions", "support": "full"},
-{"feature": "Standard I/O and streams", "support": "full"},
-{"feature": "OS integration", "support": "partial", "version": "OpenPath, Reveal, and IsDarkMode return false"},
-{"feature": "Desktop GUI", "support": "partial", "version": "GTK 3 runtime and graphical session"},
-{"feature": "Dialogs", "support": "no", "version": "Not implemented in GTK backend"},
-{"feature": "GPU kernels", "support": "partial", "version": "Vulkan, OpenCL, or CPU fallback; device/compiler capabilities apply"},
-{"feature": "HTTP networking", "support": "full", "version": "HTTP server listens on IPv4 loopback"},
-{"feature": "HTTPS/TLS", "support": "partial", "version": "OpenSSL runtime required; PKCS #12 server credentials unavailable"}
-]
+  "Windows": [
+    {"feature": "Math and regular expressions", "support": "full"},
+    {"feature": "Standard I/O and streams", "support": "full"},
+    {"feature": "OS integration", "support": "full", "version": "Win32 shell and theme APIs"},
+    {"feature": "Desktop GUI", "support": "full", "version": "Win32"},
+    {"feature": "Dialogs", "support": "full", "version": "Native Windows dialogs"},
+    {"feature": "GPU kernels", "support": "full", "version": "Direct3D 12. 64-bit integers need device and compiler support"},
+    {"feature": "HTTP networking", "support": "full", "version": "HTTP server listens on IPv4 loopback"},
+    {"feature": "HTTPS/TLS", "support": "full", "version": "Schannel"},
+    {"feature": "PKCS #12 server credentials", "support": "full", "version": ".pfx and .p12 files"},
+    {"feature": "Terminal UI", "support": "full", "version": "Windows console"},
+    {"feature": "Processes and system information", "support": "full"},
+    {"feature": "Portable assembly", "support": "full", "version": "Runs everywhere. Direct machine code on x86-64 and ARM64"}
+  ],
+  "macOS": [
+    {"feature": "Math and regular expressions", "support": "full"},
+    {"feature": "Standard I/O and streams", "support": "full"},
+    {"feature": "OS integration", "support": "partial", "version": "OpenPath, Reveal, and IsDarkMode return false"},
+    {"feature": "Desktop GUI", "support": "full", "version": "Cocoa"},
+    {"feature": "Dialogs", "support": "full", "version": "Native Cocoa dialogs"},
+    {"feature": "GPU kernels", "support": "partial", "version": "Metal. Kernels that use Double values are not supported"},
+    {"feature": "HTTP networking", "support": "full", "version": "HTTP server listens on IPv4 loopback"},
+    {"feature": "HTTPS/TLS", "support": "full", "version": "OpenSSL runtime required"},
+    {"feature": "PKCS #12 server credentials", "support": "no", "version": "Not available"},
+    {"feature": "Terminal UI", "support": "full", "version": "POSIX terminal"},
+    {"feature": "Processes and system information", "support": "full"},
+    {"feature": "Portable assembly", "support": "full", "version": "Runs everywhere. Direct machine code on x86-64 and ARM64"}
+  ],
+  "Linux": [
+    {"feature": "Math and regular expressions", "support": "full"},
+    {"feature": "Standard I/O and streams", "support": "full"},
+    {"feature": "OS integration", "support": "partial", "version": "OpenPath, Reveal, and IsDarkMode return false"},
+    {"feature": "Desktop GUI", "support": "full", "version": "GTK 3. Needs the GTK runtime and a graphical session"},
+    {"feature": "Dialogs", "support": "partial", "version": "GTK 3 dialogs. Print and Authenticate are not supported"},
+    {"feature": "GPU kernels", "support": "full", "version": "Vulkan, OpenCL, or CPU fallback. Device and compiler capabilities apply"},
+    {"feature": "HTTP networking", "support": "full", "version": "HTTP server listens on IPv4 loopback"},
+    {"feature": "HTTPS/TLS", "support": "full", "version": "OpenSSL runtime required"},
+    {"feature": "PKCS #12 server credentials", "support": "no", "version": "Not available"},
+    {"feature": "Terminal UI", "support": "full", "version": "POSIX terminal"},
+    {"feature": "Processes and system information", "support": "full"},
+    {"feature": "Portable assembly", "support": "full", "version": "Runs everywhere. Direct machine code on x86-64 and ARM64"}
+  ]
 }
 :::
 

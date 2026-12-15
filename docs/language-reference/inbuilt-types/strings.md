@@ -42,6 +42,88 @@ A narrow C-compatible string pointer.
 
 A wide C-compatible string pointer.
 
+## What you can do with a string
+
+A string has no methods. Use operators for the basics and the [`Core.Text`](../../standard-library/core-library/text-and-encoding/text.md) functions for the rest.
+
+| Task | How |
+|---|---|
+| Join | `A + B` |
+| Repeat | `Text * 3` |
+| Compare | `=`, `<>`, `<`, `>`. The comparison is by code, so it is case sensitive and `'a' < 'B'` is `false`. |
+| Contains a substring | `'lo' in Text` |
+| Interpolate | `"Hi ${Name}"`. Only double-quoted strings interpolate. |
+| Length, slice, search, case, trim | `Length`, `Copy`, `Find`, `Upper`, `Lower`, `Trim` from `Core.Text` |
+| Replace or match a pattern | `Core.RegEx.Replace`, `Core.RegEx.Match` |
+
+```topaz
+var Greeting := 'Hello, World';
+
+PrintLine(Greeting * 2);
+PrintLine('World' in Greeting);
+PrintLine('x' in Greeting);
+PrintLine('apple' < 'banana');
+PrintLine('a' < 'B');
+PrintLine('abc' = 'ABC');
+```
+
+```text
+Hello, WorldHello, World
+true
+false
+true
+false
+false
+```
+
+```topaz
+use Core.Text(Length, Copy, Find, Upper, Lower, Trim, Insert, Delete);
+
+var Text := Trim('  Hello, World  ');
+PrintLine(Length(Text));
+PrintLine(Upper(Text));
+PrintLine(Lower(Text));
+PrintLine(Copy(Text, 0, 5));
+PrintLine(Find(Text, 'World', 0));
+PrintLine(Find(Text, 'xyz', 0));
+PrintLine(Insert(Text, 5, '!!'));
+PrintLine(Delete(Text, 5, 7));
+```
+
+```text
+12
+HELLO, WORLD
+hello, world
+Hello
+7
+-1
+Hello!!, World
+Hello
+```
+
+Offsets are zero-based and count UTF-16 code units, so `Length('😀')` is `2`.
+
+## Single-quoted and double-quoted strings
+
+Single-quoted strings are literal: there are no escapes and no interpolation. Double-quoted strings understand backslash escapes and `${...}` interpolation.
+
+```topaz
+var Name := 'Zażółć';
+
+PrintLine('no ${interpolation} or \n here');
+PrintLine("Hi ${Name}! 1 + 2 = ${1 + 2}");
+PrintLine("line one\nline two");
+PrintLine("say \"hi\"");
+```
+
+```text
+no ${interpolation} or \n here
+Hi Zażółć! 1 + 2 = 3
+line one
+line two
+say "hi"
+```
+
 ## Choose a type at the interface
 
 Use `String` for ordinary text, including user-facing messages and values interpolated into enhanced strings. The `UnicodeString` spelling is useful when the storage representation matters to a declaration. Use `RawByteString` only when an interface expects bytes rather than decoded text.

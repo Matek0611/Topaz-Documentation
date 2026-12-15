@@ -18,7 +18,7 @@ Every instruction of [Portable Topaz Assembly](../index.md), by group.
 | [Comparison and branches](branches.md) | `cmp fcmp b b.cond cbz cbnz` |
 | [Calls and objects](calls.md) | `bl blr ret new` |
 | [Memory blocks](memory.md) | `len cpy set` |
-| [Vectors](vectors.md) | `movi dup addv` and lane-wise forms |
+| [Vectors](vectors.md) | `movi dup addv sqadd cmgt bsl zip1 smaxv scvtf` and lane-wise forms |
 | [Atomics](atomics.md) | `ldadd cas dmb` |
 | [Tasks and generators](tasks.md) | `yield wait` |
 

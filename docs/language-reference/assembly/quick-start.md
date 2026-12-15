@@ -7,7 +7,7 @@ tags:
 
 # Quick Start
 
-In this guide you sum an array with an inline `asm` block, then turn a calculation into an assembly function. You need only a `topaz` interpreter; save each example to a `.tpz` file and run `topaz file.tpz`.
+In this guide you sum an array with an inline `asm` block, then turn a calculation into an assembly function. You need only a `topaz` interpreter. Save each example to a `.tpz` file and run `topaz file.tpz`.
 
 ## Step 1: Declare the values
 

@@ -1,17 +1,16 @@
 ---
 icon: material/package-variant
-description: How the interpreter finds packages and resolves use statements, and how to create your own package.
+description: How the interpreter finds packages and resolves use statements, how to create, install and share a package, and the tpm package manager.
 tags:
     - Tools
     - Packages
-    - Partial Support
 ---
 
 # Packages
 
 A package is a directory of Topaz module files plus a `package.tpk` manifest. The [preinstalled packages](../../standard-library/preinstalled-packages/index.md) (`AppKit`, `Crystal`, `REST`, and the native bindings) use the same format as packages you write yourself. The [manifest reference](manifest.md) lists every key.
 
-Unlike the built-in `Core` modules, package modules are loaded from source when a program imports them.
+Unlike the built-in `Core` modules, package modules are loaded from source when a program imports them. Use [tpm](tpm.md), the Topaz package manager, to install packages and the packages they depend on.
 
 ## Import from a package
 
@@ -25,7 +24,7 @@ The first name is the package (`AppKit`), the rest names the module (`Events`), 
 
 ## How a package is found
 
-The interpreter keeps one *packages directory*. Its default is `../packages/` relative to the `topaz` executable; `-p` or `--packages` replaces it for one run. See [Command-line interpreter](../command-line.md#choose-the-package-directory).
+The interpreter keeps one *packages directory*. Its default is `../packages/` relative to the `topaz` executable. `-p` or `--packages` replaces it for one run. See [Command-line interpreter](../command-line.md#choose-the-package-directory).
 
 1. At startup the interpreter loads the manifest of every direct subdirectory of the packages directory that contains a `package.tpk`.
 2. When a `use` statement names a package that is not loaded, the interpreter searches the packages directory again, ignoring case. Folders next to the importing script and in the working directory are **not** searched.
@@ -102,10 +101,55 @@ The output is `Hello, Topaz!`. The module declares its own name with `module Hel
 |---|---|---|
 | `TR022` Package could not be located and loaded | No `package.tpk` under the name you imported. | The `-p` path, the folder name, and that the manifest is named exactly `package.tpk`. |
 | `TR026` Module could not be found in its package | No `Module.tpz` inside a `contains` folder. | The file name, the `contains` paths, and dotted module names. |
-| `TR025` Package is incompatible | The manifest's `compatibility` rule rejects the interpreter version, or a `requires` check failed. | `topaz --version` and the [compatibility rule](manifest.md#compatibility). |
+| `TR025` Package is incompatible | The manifest's `compatibility` rule rejects the interpreter version. | `topaz --version` and the [compatibility rule](manifest.md#compatibility). |
+| `TR036` Package requires another package | A package in `requires` is missing or too old. | Run `tpm check`, then `tpm install` the missing package. See [requires](manifest.md#requires). |
 | `TS009` Illegal assignment in `package.tpk` | An unknown manifest key. | The [list of keys](manifest.md#keys). |
+
+## Declare dependencies
+
+A package states the packages it needs with `requires` in its manifest. Each entry is a package name, optionally followed by a version rule.
+
+```text
+package Shout;
+  version := '0.2.0';
+  requires := 'Greeter' >= '1.0.0';
+  contains := 'lib';
+end.
+```
+
+When a program imports `Shout`, the interpreter checks that `Greeter` is available and new enough. A missing package stops the program with `TR036`:
+
+```text
+Error TR036: The package "shout" requires the package "greeter", which is not available.
+```
+
+An installed package that is too old stops the program the same way. [tpm](tpm.md) installs the requirements for you. See [requires](manifest.md#requires) for the syntax.
+
+## Package sets
+
+A package set is a bundle of packages that you pass for one run with `--package-set`. It is either a `.zip` archive or a folder with one sub-folder per package.
+
+```powershell
+topaz --package-set=tools.zip app.tpz
+topaz --package-set=.endor app.tpz
+```
+
+- Packages from the set take precedence over packages with the same name in the packages directory.
+- An archive is unpacked once into a cache folder under the system temporary folder, so repeated runs are fast.
+- A set that does not exist is an error and the program does not run.
+- Requirements are checked across the set and the packages directory together.
+
+Use a package set to ship an application together with its dependencies, or to try a package without installing it.
+
+## Install and share packages
+
+[tpm](tpm.md) installs a package by name, installs everything it requires, and lists, inspects and removes installed packages. It also builds `.tpkg` archives that you can hand to other people.
+
+```powershell
+topaz tpm.tpz install Shout
+```
 
 ## Limits
 
-!!! warning "Partial support"
-    Package management in this release is a loader, not a package manager. There is no install, update, or dependency-resolution command, and no registry. Compressed package sets (`--package-set`) are not implemented yet, and the manifest `requires` entry does not work reliably. See the [manifest reference](manifest.md#requires).
+- There is no central registry. A *source* is a folder that holds `.tpkg` archives or package folders, so you can share one on a network drive or in a repository.
+- Package, module and file names are matched without regard to case.

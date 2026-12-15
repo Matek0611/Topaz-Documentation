@@ -7,7 +7,7 @@ tags:
 
 # Keywords
 
-The Topaz lexer recognizes the reserved words below without regard to case. A reserved word is not an ordinary identifier: use the `&` prefix when a declaration or member must use that spelling, for example `&Message`. The `@` prefix introduces a declaration attribute; it is not part of the attribute's name.
+The Topaz lexer recognizes the reserved words below without regard to case. A reserved word is not an ordinary identifier: use the `&` prefix when a declaration or member must use that spelling, for example `&Message`. The `@` prefix introduces a declaration attribute. It is not part of the attribute's name.
 
 ## Reserved words
 
@@ -33,7 +33,7 @@ This table lists reserved lexer words, not every operator token or built-in attr
 
 ## Reserved words and contextual names
 
-`enum`, `extension`, and `repeatable` are not reserved lexer keywords. The parser gives them special meaning in an enum definition, an extension declaration, or an attribute option list, respectively. Built-in type names such as `Integer` are also not lexer keywords, but they cannot be reused where a declaration requires a new name. `await` is not a Topaz expression or reserved lexer word; wait for an asynchronous result with `Task.Wait()` or `Task.&Result`.
+`enum`, `extension`, and `repeatable` are not reserved lexer keywords. The parser gives them special meaning in an enum definition, an extension declaration, or an attribute option list, respectively. Built-in type names such as `Integer` are also not lexer keywords, but they cannot be reused where a declaration requires a new name. `await` is not a Topaz expression or reserved lexer word. Wait for an asynchronous result with `Task.Wait()` or `Task.&Result`.
 
 Escaping is useful when accessing a member whose public name is reserved. The `&` instructs the lexer to read the following word as an identifier. It does not become part of the name.
 

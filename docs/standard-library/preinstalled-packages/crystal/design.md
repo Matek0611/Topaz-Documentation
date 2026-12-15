@@ -52,7 +52,7 @@ Set `OnClick` to call the supplied action's `Execute()` method. Also copy `Enabl
 
 ### `EventSource.WireClick()` and `EventSource.WireEvents()`
 
-Attach handlers to the backing control. `WireClick` installs the bridge from the backing control's `click` event to `OnClick`. `WireEvents` installs bridges for other interactions such as double-click, mouse, keyboard, and focus events. These methods are for components that wire up their own backing controls. For an existing `CrystalButton`, assign its `OnClick` callback rather than replacing activation wiring.
+Attach handlers to the backing control. `WireClick` installs the bridge from the backing control's `Click` event to `OnClick`. `WireEvents` installs bridges for other interactions such as double-click, mouse, keyboard, and focus events. These methods are for components that wire up their own backing controls. For an existing `CrystalButton`, assign its `OnClick` callback rather than replacing activation wiring.
 
 ## `LayoutHost` feature
 

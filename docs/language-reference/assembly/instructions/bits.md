@@ -70,3 +70,23 @@ PrintLine(r);
 ```text
 11
 ```
+
+## Count the set bits
+
+One instruction does the work of a loop:
+
+```topaz
+@Assembly
+function PopCount(Value: Integer): Integer;
+    cnt     w0, w0
+end;
+
+PrintLine(PopCount(255));
+PrintLine(PopCount(1024));
+```
+
+```text
+8
+1
+```
+

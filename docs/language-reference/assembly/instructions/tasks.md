@@ -71,3 +71,29 @@ PrintLine(r);
 ```text
 42
 ```
+
+## Example: a countdown generator
+
+A generator produces a sequence one value at a time. Each `yield` hands a value to the `for` loop and pauses until the loop asks for the next one.
+
+```topaz
+@Assembly
+generator Countdown(n: Integer): Integer;
+  again:
+    cbz     w0, done
+    yield   w0
+    dec     w0
+    b       again
+  done:
+end;
+
+for var X in Countdown(3) do
+  PrintLine(X);
+```
+
+```text
+3
+2
+1
+```
+

@@ -28,9 +28,15 @@ tags:
 
 :::compatibility
 {
-  "Windows": [{"feature": "Desktop GUI backend", "support": "partial", "version": "Win32", "timeline": [[true, "Uses the Windows desktop backend. Test drawing and system integration on the target host.", ""]]}],
-  "macOS": [{"feature": "Desktop GUI backend", "support": "partial", "version": "Cocoa", "timeline": [[true, "Uses the Cocoa desktop backend. Native interaction can differ from Windows.", ""]]}],
-  "Linux": [{"feature": "Desktop GUI backend", "support": "partial", "version": "GTK 3", "timeline": [[true, "Loads GTK 3 and its supporting libraries at runtime. A graphical desktop session is required.", ""]]}]
+  "Windows": [
+    {"feature": "Desktop GUI backend", "support": "full", "version": "Win32", "timeline": [[true, "Uses the Windows desktop backend. Test drawing and system integration on the target host.", ""]]}
+  ],
+  "macOS": [
+    {"feature": "Desktop GUI backend", "support": "full", "version": "Cocoa", "timeline": [[true, "Uses the Cocoa desktop backend. Native interaction can differ from Windows.", ""]]}
+  ],
+  "Linux": [
+    {"feature": "Desktop GUI backend", "support": "full", "version": "GTK 3. Needs the GTK runtime and a graphical session", "timeline": [[true, "Loads GTK 3 and its supporting libraries at runtime. A graphical desktop session is required.", ""]]}
+  ]
 }
 :::
 

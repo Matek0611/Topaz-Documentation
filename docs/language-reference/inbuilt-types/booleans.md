@@ -35,6 +35,71 @@ The first line is `true` because the value is nonzero. The second is `false` bec
 
 See [Logical](../operations/logical.md) and [Comparison](../operations/comparison.md).
 
+## Short-circuit evaluation
+
+`and` stops as soon as the left side is `false`, and `or` stops as soon as it is `true`. The right side is not evaluated at all, so a call on that side does not run:
+
+```topaz
+function Loud(): Boolean;
+  PrintLine('called');
+  exit true;
+end;
+
+PrintLine(false and Loud());
+PrintLine(true or Loud());
+PrintLine(true and Loud());
+```
+
+```text
+false
+true
+called
+true
+```
+
+Use this to guard a check that would fail otherwise, for example `(Count > 0) and (Total / Count > 10)`.
+
+## Conversions
+
+```topaz
+PrintLine(Boolean(0));
+PrintLine(Boolean(2));
+PrintLine(Boolean(-1));
+PrintLine(Boolean(0.0));
+PrintLine(Integer(true));
+PrintLine(Integer(false));
+```
+
+```text
+false
+true
+true
+false
+1
+0
+```
+
+## Operators
+
+| Operator | Result |
+|---|---|
+| `not A` | The opposite value |
+| `A and B` | `true` when both are `true` (short-circuits) |
+| `A or B` | `true` when either is `true` (short-circuits) |
+| `A xor B` | `true` when exactly one is `true` (evaluates both) |
+
+```topaz
+PrintLine(not (5 > 3));
+PrintLine(true xor true);
+PrintLine(true xor false);
+```
+
+```text
+false
+false
+true
+```
+
 ## Syntax
 
 ```bnf

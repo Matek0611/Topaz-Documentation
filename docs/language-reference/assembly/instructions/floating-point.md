@@ -46,3 +46,24 @@ PrintLine(Hypotenuse(3.0, 4.0));
 ```text
 5
 ```
+
+## Example: length of a vector
+
+Floating-point parameters arrive in `d` registers. This is the Pythagorean theorem.
+
+```topaz
+@Assembly
+function Hypot(a: Double, b: Double): Double;
+    fmul    d0, d0, d0
+    fmul    d1, d1, d1
+    fadd    d0, d0, d1
+    fsqrt   d0, d0
+end;
+
+PrintLine(Hypot(3.0, 4.0));
+```
+
+```text
+5
+```
+

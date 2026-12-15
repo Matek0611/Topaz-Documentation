@@ -32,6 +32,10 @@ PrintLine(DescribeAddress(nil));
 
 This prints `No native address` without accessing memory. A pointer does not indicate whether the caller owns the underlying resource or may keep using it. Follow the API's ownership, release, and lifetime requirements. Do not construct an address by casting an arbitrary integer to `Pointer`.
 
+## Create a function pointer
+
+`FunctionType(Result, Args...)(Function)` turns a Topaz function into a native callback `Pointer` that C code can call. See [Pass a Topaz function to native code](../extending-and-embedding.md#pass-a-topaz-function-to-native-code).
+
 ## Syntax
 
 ```bnf

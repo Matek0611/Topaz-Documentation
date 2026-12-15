@@ -39,7 +39,7 @@ function Search((APattern, AText): UnicodeString): RegExMatches;
 
 ### Returns
 
-A [`RegExMatches`][RegExMatches] array containing a capture map for each reported occurrence. If the pattern cannot compile or produces no results, the array is empty. Do not assume that `Search` enumerates zero-width matches. Test your pattern if adjacent matches matter, as the current search implementation advances past the end position before searching again.
+A [`RegExMatches`][RegExMatches] array containing a capture map for each reported occurrence. If the pattern cannot compile or produces no results, the array is empty. Matches never overlap: each search resumes right after the previous match, so `aa` finds two matches in `aaaa`. Zero-width matches are not reported.
 
 ## `Replace`
 
@@ -127,6 +127,36 @@ Output:
 
 ```
 today is 10/07/2026
+```
+
+### 4. Replace every occurrence of a single character
+
+Adjacent matches are all replaced, and the text between matches is kept.
+
+```topaz
+PrintLine(Core.RegEx.Replace('a', 'banana', 'X'));
+PrintLine(Core.RegEx.Replace('l', 'Hello', 'L'));
+PrintLine(Core.RegEx.Replace('\s+', 'a  b   c', ' '));
+```
+
+```text
+bXnXnX
+HeLLo
+a b c
+```
+
+### 5. Count the matches
+
+```topaz
+PrintLine(Core.RegEx.Search('l', 'Hello').Size());
+PrintLine(Core.RegEx.Search('\d', 'a1b22c').Size());
+PrintLine(Core.RegEx.Search('aa', 'aaaa').Size());
+```
+
+```text
+2
+3
+2
 ```
 
 [RegExMatches]: types.md

@@ -73,6 +73,43 @@ The output is `28/02/2025` and `123`. The `true` argument permits clamping the d
 
 The module also exposes `Now`, `ISO`, `Format`, `Parse`, `Part`, `Add`, and `Offset` as functions. Those timestamp helpers use milliseconds, unlike the nanosecond-based `Instant` and `Duration` types. Use [System.MonoTime](../operating-system-services/system-object.md) for benchmarking elapsed execution time.
 
+## Get the current time
+
+| You need | Use | Result |
+|---|---|---|
+| Today's date | `Date.Today()` | A `Date` in local time. |
+| The time of day | `Time.Now()` | A `Time` in local time. |
+| Date and time together | `DateTime.Now()` | A `DateTime` in local time, with millisecond precision. |
+| A timestamp to store or send | `Now()` | Milliseconds since 1970-01-01 UTC, as an integer. |
+| A timestamp as text | `ISO(Now())` | UTC text such as `2026-12-15T20:43:07.500Z`. |
+| A timestamp in your own pattern | `Format(Now(), 'yyyy-MM-dd', 'UTC')` | Text. The third argument is the time zone. |
+| An `Instant` for measuring | `Instant.New(Now() * 1000000)` | Nanoseconds. `Instant` has no `Now()` of its own. |
+
+```topaz
+use Core.DateTime(Date, DateTime, Instant, Now, ISO);
+use Core.Text(Length);
+
+var Today := Date.Today();
+PrintLine(Length(Today.ToString()));
+PrintLine(Length(DateTime.Now().Format('yyyy-MM-dd HH:mm')));
+
+var Started := Instant.New(Now() * 1000000);
+var Later := Instant.New(Now() * 1000000);
+PrintLine((Later - Started).Nanoseconds() >= 0);
+PrintLine(Length(ISO(Now())));
+```
+
+```text
+10
+16
+true
+24
+```
+
+`PrintLine(Date.Today())` prints nothing, because calendar values have no text form of their own yet. Call `ToString()` for ISO text such as `2026-12-15`, or `Format(Pattern)` for your own layout.
+
+Calendar values are local and carry no time zone. `Now()`, `ISO` and `Format(..., Zone)` work on UTC timestamps. To measure how long code takes, use [`System.MonoTime`](../operating-system-services/system-object.md), which a clock change cannot disturb.
+
 ## Format calendar values
 
 Pass a pattern to the value's `Format` method. A `Date` cannot format time fields, and a `Time` cannot format date fields. Use `DateTime` if you need both.

@@ -25,7 +25,8 @@ tags:
 | `Effects` | options map | Desktop visual effects. Reading it returns every effect with its current state. See [Effects](#effects). |
 | `Icon`, `IconImage` | `String`, `Graphic` | Set the window icon from a path or a `Graphic`. |
 | `Menu` | menu | Accesses the window's menu bar. A `ContextMenu` instead opens at a control or tray icon. |
-| `Events` | events | Registers window-specific callbacks. For example, attach a `resized` callback to respond to a size change. |
+| `Events` | events | Registers window-specific callbacks. For example, attach a `Resized` callback to respond to a size change. |
+| `TouchMode` | text | `'Simple'` (the default) raises `Gesture` events. `'Advanced'` raises `Touch` events with the raw touch points. See [Touch and gestures](events.md#touch-and-gestures). |
 
 Assign an options map with only the keys you want to change. For `Effects` and `Border`, keys you leave out keep their current value. Key names are not case-sensitive.
 
@@ -100,7 +101,7 @@ Use logical units for window sizes, control sizes, and padding. For example, cal
 | macOS (Cocoa) | Window geometry is in Cocoa points. Cocoa maps those points to backing pixels on Retina displays. When Topaz needs a backing-pixel conversion for an initialized window, it uses that window's current `backingScaleFactor`. | The main screen's backing scale factor at GUI application initialization, multiplied by `96` and rounded. For example, a 2× main screen gives `192`. The property is not updated when the window moves to a display with a different scale. |
 | Linux (GTK 3) | Topaz passes logical sizes to GTK and draws through the Cairo context supplied by GTK. GTK and the desktop handle display scaling. Topaz does not apply its own per-monitor multiplier. | `96`, even if the desktop is scaled. Do not use this value to infer the GTK scale or the number of device pixels. |
 
-On Windows, the `dpichanged` [event](events.md#choose-an-event) runs after `PPI` has been updated. Ordinary layouts do not need a handler. Use one if you maintain your own scale-dependent assets or want to log the new value:
+On Windows, the `DpiChanged` [event](events.md#choose-an-event) runs after `PPI` has been updated. Ordinary layouts do not need a handler. Use one if you maintain your own scale-dependent assets or want to log the new value:
 
 ```topaz
 use Core.GUI(Window, Application as App);
@@ -108,7 +109,7 @@ use Core.GUI(Window, Application as App);
 var MainWindow := Window();
 MainWindow.Title := 'Display scaling';
 MainWindow.Resize(480, 320);
-MainWindow.Events['dpichanged'] := ^@VarArgs function(): Boolean;
+MainWindow.Events['DpiChanged'] := ^@VarArgs function(): Boolean;
   PrintLine('New PPI: ', MainWindow.PPI);
   Result := false;
 end;

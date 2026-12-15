@@ -4,12 +4,11 @@ icon: material/chip
 tags:
     - Language Reference
     - Assembly
-status: new
 ---
 
 # Portable Topaz Assembly
 
-**Portable Topaz Assembly** is a small, ARM64-flavored instruction set that you can write directly inside a Topaz program. The same source runs on every platform the interpreter runs on. On x86-64 and ARM64, numeric assembly functions are translated straight to machine code; everything else is lowered to ordinary Topaz code and behaves exactly like it.
+**Portable Topaz Assembly** is a small, ARM64-flavored instruction set that you can write directly inside a Topaz program. The same source runs on every platform the interpreter runs on. On x86-64 and ARM64, numeric assembly functions are translated straight to machine code. Everything else is lowered to ordinary Topaz code and behaves exactly like it.
 
 Use it when you want explicit control over a hot numeric loop. For most programs, plain Topaz (with the [automatic JIT](../runtime/optimization.md)) is the better choice.
 
@@ -81,8 +80,8 @@ Because verification happens while parsing, mistakes are reported [before the pr
 
 The following are not available:
 
-- `adr` and reference registers, `is`, `q` registers, `.16b` and `.8h` lanes, and `[sp, #n]` addressing.
-- Hardware SIMD. [Vector instructions](instructions/vectors.md) run one operation per lane.
+- `adr` and reference registers, `is`, `q` registers, and `[sp, #n]` addressing.
+- Native SSE forms for every vector instruction. [Vector instructions](instructions/vectors.md) without one run a lane at a time.
 - Direct machine-code translation of memory operands and calls.
 
 !!! warning "ARM64 status"

@@ -91,3 +91,54 @@ PrintLine(r);
 ```text
 2147483647
 ```
+
+## More examples
+
+### Widen before multiplying
+
+The product of many numbers outgrows 32 bits quickly, so the loop works in 64-bit `x` registers. Registers of different widths do not mix, so `cvt` widens the argument first.
+
+```topaz
+@Assembly
+function Factorial(n: Integer): LongInteger;
+    cvt     x2, w0            // x2 = n as 64-bit
+    mov     x1, #1            // running product
+  again:
+    cbz     w0, done
+    mul     x1, x1, x2
+    dec     w0                // counter
+    dec     x2                // next factor
+    b       again
+  done:
+    mov     x0, x1            // result register for LongInteger is x0
+end;
+
+PrintLine(Factorial(15));
+```
+
+```text
+1307674368000
+```
+
+### Clamp a value into a range
+
+Branch-free: raise to the lower bound, then cap at the upper bound.
+
+```topaz
+@Assembly
+function Clamp(v: Integer, lo: Integer, hi: Integer): Integer;
+    smax    w0, w0, w1
+    smin    w0, w0, w2
+end;
+
+PrintLine(Clamp(15, 0, 10));
+PrintLine(Clamp(-3, 0, 10));
+PrintLine(Clamp(5, 0, 10));
+```
+
+```text
+10
+0
+5
+```
+

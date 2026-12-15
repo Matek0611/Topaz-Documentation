@@ -109,7 +109,7 @@ cvt rd, rn
 
 | Destination | Result |
 |---|---|
-| `w` | `Integer(rn)`; the fraction of a floating point value is dropped |
+| `w` | `Integer(rn)`. The fraction of a floating point value is dropped |
 | `x` | `LongInteger(rn)` |
 | `s`, `d`, `o` | The value of `rn` |
 

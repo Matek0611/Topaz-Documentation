@@ -69,7 +69,7 @@ Commands that need an open editor, a selection, or a running program are disable
 
 ## Run a program
 
-**Run** (++ctrl+r++) compiles and runs the active tab in a background thread and opens the Output window. When a program waits for console input, such as `ScanLine()`, a `>` prompt appears in the Output window; type a line and press Enter. Compile and runtime errors appear in Messages. **Pause** suspends the run, **Stop** cancels it, and starting a second run while one is active reports a warning instead.
+**Run** (++ctrl+r++) compiles and runs the active tab in a background thread and opens the Output window. When a program waits for console input, such as `ScanLine()`, a `>` prompt appears in the Output window. Type a line and press Enter. Compile and runtime errors appear in Messages. **Pause** suspends the run, **Stop** cancels it, and starting a second run while one is active reports a warning instead.
 
 An untitled tab can be run without saving. A tab that has a file name is run using its current editor text, not the version on disk.
 

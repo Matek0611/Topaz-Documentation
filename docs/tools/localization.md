@@ -19,7 +19,7 @@ topaz --language=pl script.tpz
 | Value | Meaning |
 |---|---|
 | `en` | English. The default. |
-| `pl` | Polish. Built in; no file is needed. |
+| `pl` | Polish. Built in. No file is needed. |
 | `auto` | Use the operating system language. |
 | A language code such as `de` or `pt-BR` | Load `topaz.<code>.po` from a `lang` folder. |
 | A path ending in `.po` | Load that translation file. |
@@ -35,7 +35,7 @@ If the requested translation cannot be loaded, the interpreter prints `TL1034: C
 
 ### Where `topaz.<code>.po` is searched
 
-For a language code, the interpreter looks for `topaz.<code>.po` in `lang/` next to the executable, then in `../lang/`. If the full code is not found (`pt-BR`), it retries with the part before the `-` or `_` (`pt`). A value that contains a path separator is not treated as a code; pass a `.po` path instead.
+For a language code, the interpreter looks for `topaz.<code>.po` in `lang/` next to the executable, then in `../lang/`. If the full code is not found (`pt-BR`), it retries with the part before the `-` or `_` (`pt`). A value that contains a path separator is not treated as a code. Pass a `.po` path instead.
 
 The terminal IDE stores `en`, `pl`, or `auto` in its [settings](terminal-ide.md#settings). A `--language` option overrides the saved value for that run.
 
@@ -65,7 +65,7 @@ The terminal IDE stores `en`, `pl`, or `auto` in its [settings](terminal-ide.md#
 
     Put the file in `lang/` as `topaz.de.po` to use `--language=de`.
 
-Untranslated entries stay in English. Keep every format placeholder from the original (`%s`, `%d`, `%0.3d`) in the same order; a translation whose placeholders do not match the original is ignored. Entries marked `#, fuzzy` are ignored. Save the file as UTF-8 with or without a byte-order mark.
+Untranslated entries stay in English. Keep every format placeholder from the original (`%s`, `%d`, `%0.3d`) in the same order. A translation whose placeholders do not match the original is ignored. Entries marked `#, fuzzy` are ignored. Save the file as UTF-8 with or without a byte-order mark.
 
 !!! note "Message codes stay stable"
     Codes such as `TS005` and `TR022` are part of the message. Keep the code when you translate the words so that documentation and tools that refer to codes keep working.

@@ -31,9 +31,34 @@ The output is `2`. Each increment is protected, and both tasks finish before the
 synchronized Count += 1;
 ```
 
+## Example: many tasks, one total
+
+Without `synchronized`, concurrent updates of one variable can be lost. Wrap every update in the section, then wait for all tasks before reading the result.
+
+```topaz
+var Total := 0;
+
+@Async function Add(N: Integer);
+  synchronized begin
+    Total := Total + N;
+  end;
+end;
+
+var Jobs: array of auto;
+for var I in 1..100 do
+  Jobs.Add(Add(I));
+for var Job in Jobs do
+  Job.Wait();
+PrintLine(Total);
+```
+
+```text
+5050
+```
+
 ## Lock scope and cleanup
 
-- Protect all concurrent reads and writes that must agree on an invariant; an unprotected access does not acquire the lock.
+- Protect all concurrent reads and writes that must agree on an invariant. An unprotected access does not acquire the lock.
 - Keep the protected section short. Unrelated synchronized sections in the same VM contend for the same lock.
 - Do not wait for a task inside a synchronized section if that task may need the lock: the waiter can prevent the task from completing.
 - The lock is released when execution leaves the section, including on an exception or an early `exit`, `break`, or `continue`.

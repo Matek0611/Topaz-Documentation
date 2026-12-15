@@ -4,7 +4,6 @@ description: Reference for the package.tpk manifest format.
 tags:
     - Tools
     - Packages
-    - Partial Support
 ---
 
 # Package manifest reference
@@ -42,7 +41,7 @@ Values are string or character literals. Adjacent literals can be joined with `+
 | `category` | String | No | Free-form, for example `Tools`, `GUI`, or `System`. |
 | `keywords` | Comma-separated strings | No | Stored lowercase, sorted, and deduplicated. |
 | `contains` | Comma-separated directories relative to the package | No | Where modules are searched. Defaults to the package directory. |
-| `requires` | Package names | No | **Not working reliably.** See [requires](#requires). |
+| `requires` | Package names, each with an optional version rule | No | Checked when the package is imported and used by [tpm](tpm.md). See [requires](#requires). |
 
 Key names are not case-sensitive. An unknown key is an `Illegal assignment` syntax error. A missing `;` or `end.` is a syntax error that points at the manifest line.
 
@@ -71,8 +70,22 @@ contains := 'src', 'generated';
 
 ## requires
 
-!!! failure "Not working yet"
-    The manifest parser accepts `requires := 'Other';`, but in the current interpreter a package that lists `requires` is rejected with `TR025` even when the required package is installed. A version operator after the name, such as `requires := 'StdC' >= '1.0.0';`, is a syntax error. Do not use `requires` in packages you distribute; document dependencies in `readme` or `description` instead.
+`requires` lists the packages that this package needs. Separate the entries with commas. After a name you can add an operator and a version in quotes.
+
+```text
+requires := 'StdC' >= '1.0', 'AppKit';
+```
+
+| Entry | Satisfied when |
+|---|---|
+| `'AppKit'` | Any version of `AppKit` is available. |
+| `'StdC' >= '1.0'` | `StdC` 1.0 or newer is available. |
+| `'StdC' < '2.0'` | `StdC` is older than 2.0. |
+| `'Json' = '1.2.0'` | `Json` is exactly 1.2.0. |
+
+The operators are `<`, `<=`, `>`, `>=`, `=` and `<>`. Versions have the same `Major.Minor.Revision` form as the `version` key. Names are not case-sensitive.
+
+The interpreter checks the requirements when a program imports the package. A missing or too old package stops the program with `TR036`. [tpm](tpm.md) reads `requires` to install the dependencies before the package itself, and refuses to remove a package that another installed package needs. `tpm check` verifies all installed packages at once.
 
 ## Minimal manifest
 

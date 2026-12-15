@@ -58,7 +58,7 @@ PrintLine(X + 1);
 | `-c`, `--code` | source text | Run the given source. With `--tui`, open it in a new editor tab instead. |
 | `-m`, `--module` | file | With `--tui`, open the file in the initial editor tab. |
 | `-p`, `--packages` | directory | Directory that contains package folders. See [Packages](packages/index.md). |
-| `--package-set` | file | Accepted, but loading a compressed package set is not implemented yet. |
+| `--package-set` | `.zip` file or folder | Load packages from a [package set](packages/index.md#package-sets). Its packages take precedence over the packages directory. |
 | `-O`, `--optimization-level` | `0`–`4` | Select the bytecode and JIT [optimization level](../language-reference/runtime/optimization.md). |
 | `-d`, `--disassemble` | optional file | Write the compiled bytecode listing to a file. See [Inspect bytecode](#inspect-bytecode). |
 | `-v`, `--verbosity` | `s`/`silent`, `m`/`moderate`, `l`/`loud` | Choose which interpreter notifications are shown. The default is `moderate`. |
@@ -75,9 +75,6 @@ Option names are not case-sensitive.
 !!! warning "Bare `--disassemble` consumes the next word"
     `--disassemble` takes an optional file name. Written as `topaz --disassemble script.tpz`, the interpreter treats `script.tpz` as the output file and then waits in interactive mode. Always give an explicit target, such as `--disassemble=listing.txt`.
 
-!!! note "Not implemented yet: `--package-set`"
-    The option is parsed, but the compressed package-set loader has no implementation in the current source, so it has no effect. Use `--packages` with a directory.
-
 ## Exit codes
 
 | Situation | Exit code |
@@ -86,7 +83,7 @@ Option names are not case-sensitive.
 | A compile-time or runtime error is reported | `1` |
 | The script runs `exit Code;` | `Code` |
 
-Errors are written to standard error. Use the exit code in shell scripts; do not parse the message text, which changes with the selected language and the `--friendly-errors` option.
+Errors are written to standard error. Use the exit code in shell scripts. Do not parse the message text, which changes with the selected language and the `--friendly-errors` option.
 
 ## Read and control diagnostics
 

@@ -44,8 +44,26 @@ Use `Owner` when a dialog must be associated with an existing window. `OwnerPare
 
 :::compatibility
 {
-  "Windows": [{"feature": "Print and Authenticate dialogs", "support": "partial", "version": "Native services required"}],
-  "macOS": [{"feature": "Print and Authenticate dialogs", "support": "partial", "version": "Native services required"}],
-  "Linux": [{"feature": "Print and Authenticate dialogs", "support": "no", "version": "Not implemented in GTK backend"}]
+  "Windows": [
+    {"feature": "File and folder dialogs", "support": "full", "version": "Win32"},
+    {"feature": "Color and font dialogs", "support": "full", "version": "Win32"},
+    {"feature": "Task dialog", "support": "full", "version": "Win32"},
+    {"feature": "Print dialog", "support": "full", "version": "Win32"},
+    {"feature": "Authenticate dialog", "support": "full", "version": "Win32"}
+  ],
+  "macOS": [
+    {"feature": "File and folder dialogs", "support": "full", "version": "Cocoa"},
+    {"feature": "Color and font dialogs", "support": "full", "version": "Cocoa"},
+    {"feature": "Task dialog", "support": "full", "version": "Cocoa"},
+    {"feature": "Print dialog", "support": "full", "version": "Cocoa"},
+    {"feature": "Authenticate dialog", "support": "full", "version": "Cocoa"}
+  ],
+  "Linux": [
+    {"feature": "File and folder dialogs", "support": "full", "version": "GTK 3"},
+    {"feature": "Color and font dialogs", "support": "full", "version": "GTK 3"},
+    {"feature": "Task dialog", "support": "full", "version": "GTK 3"},
+    {"feature": "Print dialog", "support": "no", "version": "Not supported. Raises an error"},
+    {"feature": "Authenticate dialog", "support": "no", "version": "Not supported. Raises an error"}
+  ]
 }
 :::

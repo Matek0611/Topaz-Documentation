@@ -13,20 +13,20 @@ Registers are typed scratch values that exist only inside an assembly block or f
 
 | Name | File | Holds |
 |---|---|---|
-| `w0` .. `w30` | general | `Integer`; arithmetic wraps at 32 bits |
-| `x0` .. `x30` | general | `LongInteger`; arithmetic wraps at 64 bits |
+| `w0` .. `w30` | general | `Integer`, arithmetic wraps at 32 bits |
+| `x0` .. `x30` | general | `LongInteger`, arithmetic wraps at 64 bits |
 | `s0` .. `s31` | float | `Single` |
 | `d0` .. `d31` | float | `Double` |
-| `v0.4s`, `v0.4i`, `v0.2d`, `v0.2l` | float | 4 or 2 [vector lanes](instructions/vectors.md) |
+| `v0.4s`, `v0.4i`, `v0.2d`, `v0.2l`, `v0.8h`, `v0.16b` | float | 2 to 16 [vector lanes](instructions/vectors.md) |
 | `o0` .. `o30` | object | any other value, keeping its run-time type |
-| `wzr`, `xzr` | | always zero; cannot be written |
+| `wzr`, `xzr` | | always zero, cannot be written |
 
 ```bnf
 <Register> ::= <Integer Register> | <Float Register> | <Object Register>
 <Integer Register> ::= "w" <Number> | "x" <Number> | "wzr" | "xzr"
 <Float Register> ::= "s" <Number> | "d" <Number>
 <Object Register> ::= "o" <Number>
-<Vector Register> ::= "v" <Number> "." ("4s" | "4i" | "2d" | "2l")
+<Vector Register> ::= "v" <Number> "." ("4s" | "4i" | "2d" | "2l" | "8h" | "16b")
 ```
 
 ## Rules

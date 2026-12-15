@@ -51,6 +51,55 @@ PrintLine(UpperByte);
 
 The upper byte is `$AB`, so the output is `171`. Check parsed input before narrowing it if out-of-range values should be rejected by your application. See [Bitwise](../operations/bitwise.md) for masks and shifts.
 
+## Underflow wraps around
+
+Subtracting past zero does not raise an error. The value wraps to the top of the range:
+
+```topaz
+var Remaining: Natural := 5;
+Remaining := Remaining - 6;
+PrintLine(Remaining);
+```
+
+```text
+4294967295
+```
+
+Compare before you subtract when the left side may be smaller:
+
+```topaz
+var Available: Natural := 5;
+var Wanted: Natural := 6;
+if Wanted > Available then
+  PrintLine('not enough')
+else
+  PrintLine(Available - Wanted);
+```
+
+```text
+not enough
+```
+
+## Shifts and masks
+
+```topaz
+PrintLine(1 shl 10);
+PrintLine(256 shr 4);
+PrintLine(6 and 3);
+PrintLine(6 or 3);
+PrintLine(6 xor 3);
+```
+
+```text
+1024
+16
+2
+7
+5
+```
+
+See [Bitwise operations](../operations/bitwise.md) for more.
+
 ## Syntax
 
 ```bnf

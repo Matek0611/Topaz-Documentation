@@ -35,6 +35,43 @@ These are editor-facing functions. Do not assume that all of them use the diagno
 | `Complete(Text, Line, Column): array of String` | Returns context-aware completion records. Use it instead of `Keywords()` when symbols and members should be suggested as well. |
 | `Format(Text, Width): String` | Returns formatted source text without running it. |
 
+## Edit portable assembly
+
+The language functions understand `@Assembly` functions and `asm` blocks as well as ordinary code. Inside assembly text they provide:
+
+- **Highlighting:** `Tokens` marks labels as function names, instructions as keywords and registers as constants. A variable that happens to be named like a register stays a variable.
+- **Hover:** `Hover` explains an instruction. On a register that carries a parameter, it names the parameter, for example `scale: Double`.
+- **Signature help:** `Signature` shows the operands of the instruction you are typing.
+- **Completion:** `Complete` offers the labels of the current block after a branch, and floating point registers after an instruction such as `fadd`. It marks the registers that carry parameters.
+- **Navigation:** `Definition` leads from a branch target to its label.
+- **Parameter hints:** `ParamHints` shows the parameter name next to each register until the register is overwritten.
+- **Diagnostics:** a parameter that you use through its register is not reported as unused.
+
+```topaz
+use Core.Language(Hover, Signature, Complete);
+
+const Source := '@Assembly' + #10 +
+  'function Count(Values: array of Integer): Integer;' + #10 +
+  '    len w1, [Values]' + #10 +
+  '  again:' + #10 +
+  '    cmp w0, w1' + #10 +
+  '    b.lt again' + #10 +
+  '    b ' + #10 +
+  'end;' + #10;
+
+PrintLine(Signature(Source, 4, 12)[0]);
+PrintLine(Hover(Source, 2, 5)[1]);
+PrintLine(Complete(Source, 6, 6).Size());
+```
+
+```text
+cmp rn, rm | #imm
+len rd, [name]
+1
+```
+
+Lines and columns are zero-based. See the [instruction reference](../../../language-reference/assembly/instructions/index.md) for every instruction.
+
 ## Work with Language Server Protocol messages
 
 `Core.Lsp.Connection.New(Input, Output)` creates a framed JSON-RPC connection over streams. `Request` expects a response, while `Notify` does not. `Pump` processes incoming traffic. The `Client` component provides `Initialize`, document synchronization methods, `Shutdown`, and `Finish`. Dispose of peers when finished.

@@ -100,3 +100,76 @@ PrintLine(GetModuleMembers('Core.Collections').Size());
 ```
 
 The output is `true` followed by `0`. The first module exports functions, while [Core.Collections](../index.md#corecollections) is registered without public members.
+
+## Intercept a function or method
+
+`Core.Reflection` can replace a function or a public method while the program runs. The [UnitTest](../../preinstalled-packages/unittest/spies.md) package builds its stubs and mocks on this. Use it for tracing and testing, not for ordinary control flow.
+
+| Function | Effect |
+|---|---|
+| `SetFunctionHook(Function, Hook)` | Every call of the function runs `Hook(Arguments)` instead. |
+| `ClearFunctionHook(Function)` | Puts the original function back. |
+| `SetMethodHook(Target, Name, Hook)` | Every call of the method runs `Hook(Instance, Arguments)`. `Target` is a component type or an instance. |
+| `ClearMethodHook(Target, Name)` | Puts the original method back. |
+| `CallOriginalFunction(Function, Arguments)` | Runs the real function from inside a hook. |
+| `CallOriginalMethod(Instance, Name, Arguments)` | Runs the real method from inside a hook. |
+| `SameInstance(A, B)` | `true` when both values are the same object. `=` compares contents. |
+
+A hook receives the arguments as one array. Only functions and methods written in Topaz can be hooked.
+
+```topaz
+use Core.Reflection(SetFunctionHook, ClearFunctionHook, CallOriginalFunction);
+
+function Twice(X: Integer): Integer;
+  Result := X * 2;
+end;
+
+function Logged(Arguments: array of auto): auto;
+  PrintLine('called with ', Arguments[0]);
+  Result := CallOriginalFunction(Twice, Arguments) + 1;
+end;
+
+SetFunctionHook(Twice, Logged);
+PrintLine(Twice(5));
+ClearFunctionHook(Twice);
+PrintLine(Twice(5));
+```
+
+```text
+called with 5
+11
+10
+```
+
+A method hook works the same way. The hook gets the instance first:
+
+```topaz
+use Core.Reflection(SetMethodHook, ClearMethodHook, CallOriginalMethod);
+
+type Gauge = component
+  public var Base: Integer;
+
+  public method Add(A: Integer, B: Integer): Integer;
+    Result := A + B + Self.Base;
+  end;
+end;
+
+function Scaled(Target: auto, Arguments: array of auto): auto;
+  Result := CallOriginalMethod(Target, 'Add', Arguments) * 100;
+end;
+
+var Meter := Gauge();
+Meter.Base := 10;
+SetMethodHook(Gauge, 'Add', Scaled);
+PrintLine(Meter.Add(1, 2));
+ClearMethodHook(Gauge, 'Add');
+PrintLine(Meter.Add(1, 2));
+```
+
+```text
+1300
+13
+```
+
+Always clear a hook when you are done. A hook stays active for the whole run.
+

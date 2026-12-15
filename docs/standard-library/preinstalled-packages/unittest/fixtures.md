@@ -3,7 +3,6 @@ icon: material/puzzle
 tags:
     - Standard Library
     - Testing
-status: new
 ---
 
 # Fixtures and Attributes
@@ -61,12 +60,12 @@ Import them from `UnitTest.Attributes`.
 |---|---|---|
 | `@TestFixture(Name)` | component | Marks a fixture for `AddModule` and names it |
 | `@Test(Name)` | method, function | A test |
-| `@TestCase(Value, Name)` | method, function; repeatable | One run per value, passed as the only argument |
+| `@TestCase(Value, Name)` | method or function, repeatable | One run per value, passed as the only argument |
 | `@TestCases(Source)` | method | One run per item of the array returned by the method `Source` |
 | `@SetUp`, `@TearDown` | method, function | Around every test |
 | `@SetUpAll`, `@TearDownAll` | method, function | Once around the fixture |
 | `@Skip(Reason)` | method, function, component | Reported as skipped |
-| `@Category(Name)` | method, function, component; repeatable | Selected with `--category` and `--exclude` |
+| `@Category(Name)` | method, function or component, repeatable | Selected with `--category` and `--exclude` |
 | `@MaxDuration(Milliseconds)` | method, function | A slower test fails |
 
 `@TestCase` takes constants such as numbers, text, and booleans. Use `@TestCases` for arrays and other values.

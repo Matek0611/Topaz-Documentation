@@ -27,7 +27,7 @@ var Picture := Graphic();
 Picture.Load('tray.png');
 Tray.Icon := Picture;
 Tray.Tooltip := 'Tray example';
-Tray.Events['click'] := ^@VarArgs function(): Boolean;
+Tray.Events['Click'] := ^@VarArgs function(): Boolean;
   PrintLine('Tray activated');
   Result := true;
 end;
@@ -66,10 +66,10 @@ Activation prints `Tray activated`. Open the icon's menu to show the window or q
 
 | Event | When it is sent |
 |---|---|
-| `click` | The icon is activated. |
+| `Click` | The icon is activated. |
 | `contextmenu` | The Windows or GTK backend receives the context-menu gesture. |
 | `dblclick` | The Windows backend receives a double-click. |
-| `toastclick` | The user activates a Windows tray balloon sent by `Notify()`. |
+| `ToastClick` | The user activates a Windows tray balloon sent by `Notify()`. |
 | `toastclose` | A Windows tray balloon closes, including after activation or timeout. |
 
 ### `TrayIcon.Notify(Title, Text[, Kind[, Timeout[, Icon]]]): Boolean`
@@ -87,12 +87,12 @@ Request a Windows shell balloon. `Kind` defaults to `0` (plain). Use `1` for inf
     {"feature": "TrayIcon.Notify", "support": "full", "version": "Shell balloon"}
   ],
   "macOS": [
-    {"feature": "Tray icon", "support": "partial", "version": "Cocoa menu bar"},
-    {"feature": "TrayIcon.Notify", "support": "no"}
+    {"feature": "Tray icon", "support": "full", "version": "Cocoa menu bar"},
+    {"feature": "TrayIcon.Notify", "support": "no", "version": "Returns false"}
   ],
   "Linux": [
-    {"feature": "Tray icon", "support": "partial", "version": "GTK 3 desktop tray"},
-    {"feature": "TrayIcon.Notify", "support": "no"}
+    {"feature": "Tray icon", "support": "full", "version": "GTK 3 desktop tray"},
+    {"feature": "TrayIcon.Notify", "support": "no", "version": "Returns false"}
   ]
 }
 :::

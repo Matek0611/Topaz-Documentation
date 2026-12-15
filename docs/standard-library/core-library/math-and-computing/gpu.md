@@ -107,7 +107,7 @@ The output is `29`. Only one work item runs the function body because the kernel
 
 ### Constants and helper functions
 
-A kernel can read module constants and call ordinary Topaz functions; the helpers are inlined into the kernel. Helpers may use default parameters, early `exit`, loops, and array arguments, and their locals do not disturb the caller's.
+A kernel can read module constants and call ordinary Topaz functions. The helpers are inlined into the kernel. Helpers may use default parameters, early `exit`, loops, and array arguments, and their locals do not disturb the caller's.
 
 ```topaz
 const Offset := 7;
@@ -171,15 +171,19 @@ The output is `1`, `4`, `9`, `16`, `25`, and `36` on separate lines. The six-ele
 
 :::compatibility
 {
-  "Windows": [{"feature": "Kernel execution", "support": "partial", "version": "Direct3D 12; 64-bit integers require device and compiler support"}],
-  "macOS": [{"feature": "Kernel execution", "support": "no", "version": "Metal kernel translation is not implemented"}],
+  "Windows": [
+    {"feature": "Kernel execution", "support": "full", "version": "Direct3D 12. 64-bit integers need device and compiler support"}
+  ],
+  "macOS": [
+    {"feature": "Kernel execution", "support": "partial", "version": "Metal. Kernels that use Double values are not supported"}
+  ],
   "Linux": [
-    {"feature": "Kernel execution", "support": "partial", "version": "Vulkan, OpenCL, or CPU fallback; device/compiler capabilities apply"}
+    {"feature": "Kernel execution", "support": "full", "version": "Vulkan, OpenCL, or CPU fallback. Device and compiler capabilities apply"}
   ]
 }
 :::
 
-On Windows, 64-bit integer kernel operations require a Direct3D 12 device and compiler path that support shader 64-bit integers; this is not available on every device. On Linux, Vulkan enables 64-bit shader integers only when the selected device advertises support. Metal kernel translation is not implemented in the current interpreter, so `@Kernel` execution is unavailable on macOS. These kernel limitations do not apply to ordinary calls to `Core.GPU` math functions, which run on the host. Backend availability and floating-point behavior depend on the build, driver, and device.
+On Windows, 64-bit integer kernel operations require a Direct3D 12 device and compiler path that support shader 64-bit integers. This is not available on every device. On Linux, Vulkan enables 64-bit shader integers only when the selected device advertises support. Metal kernel translation is not implemented in the current interpreter, so `@Kernel` execution is unavailable on macOS. These kernel limitations do not apply to ordinary calls to `Core.GPU` math functions, which run on the host. Backend availability and floating-point behavior depend on the build, driver, and device.
 
 ### Select a backend on Linux
 

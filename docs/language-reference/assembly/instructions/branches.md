@@ -7,7 +7,7 @@ tags:
 
 # Comparison and Branches
 
-Control flow. A **label** is a name followed by `:`; branches jump to it.
+Control flow. A **label** is a name followed by `:`. Branches jump to it.
 
 ## cmp and fcmp
 
@@ -94,6 +94,66 @@ negative
 zero
 positive
 ```
+
+### Greatest common divisor
+
+Euclid's algorithm. Repeat `a, b = b, a mod b` until `b` is zero.
+
+```topaz
+@Assembly
+function Gcd(a: Integer, b: Integer): Integer;
+  again:
+    cbz     w1, done
+    srem    w2, w0, w1
+    mov     w0, w1
+    mov     w1, w2
+    b       again
+  done:
+end;
+
+PrintLine(Gcd(48, 18));
+PrintLine(Gcd(17, 5));
+```
+
+```text
+6
+1
+```
+
+Parameters arrive in `w0` and `w1`, and the result is whatever is left in `w0` when the function ends. `w2` is written by `srem` before it is read, so the assembler accepts the loop.
+
+### Sum an array
+
+An array parameter arrives in the object register `o0`. `len` reads its length and `[o0, w3]` reads the element at index `w3`.
+
+```topaz
+@Assembly
+function Sum(Items: array of Integer): Integer;
+    len     w1, o0            // length
+    mov     w2, #0            // total
+    mov     w3, #0            // index
+  again:
+    cmp     w3, w1
+    b.ge    done
+    ldr     w4, [o0, w3]
+    add     w2, w2, w4
+    inc     w3
+    b       again
+  done:
+    mov     w0, w2
+end;
+
+PrintLine(Sum([3, 4, 5, 6]));
+PrintLine(Sum([]));
+```
+
+```text
+18
+0
+```
+
+Reading past the end is checked and raises an error, so a wrong bound cannot silently read other memory.
+
 
 ## See also
 

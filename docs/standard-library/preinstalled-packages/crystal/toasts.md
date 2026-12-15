@@ -21,7 +21,7 @@ var MainWindow := Window();
 MainWindow.Title := 'Toast example';
 var Request := Button();
 Request.Text := 'Request a reply';
-Request.Events['click'] := ^@VarArgs function(): Boolean;
+Request.Events['Click'] := ^@VarArgs function(): Boolean;
   var Note := Toast();
   Note.Title := 'Build ready for review';
   Note.Text := 'Leave a short comment.';
@@ -128,13 +128,17 @@ Use these functions for title-and-text notifications that do not need a `Toast` 
 
 These helpers return `true` when the shell accepts a Windows tray balloon. They return `false` on the drawn-card path even if the notification is displayed, so do not treat the Boolean as a general success flag. Use `Toast` when you need actions, inputs, or progress updates.
 
-## Compatibility
-
 :::compatibility
 {
-  "Windows": [{"feature": "Crystal.Toasts.Toast", "support": "partial", "version": "Native Windows toast with fallback"}],
-  "macOS": [{"feature": "Crystal.Toasts.Toast", "support": "partial", "version": "Topaz-drawn card"}],
-  "Linux": [{"feature": "Crystal.Toasts.Toast", "support": "partial", "version": "Topaz-drawn card on GTK 3"}]
+  "Windows": [
+    {"feature": "Crystal.Toasts.Toast", "support": "full", "version": "Native Windows toast with fallback"}
+  ],
+  "macOS": [
+    {"feature": "Crystal.Toasts.Toast", "support": "full", "version": "Topaz-drawn card"}
+  ],
+  "Linux": [
+    {"feature": "Crystal.Toasts.Toast", "support": "full", "version": "Topaz-drawn card on GTK 3"}
+  ]
 }
 :::
 

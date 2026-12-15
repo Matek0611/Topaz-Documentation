@@ -6,10 +6,10 @@ tags:
 
 # Preinstalled Packages
 
-Preinstalled packages are source modules shipped alongside the interpreter rather than built-in `Core` modules. They are not imported automatically. If the interpreter cannot locate them, pass the directory that contains the package folders with `-p`. For example, from the interpreter source checkout:
+Preinstalled packages are source modules shipped alongside the interpreter rather than built-in `Core` modules. They are not imported automatically. If the interpreter cannot locate them, pass the directory that contains the package folders with `-p`. For example, from the Topaz folder:
 
 ```text
-topaz -p release/packages script.tpz
+topaz -p packages script.tpz
 ```
 
 Import names with `use Package.Module(Name)`. This example imports the application event helpers without depending on a platform binding:
@@ -31,13 +31,13 @@ Terminal drawing and input are provided by the built-in [`Core.TUI`](../core-lib
 | [Crystal](crystal/index.md) | Desktop controls, views, editing, docking, ribbons, and themes built on `Core.GUI`. See also [shared design features](crystal/design.md) and [toast notifications](crystal/toasts.md). |
 | [AppKit](appkit.md) | Application events, localization, logging, and settings written in Topaz. |
 | [REST](rest.md) | Attribute-routed HTTP and HTTPS APIs, JSON responses, and socketless request tests. |
-| [UnitTest](unittest/index.md) | Unit tests with attribute fixtures, fluent assertions, spies, and TAP, JSON, and JUnit reports. |
+| [UnitTest](unittest/index.md) | Unit tests with attribute fixtures, fluent assertions, spies, stubs, mocks, and TAP, JSON, and JUnit reports. |
 
 ## Native bindings
 
 | Package | Modules and purpose |
 |---|---|
-| [StdC](native-bindings/stdc.md) | Native C types and bindings for memory, strings, time, math, and standard I/O. |
+| [StdC](native-bindings/stdc/index.md) | Native C types and bindings for memory, strings, time, math, and standard I/O. |
 | [Unix](native-bindings/unix.md) | POSIX files, directories, processes, signals, threads, memory mapping, and sockets. |
 | [Linux](native-bindings/linux.md) | Linux-specific epoll, eventfd, timerfd, and inotify interfaces. |
 | [Windows](native-bindings/windows.md) | Win32 bindings and wrappers for windows, files, timing, registry, shell, and Winsock. |
@@ -52,7 +52,7 @@ The table summarizes the native bindings. For Crystal, see the [desktop backend 
 {
   "Windows": [
     {"feature": "Windows bindings", "support": "partial", "version": "Partly tested on x64"},
-    {"feature": "C library bindings", "support": "partial", "version": "StdC tested on x64"}
+    {"feature": "C library bindings", "support": "full", "version": "StdC, tested on x64"}
   ],
   "macOS": [
     {"feature": "Apple and ObjC bindings", "support": "partial", "version": "Source available"},

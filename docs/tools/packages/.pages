@@ -1,3 +1,4 @@
 arrange:
   - index
   - manifest
+  - tpm

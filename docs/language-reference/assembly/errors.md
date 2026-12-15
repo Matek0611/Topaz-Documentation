@@ -42,13 +42,13 @@ Error TL1050: Unknown instruction "foo".
 
 **Message:** `"%s" is not a register.`
 
-**Fix:** This operand must be a register. `f...` instructions do not take constants; `mov` the value first.
+**Fix:** This operand must be a register. `f...` instructions do not take constants. `mov` the value first.
 
 ## TL1040
 
 **Message:** `Unknown vector arrangement "%s".`
 
-**Fix:** Use `.4s`, `.4i`, `.2d`, or `.2l`.
+**Fix:** Use `.4s`, `.4i`, `.2d`, `.2l`, `.8h`, or `.16b`.
 
 ## TL1041
 
@@ -156,7 +156,7 @@ Error TL1050: Unknown instruction "foo".
 
 **Message:** `"movi" needs a constant.`
 
-**Fix:** Give `movi` a constant; use `dup` for a register.
+**Fix:** Give `movi` a constant. Use `dup` for a register.
 
 ## TL1059
 

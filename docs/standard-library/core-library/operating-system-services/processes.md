@@ -58,3 +58,21 @@ The output is `true`, `true`, and `preview`. Editing the second snapshot does no
 ## Inspect the host
 
 `SystemInfo.Capture()` returns a snapshot with `Os`, `Architecture`, and `Cpu` information. For example, `Architecture.PointerBits` describes the current process and `Cpu.Topology.LogicalProcessorCount` describes the processors visible to it. `TryGetGpus()` and the per-device query methods expose an availability result. Check it before treating a missing metric as zero or an empty list as proof that no hardware exists.
+
+## Platform compatibility
+
+Process components use the native process APIs of each system.
+
+:::compatibility
+{
+  "Windows": [
+    {"feature": "Process components", "support": "full"}
+  ],
+  "macOS": [
+    {"feature": "Process components", "support": "full"}
+  ],
+  "Linux": [
+    {"feature": "Process components", "support": "full"}
+  ]
+}
+:::

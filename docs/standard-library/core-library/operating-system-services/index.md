@@ -24,6 +24,7 @@ For desktop display scaling, see [GUI display scaling (DPI)](../graphical-user-i
 | Inspect or stop an active child | `ReadOutput(Handle)`, `IsRunning(Handle)`, `ExitCode(Handle)`, `Kill(Handle)`, `Release(Handle)` |
 | Integrate with the desktop shell | `OpenPath(Path)`, `Reveal(Path)` |
 | Inspect the heap | `MemoryUsed()`, `Collect()` |
+| Inspect packages | `PackagesDir()`, `PackageInfo(Path)` |
 
 ```topaz
 use Core.OS(OSName, Arch, Cwd);
@@ -33,6 +34,18 @@ PrintLine(Cwd());
 ```
 
 The printed values describe the current process and environment. Keep an executable path and its argument array separate when launching a program. Do not assume that a tool installed on one host is present on another.
+
+`PackagesDir()` returns the packages directory that this run uses, which is the `--packages` value or the default. `PackageInfo(Path)` reads a `package.tpk` manifest without loading the package. It returns six strings: name, version, description, category, keywords and requirements. It returns an empty array when the file is missing. [tpm](../../../tools/packages/tpm.md) is built on these.
+
+```topaz
+use Core.OS(PackageInfo);
+
+var Info := PackageInfo('packages/StdC/package.tpk');
+if Info.Size() > 0 then
+  PrintLine(Info[0], ' ', Info[1]);
+```
+
+The names in `Info[0]` and `Info[5]` are lowercase. The requirements look like `greeter>=1.0.0`.
 
 `SetEnv()` and `SetCwd()` return a Boolean and change process-wide settings. Relative file operations after `SetCwd()` will use the new directory. `ExePath()` identifies the interpreter executable rather than the script. `MemoryUsed()` reports the allocator's total allocated bytes, not total process memory. `Collect()` runs a full garbage collection and then reports the same heap statistic.
 

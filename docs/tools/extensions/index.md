@@ -52,6 +52,6 @@ lazbuild interpreter/tpzx/topazx.lpi --bm=Release
 lazbuild interpreter/tpzlsp/topazlsp.lpi --bm=Release
 ```
 
-The first command builds `topaz`. The second builds `topaz-lsp`. Both write to `release/bin`, and the Windows binaries have an `.exe` suffix. The checkout's [preinstalled packages](../../standard-library/preinstalled-packages/index.md) are in `release/packages`.
+The first command builds `topaz`. The second builds `topaz-lsp`. Both write to `release/bin`. The `release` folder of the checkout is the Topaz folder that you install, so `bin`, `packages` and `tools` sit directly in it. The Windows binaries have an `.exe` suffix. The checkout's [preinstalled packages](../../standard-library/preinstalled-packages/index.md) are in `release/packages`.
 
 These commands build the toolchain, not the editor extensions. To build an extension archive or configure executable paths, follow the [VS Code guide](vscode.md) or the [IntelliJ IDEA guide](intellij-idea.md).

@@ -38,6 +38,64 @@ PrintLine(Integer(Separator));
 
 This displays `Status: ready` and the numeric value `58`. See [string escapes](../lexical-structure/strings.md) for representing Unicode values in text.
 
+## Character codes
+
+`Integer(c)` gives the code of a character, and `Char(n)` or `WideChar(n)` builds one from a code. Arithmetic with an integer works on the code and gives an integer, so convert back to get a character.
+
+```topaz
+var Letter: Char := 'A';
+
+PrintLine(Integer(Letter));
+PrintLine(Letter + 1);
+PrintLine(Char(Integer(Letter) + 1));
+PrintLine(Letter < 'B');
+PrintLine(WideChar(960));
+```
+
+```text
+65
+66
+B
+true
+π
+```
+
+## Read the characters of a string
+
+A string cannot be indexed with `[]` and a `for` loop does not walk its characters. Use `Core.Text.CharCode(Text, Index)` to read the UTF-16 code unit at a zero-based index and `FromCharCode(Code)` to turn a code back into a string.
+
+```topaz
+use Core.Text(CharCode, FromCharCode, Length);
+
+const Word := 'abc';
+var Shouted := '';
+for var I in 0..Length(Word) - 1 do
+  Shouted := Shouted + FromCharCode(CharCode(Word, I) - 32);
+PrintLine(Shouted);
+PrintLine(CharCode('Z', 0) - CharCode('A', 0));
+```
+
+```text
+ABC
+25
+```
+
+`CharCode` returns `-1` for an index outside the string. A character outside the Basic Multilingual Plane, such as an emoji, takes two code units.
+
+## Join characters into text
+
+```topaz
+PrintLine(#65 + #66);
+PrintLine('x' * 3);
+PrintLine(String(Char(72)) + 'i');
+```
+
+```text
+AB
+xxx
+Hi
+```
+
 ## Syntax
 
 ```bnf

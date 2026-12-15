@@ -14,21 +14,21 @@ topaz --optimization-level=0 program.tpz
 topaz --optimization-level=2 program.tpz
 ```
 
-The short option is `-O`; the level is its argument. If no level is supplied, the VM defaults to `1`.
+The short option is `-O`. The level is its argument. If no level is supplied, the VM defaults to `1`.
 
 | Level | Current implementation |
 |---|---|
 | `0` | Disables the bytecode optimizer and automatic function and loop JIT. Useful for comparing behavior with the optimized path. |
 | `1` | Default. Enables bytecode cleanup and eligibility checks for automatic function and loop JIT. Eligible code can still run as bytecode. |
 | `2` | Includes level `1` behavior and additional bytecode cleanup, including removal of eligible redundant register moves. |
-| `3` | Accepted; the current bytecode optimizer has no additional level-3-specific pass. |
-| `4` | Accepted; the current bytecode optimizer has no additional level-4-specific pass. |
+| `3` | Accepted. The current bytecode optimizer has no additional level-3-specific pass. |
+| `4` | Accepted. The current bytecode optimizer has no additional level-4-specific pass. |
 
 Levels are not promises of a particular speedup or native compilation. Optimization is an implementation detail and may change between interpreter versions. The interactive debugger limits its run VM to level `2` when a higher level was requested.
 
 ## Automatic and explicit native compilation
 
-Automatic JIT compilation is considered at level `1` or above for supported functions and loops. Unsupported operations and runtime conditions can keep execution on the bytecode path. Explicit `@Native` is a separate request and can still be considered at level `0`; it may also fall back to bytecode.
+Automatic JIT compilation is considered at level `1` or above for supported functions and loops. Unsupported operations and runtime conditions can keep execution on the bytecode path. Explicit `@Native` is a separate request and can still be considered at level `0`. It may also fall back to bytecode.
 
 Set `TOPAZ_NO_AUTOJIT` to a nonempty value before starting the process to disable the automatic JIT while retaining bytecode optimization. It does not disable explicit `@Native`. Unset it to restore the normal behavior.
 

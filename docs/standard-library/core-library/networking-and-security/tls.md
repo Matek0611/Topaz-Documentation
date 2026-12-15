@@ -14,15 +14,15 @@ The current source uses **Schannel** on Windows and dynamically loads **OpenSSL*
 :::compatibility
 {
   "Windows": [
-    {"feature": "HTTPS client and loopback server", "support": "partial", "version": "Schannel"},
+    {"feature": "HTTPS client and loopback server", "support": "full", "version": "Schannel"},
     {"feature": "PKCS #12 server credentials", "support": "full", "version": ".pfx or .p12"}
   ],
   "macOS": [
-    {"feature": "HTTPS client and loopback server", "support": "partial", "version": "OpenSSL runtime required"},
+    {"feature": "HTTPS client and loopback server", "support": "full", "version": "OpenSSL runtime required"},
     {"feature": "PKCS #12 server credentials", "support": "no"}
   ],
   "Linux": [
-    {"feature": "HTTPS client and loopback server", "support": "partial", "version": "OpenSSL runtime required"},
+    {"feature": "HTTPS client and loopback server", "support": "full", "version": "OpenSSL runtime required"},
     {"feature": "PKCS #12 server credentials", "support": "no"}
   ]
 }

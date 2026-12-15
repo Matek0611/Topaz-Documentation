@@ -7,7 +7,7 @@ tags:
 
 # Built-in Types
 
-Use the type pages for value representation, supported operations, conversion behavior, and important limits. `Auto` is dynamic storage; leaving a variable type out instead infers it from the initializer.
+Use the type pages for value representation, supported operations, conversion behavior, and important limits. `Auto` is dynamic storage. Leaving a variable type out instead infers it from the initializer.
 
 | Category | Types |
 |---|---|
@@ -19,3 +19,23 @@ Use the type pages for value representation, supported operations, conversion be
 | Structured values | [Records and Unions](records.md), [Enums](enums.md) |
 
 The global `String`, `Integer`, and other type conversions are described in [Typecasting](../operations/typecasting.md). For declarations and type inference, see [Declarations](../declarations/index.md).
+
+## A quick tour
+
+```topaz
+var Count: Integer := 3;
+var Ratio: Double := 0.5;
+var Name: String := 'topaz';
+var Flags: array of Boolean := [true, false];
+var Ages := #['Ann': 31, 'Bob': 27];
+
+PrintLine(Count, ' ', Ratio, ' ', Name);
+PrintLine(Flags.Size(), ' ', Ages['Ann']);
+```
+
+```text
+3 0.5 topaz
+2 31
+```
+
+Pick the smallest type that holds your values, and prefer `Integer` and `Double` when you have no reason to choose another.
