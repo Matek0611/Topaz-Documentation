@@ -17,6 +17,9 @@ Crystal adds higher-level desktop controls to [Core.GUI](../../core-library/grap
 | Expose commands and status | [Toolbars, status bars, and ribbons](command-surfaces.md) covers the container and item APIs. |
 | Edit documents, inspect data, or arrange a workspace | [Editors, data views, and docking](editors-and-views.md) covers both editor types, item and grid views, the property grid, and the docking model. |
 | Share control settings and inspectable metadata | [Design features](design.md) covers feature members and the component root. |
+| Draw the title bar yourself | [Title bar](title-bar.md) covers `CrystalTitleBar`. |
+| Show a program running in a terminal | [Terminal](terminal.md) covers `CrystalTerminal`. |
+| Cover the window while the program loads | [Splash screen](splash.md) covers `SplashScreen`. |
 | Notify the user outside the main window | [Toast notifications](toasts.md) covers delivery, interactions, and platform differences. |
 
 Crystal components use Topaz's desktop backends. They do not remove the need for a GUI session, and controls that wrap native editing still rely on the host's input, fonts, and focus behavior. Test interactive behavior on the platforms listed in the [Core.GUI compatibility table](../../core-library/graphical-user-interface/index.md).
@@ -29,6 +32,7 @@ Crystal components use Topaz's desktop backends. They do not remove the need for
 | Organize application commands and panels | `Toolbars`, `Ribbon`, `Docking`, `Gallery` |
 | Present and edit data or documents | `Views`, `Editor`, `Documents`, `RichText`, `RichLayout` |
 | Share styling, resources, or layout logic | `Themes`, `Resources`, `Design`, `Attributes`, `Math` |
+| Window chrome, terminals and startup | `TitleBar`, `Terminal`, `Splash` |
 | Show desktop notifications with actions, input, or progress | [`Toasts`](toasts.md) |
 
 ## Shared design features
@@ -45,7 +49,7 @@ use Crystal.Buttons(CrystalButton);
 
 var MainWindow := Window();
 MainWindow.Title := 'Crystal example';
-MainWindow.AddChild(CrystalButton.New('Refresh'));
+MainWindow.AddElement(CrystalButton.New('Refresh'));
 MainWindow.Show();
 Application.Run();
 ```

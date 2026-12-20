@@ -18,6 +18,7 @@ Use an `Action` when the same command belongs in more than one place. Use a `Men
 | `Enabled`, `Visible`, `Checked: Boolean` | Store the shared command state. Set it on the action rather than on every bound control. |
 | `OnExecute`, `OnUpdate` | Set the command callback and the separate callback used to refresh its state. Keep updates short and avoid running the command from its update callback. |
 | `Execute()`, `Update()` | Request command execution or a state refresh directly. |
+| `Observe(Handler)` | Adds a handler that receives the action when its state changes. Use it to keep a custom control in step with the action. |
 | `Detach(Element)` | Removes the association between this action and the element. |
 
 ### Example: attach one command to two controls

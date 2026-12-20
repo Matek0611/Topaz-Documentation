@@ -2,6 +2,8 @@ arrange:
   - index
   - command-line
   - terminal-ide
+  - visual-ide
+  - standalone-executables
   - packages
   - localization
   - language-server

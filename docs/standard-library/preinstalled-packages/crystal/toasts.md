@@ -35,7 +35,7 @@ Request.Events['Click'] := ^@VarArgs function(): Boolean;
   Result := true;
 end;
 
-MainWindow.AddChild(Request);
+MainWindow.AddElement(Request);
 MainWindow.Show();
 Application.Run();
 ```

@@ -57,7 +57,7 @@ var Open := Destinations.AddLargeButton('Lublin');
 Open.OnClick := ^function();
   PrintLine('Selected Lublin');
 end;
-Host.AddChild(Commands);
+Host.AddElement(Commands);
 Host.Show();
 Application.Run();
 ```

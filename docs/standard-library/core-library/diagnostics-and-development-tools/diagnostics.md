@@ -30,6 +30,7 @@ An assertion does not return a status for the caller to check. The call complete
 | `LogFields(Level, Message, Fields)`, `InfoFields(Message, Fields)` | Attach structured fields to one record. |
 | `WithField(Key, Value)` | Creates a child logger with an additional context field. The parent stays unchanged. |
 | `Redact(Key)` | Omits the named field from formatted records. It does not redact the message. |
+| `CaptureSystemMessages()` | Sends warnings that system libraries write to standard error to this logger, with a `[system]` prefix. Applies to macOS and Linux. |
 | `SetFormatter(Formatter)`, `SetClock(Clock)` | Select how records are rendered and how their timestamps are obtained. |
 
 | Supporting component | Behavior |

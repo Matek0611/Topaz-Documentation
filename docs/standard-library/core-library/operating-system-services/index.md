@@ -21,6 +21,7 @@ For desktop display scaling, see [GUI display scaling (DPI)](../graphical-user-i
 | Change process settings | `SetEnv(Name, Value)`, `SetCwd(Path)` |
 | Inspect script invocation | `Arguments()`, `ScriptPath()`, `ExePath()` |
 | Find or run a program | `Find(Name)`, `Execute(Exe, Args, Cwd)`, `Start(Exe, Args, Cwd)` |
+| Run a program in a terminal | `HasTerminal()`, `StartTerminal(Exe, Args, Cwd, Cols, Rows)`, `ResizeTerminal(Handle, Cols, Rows)`, `WriteInput(Handle, Text)` |
 | Inspect or stop an active child | `ReadOutput(Handle)`, `IsRunning(Handle)`, `ExitCode(Handle)`, `Kill(Handle)`, `Release(Handle)` |
 | Integrate with the desktop shell | `OpenPath(Path)`, `Reveal(Path)` |
 | Inspect the heap | `MemoryUsed()`, `Collect()` |
@@ -82,3 +83,26 @@ Pass `''` for `Cwd` to inherit the current directory. These convenience function
 
 These functions are registered on all three hosts. A successful import does not imply implementation. In particular, `false` from `IsDarkMode()` does not distinguish a light theme from an unavailable preference.
 
+## Run a program in a pseudo-terminal
+
+A program started with `Start()` writes to a pipe, so full-screen and interactive programs do not behave as they do in a terminal. `StartTerminal()` runs the program in a pseudo-terminal of the given size in columns and rows. It returns a handle, or `-1` on failure. The handle works with `ReadOutput`, `WriteInput`, `IsRunning`, `ExitCode`, `Kill` and `Release`. On Unix the child sees `TERM=xterm-256color`. Output contains terminal control sequences. [`CrystalTerminal`](../../preinstalled-packages/crystal/terminal.md) can display them.
+
+```topaz
+use Core.OS;
+
+var Handle := Core.OS.StartTerminal('/bin/sh', ['-c', 'tput cols; read Name; echo hi $Name'], '', 100, 30);
+Core.OS.WriteInput(Handle, 'Ada' + #10);
+
+var Output := '';
+while Core.OS.IsRunning(Handle) do
+  Output := Output + Core.OS.ReadOutput(Handle);
+Output := Output + Core.OS.ReadOutput(Handle);
+
+PrintLine(Output);
+PrintLine(Core.OS.ExitCode(Handle));
+Core.OS.Release(Handle);
+```
+
+On macOS or Linux the output includes `100` and `hi Ada`, followed by the exit code `0`. The terminal also echoes the typed input.
+
+`HasTerminal()` reports whether pseudo-terminals are available. It is `true` on Unix and depends on the console support of the installed Windows. Where it is `false`, `StartTerminal()` falls back to `Start()`.

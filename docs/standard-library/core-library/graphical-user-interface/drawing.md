@@ -33,6 +33,7 @@ Colors written as hexadecimal literals use the order `$RRGGBBAA`, with alpha las
 | Fill and outline | `FillRect(X, Y, W, H, Color[, Radius])`, `StrokeRect(X, Y, W, H, Color[, Width, Radius])`, `FillEllipse(X, Y, W, H, Color)` |
 | Lines and paths | `DrawLine(X1, Y1, X2, Y2, Color[, Width])`, `BeginPath()`, `MoveTo(X, Y)`, `LineTo(X, Y)`, `ClosePath()`, `FillPath(Color)`, `StrokePath(Color[, Width])` |
 | Compose images | `DrawImage(Image, X, Y, Width, Height, Opacity)`. The destination rectangle can be different from the source image size. |
+| Draw in gray | `DrawGrayImage(Image, X, Y, Width, Height, Opacity)` draws an image without its colors, for example for a disabled command. |
 | Draw or measure text | `DrawText(Text, X, Y, W, H, Color[, Size, Align, VAlign, Font])` draws text in a rectangle. `MeasureRun(Text, Font)` returns a width for its text run. |
 | Isolate drawing state | `Save()` before changing transforms, opacity, or clipping. `Restore()` afterwards so later drawing does not inherit those changes. `Rotate(Radians)` uses radians. |
 

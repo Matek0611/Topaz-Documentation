@@ -17,7 +17,8 @@ An installed Topaz is one folder. Pages in this documentation give paths relativ
 |---|---|
 | `bin` | The `topaz` interpreter, `topaz-lsp` and the `topazlib` library for [embedding](../language-reference/extending-and-embedding.md). |
 | `packages` | The [preinstalled packages](../standard-library/preinstalled-packages/index.md). This is the default packages directory. |
-| `tools` | Tools written in Topaz, such as [tpm](packages/tpm.md) in `tools/tpm`. |
+| `tools` | Tools written in Topaz, such as the [Visual IDE](visual-ide.md) in `tools/tvide`. |
+| `stubs` | Interpreters for other systems, used to [build executables](standalone-executables.md#build-for-another-system). |
 | `tests` | Test scripts for the interpreter. |
 | `lang` | Message translations. |
 
@@ -32,6 +33,14 @@ In the source checkout this folder is called `release`.
 -   :material-application-edit-outline: __[Terminal IDE](terminal-ide.md)__
 
     Edit, run, and debug in a text-mode IDE with tabs, a messages panel, and a bytecode debugger.
+
+-   :material-application-brackets-outline: __[Visual IDE](visual-ide.md)__
+
+    Edit code, design windows, and debug in a graphical IDE.
+
+-   :material-package-up: __[Standalone executables](standalone-executables.md)__
+
+    Build a program and its packages into one file.
 
 -   :material-package-variant: __[Packages](packages/index.md)__
 

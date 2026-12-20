@@ -32,6 +32,7 @@ Run the script from a graphical desktop. It opens a centered window titled **Top
 | `Language: String`, `LanguageWarning: String` | Select the GUI language and inspect the read-only warning associated with language selection. |
 | `SetTranslation(Language, Key, Text)` | Adds a localized string for a key. `SetTranslations(Language, Map)` registers several translations at once. |
 | `Translate(Key[, Default]): String` | Looks up a string using the application language. Pass a default caption if the key might not have a translation. |
+| `FontFamilies(): array of String` | Lists the font families of the system. |
 | `Events` | Installs application-wide callbacks. See [handling callback errors](events.md#handle-errors-at-the-application-boundary). |
 
 ## Plan the application lifetime

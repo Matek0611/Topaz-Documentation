@@ -25,6 +25,8 @@ Options come first. The first argument that is not an option is the script file,
 | Run inline code | `topaz -c "PrintLine(6 * 7);"` | Runs the text and prints `42`. |
 | Start an interactive session | `topaz -i` | Prints the version banner, then prompts with `>>> `. |
 | Open the terminal IDE | `topaz --tui` | See [Terminal IDE](terminal-ide.md). |
+| Run a program folder | `topaz release/tools/tvide` | Runs `main.tpz` in that folder. |
+| Build an executable | `topaz --build=hello.tpz` | See [Standalone executables](standalone-executables.md). |
 | Show the version or help | `topaz --version`, `topaz --help` | Prints the text and exits. |
 
 Running `topaz` without a file or inline code prints the version banner and returns.
@@ -65,6 +67,8 @@ PrintLine(X + 1);
 | `-l`, `--language` | `en`, `pl`, `auto`, a code, or a `.po` path | Select the language of messages. See [Localization](localization.md). |
 | `--export-translations` | file | Write a translation template and exit. See [Localization](localization.md#create-a-translation). |
 | `--friendly-errors` | `true` or `false` | Show or hide source snippets in error messages. The default is `true`. |
+| `--build` | `.tpz` or `.tpzproj` file | Build a [standalone executable](standalone-executables.md) and exit. Not listed by `--help`. |
+| `--app-name` | text | Set the default application name. |
 | `--virtual-terminal` | none | Force virtual-terminal (ANSI) processing for console formatting. |
 
 Option names are not case-sensitive.

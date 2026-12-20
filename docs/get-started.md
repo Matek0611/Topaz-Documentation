@@ -229,7 +229,7 @@ end;
 
 Content.AddChild(Status);
 Content.AddChild(Increment);
-MainWindow.AddChild(Content);
+MainWindow.AddElement(Content);
 MainWindow.Show();
 App.Run();
 ```

@@ -7,7 +7,7 @@ tags:
 
 # GUI Window
 
-`Core.GUI.Window` is a top-level container. Create it with `Window()`, set `Title`, and attach the root content with `AddChild`. Use `Center()` to request centered positioning and `Show()` to display the window.
+`Core.GUI.Window` is a top-level container. Create it with `Window()`, set `Title`, and attach the root content with `AddElement`. Use `Center()` to request centered positioning and `Show()` to display the window.
 
 ## Properties
 
@@ -26,6 +26,7 @@ tags:
 | `Icon`, `IconImage` | `String`, `Graphic` | Set the window icon from a path or a `Graphic`. |
 | `Menu` | menu | Accesses the window's menu bar. A `ContextMenu` instead opens at a control or tray icon. |
 | `Events` | events | Registers window-specific callbacks. For example, attach a `Resized` callback to respond to a size change. |
+| `Modal` | `Boolean` | Makes the window modal. Set it before showing a dialog window. |
 | `TouchMode` | text | `'Simple'` (the default) raises `Gesture` events. `'Advanced'` raises `Touch` events with the raw touch points. See [Touch and gestures](events.md#touch-and-gestures). |
 
 Assign an options map with only the keys you want to change. For `Effects` and `Border`, keys you leave out keep their current value. Key names are not case-sensitive.
@@ -37,9 +38,13 @@ Assign an options map with only the keys you want to change. For `Effects` and `
 | `Resize(Width, Height)` | Requests a new size. Both values must be positive. Set the initial size before showing the window. |
 | `Center([RelativeToParent])` | Centers the window. Omit the Boolean to use the normal screen-relative behavior. |
 | `CenterOnMonitor(Mode)` | Centers the window on a monitor. Use `'active'` for the monitor with the active window or `'cursor'` for the monitor under the pointer. Any other value selects the primary monitor. |
-| `AddChild(Component)` or `AddElement(Component)` | Attaches a visual component to the window. `RemoveElement(Component)` detaches it. Give the attached root the layout settings that its content needs. |
+| `AddElement(Component)` | Attaches a visual component to the window. `RemoveElement(Component)` detaches it. Give the attached root the layout settings that its content needs. |
 | `Show()` | Makes the window visible. Does not run the event loop. |
 | `Hide()` | Hides the window so it can be shown again without rebuilding its contents. |
+| `IsActive()` | Reports whether the window is the active one. |
+| `ToggleZoom()` | Switches between the zoomed (maximized) and normal size. |
+| `BeginMove()` | Starts a window drag. Call it from a mouse-down handler on your own title bar. |
+| `SetTitlebarHeight(Height)`, `SetTitlebarCaption(Show, Right)`, `TitlebarMetrics(Compact)` | Support for drawing your own title bar. Use [`CrystalTitleBar`](../../preinstalled-packages/crystal/title-bar.md) instead of calling them directly. |
 | `FadeIn(Duration)` | Shows the window with a fade-in animation of the given length. |
 | `SetAnimationOpacity(Value)` | Sets the opacity used by an animation, from `0` to `255`. Other values raise an error. This is separate from `Opacity`. |
 | `ShowAtScreen(X, Y, AtPointer)` | Shows the window at screen coordinates. |

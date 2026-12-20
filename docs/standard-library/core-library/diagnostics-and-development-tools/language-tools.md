@@ -34,6 +34,8 @@ These are editor-facing functions. Do not assume that all of them use the diagno
 | `WordAt(Text, Line, Column): String` | Reads the word at a source position. Use it when you only need the token text rather than symbol information. |
 | `Complete(Text, Line, Column): array of String` | Returns context-aware completion records. Use it instead of `Keywords()` when symbols and members should be suggested as well. |
 | `Format(Text, Width): String` | Returns formatted source text without running it. |
+| `Members(Text): array of String` | Lists the declarations in the text with their members. Each entry is `depth\|line\|kind\|name\|signature`, with a zero-based line. Use it for a structure view. |
+| `Provide(Path, Text)` | Makes the analysis read `Text` instead of the file at `Path`, for unsaved editor buffers. Pass an empty text to remove it. It does not affect what a running program imports. |
 
 ## Edit portable assembly
 

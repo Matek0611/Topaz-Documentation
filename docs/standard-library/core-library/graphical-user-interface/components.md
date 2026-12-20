@@ -22,7 +22,7 @@ Content.Update(#['Display': 'flex', 'FlexDirection': 'column',
 var Status := TextLabel();
 Status.Text := 'Ready';
 Content.AddChild(Status);
-MainWindow.AddChild(Content);
+MainWindow.AddElement(Content);
 
 MainWindow.Show();
 App.Run();
