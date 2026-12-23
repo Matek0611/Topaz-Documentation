@@ -1,4 +1,5 @@
 ---
+description: The logical type, its values and conversions.
 icon: material/checkbox-multiple-marked-circle-outline
 tags:
     - Build-in Type

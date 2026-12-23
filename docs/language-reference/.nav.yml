@@ -1,0 +1,15 @@
+nav:
+  - index.md
+  - introduction.md
+  - declarations
+  - statements
+  - lexical-structure
+  - operations
+  - inbuilt-types
+  - composition-oriented-programming
+  - concurrency
+  - runtime
+  - assembly
+  - how-topaz-works.md
+  - extending-and-embedding.md
+  - "*"

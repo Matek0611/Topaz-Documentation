@@ -1,6 +1,8 @@
 ---
+description: C-compatible type aliases and structures for native declarations.
 tags:
     - Standard Library
+    - Preinstalled Packages
     - Native Bindings
 ---
 
@@ -9,12 +11,10 @@ tags:
 C-compatible type aliases and structures for native declarations. This is the only StdC module that also works on 32-bit targets.
 
 ```topaz
-use StdC.Types(...);
+use StdC.Types(*);
 ```
 
 Works on 32-bit and 64-bit targets.
-
-The signatures below are copied from the package source. See [StdC](index.md) for conventions that apply to every module.
 
 ## Scalar aliases
 

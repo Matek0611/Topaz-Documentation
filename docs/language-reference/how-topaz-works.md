@@ -1,4 +1,5 @@
 ---
+description: When you run a .tpz script, the topaz executable parses the source and runs it in a virtual machine (VM).
 icon: material/cog-outline
 tags:
     - Language Reference

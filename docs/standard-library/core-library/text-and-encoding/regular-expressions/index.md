@@ -1,4 +1,5 @@
 ---
+description: Match text against patterns with Core.RegEx.
 title: Regular Expressions
 icon: material/regex
 tags:

@@ -1,0 +1,11 @@
+title: Visual IDE
+nav:
+  - index.md
+  - code-editor.md
+  - window-designer.md
+  - event-handlers.md
+  - projects.md
+  - debugging.md
+  - component-packages.md
+  - keyboard-shortcuts.md
+  - "*"

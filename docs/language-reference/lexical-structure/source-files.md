@@ -1,4 +1,5 @@
 ---
+description: Save Topaz source as UTF-8, conventionally with the .tpz extension.
 icon: material/file-document-multiple-outline
 tags:
     - Lexical Structure

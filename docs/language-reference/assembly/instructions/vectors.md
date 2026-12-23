@@ -1,4 +1,5 @@
 ---
+description: Vector registers group several lanes so one instruction processes them all.
 icon: material/vector-line
 tags:
     - Language Reference

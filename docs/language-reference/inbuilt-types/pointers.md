@@ -1,4 +1,5 @@
 ---
+description: Native addresses, the nil literal and typed pointers.
 icon: material/vector-point-select
 tags:
     - Build-in Type

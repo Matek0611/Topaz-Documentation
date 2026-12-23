@@ -1,4 +1,5 @@
 ---
+description: Call functions from native shared libraries, and run Topaz from another application.
 icon: material/file-import-outline
 tags:
     - Language Reference

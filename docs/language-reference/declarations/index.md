@@ -1,4 +1,5 @@
 ---
+description: Declarations introduce values, types, and callable APIs. A declaration can appear at the top level or inside a function or block where the grammar permits it.
 icon: material/variable
 tags:
     - Language Reference

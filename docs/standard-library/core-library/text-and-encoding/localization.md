@@ -1,4 +1,5 @@
 ---
+description: Core.Localization loads translation catalogs and looks up messages in them.
 tags:
     - Standard Library
     - Core Library

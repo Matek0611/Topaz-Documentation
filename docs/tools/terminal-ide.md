@@ -14,7 +14,7 @@ The terminal IDE is a text-mode development environment built into the `topaz` e
 topaz --tui
 ```
 
-![The Topaz terminal IDE with a source code editor showing rest-live.tpz and a Messages panel](../assets/images/examples/ide.png){ loading=lazy }
+![The Topaz terminal IDE with a source code editor showing rest-live.tpz and a Messages panel](../assets/images/examples/ide.png){ .screenshot loading=lazy width=897 }
 
 ## Start the IDE
 
@@ -87,7 +87,7 @@ An untitled tab can be run without saving. A tab that has a file name is run usi
 Select **Continue** to run on, or **Step** to execute one instruction and pause again. The debugger works on emitted bytecode, so a source line can span several steps, and [optimization levels](../language-reference/runtime/optimization.md) change what you see.
 
 !!! note "Experimental"
-    The debugger is a bytecode inspector, not a source-level debugger. It has no user-set source breakpoints, watch expressions, or expression evaluation. For source-level debugging, use an editor that supports it; the [editor extensions](extensions/index.md) currently do not include a debugger either.
+    The debugger is a bytecode inspector, not a source-level debugger. It has no user-set source breakpoints, watch expressions, or expression evaluation. For source-level debugging, use an editor that supports it. The [editor extensions](extensions/index.md) do not include a debugger either.
 
 ## Settings
 

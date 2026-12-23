@@ -1,0 +1,14 @@
+title: Instruction Reference
+nav:
+  - index.md
+  - data.md
+  - integer.md
+  - bits.md
+  - floating-point.md
+  - branches.md
+  - calls.md
+  - memory.md
+  - vectors.md
+  - atomics.md
+  - tasks.md
+  - "*"

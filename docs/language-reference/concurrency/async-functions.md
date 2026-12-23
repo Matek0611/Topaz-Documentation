@@ -1,4 +1,5 @@
 ---
+description: "Apply @Async to a function or method to schedule its body on the interpreter's task pool."
 icon: material/function
 tags:
     - Language Reference

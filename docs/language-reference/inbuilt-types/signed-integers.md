@@ -1,4 +1,5 @@
 ---
+description: Signed integer types, their widths and ranges.
 icon: material/numeric-negative-1
 tags:
     - Build-in Type

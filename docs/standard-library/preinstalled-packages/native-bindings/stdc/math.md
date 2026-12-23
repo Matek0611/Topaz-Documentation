@@ -1,6 +1,8 @@
 ---
+description: The C math.h functions in Double and Single forms.
 tags:
     - Standard Library
+    - Preinstalled Packages
     - Native Bindings
 ---
 
@@ -9,12 +11,8 @@ tags:
 The C `math.h` functions. Most come in a `Double` form (`sin`) and a `Single` form with an `f` suffix (`sinf`).
 
 ```topaz
-use StdC.Math(...);
+use StdC.Math(*);
 ```
-
-Requires a 64-bit target.
-
-The signatures below are copied from the package source. See [StdC](index.md) for conventions that apply to every module.
 
 ## Example: Square roots, powers and rounding
 

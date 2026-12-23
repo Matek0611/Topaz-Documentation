@@ -1,4 +1,5 @@
 ---
+description: Core is the namespace for modules registered by the Topaz interpreter.
 icon: material/library
 tags:
     - Standard Library
@@ -40,6 +41,7 @@ The table lists the modules registered by the current interpreter source. A modu
 | [`Core.Logging`](diagnostics-and-development-tools/diagnostics.md#capture-application-logs) | Filter, format, and route structured log records. |
 | [`Core.Lsp`](diagnostics-and-development-tools/language-tools.md#work-with-language-server-protocol-messages) | Exchange Language Server Protocol messages over framed JSON-RPC connections. |
 | [`Core.Math`](math-and-computing/math-functions.md) | Use numeric functions and [mathematical constants](math-and-computing/math-constants.md). |
+| [`Core.Media`](graphical-user-interface/media.md) | Play audio and video files. |
 | [`Core.Net`](networking-and-security/http-client.md) | Send HTTP and HTTPS requests or download response bodies to files. |
 | [`Core.OS`](operating-system-services/index.md) | Inspect the host environment, launch processes, and perform supported shell operations. |
 | [`Core.Random`](networking-and-security/random-and-crypto.md#generator-methods) | Generate repeatable pseudorandom sequences from a seed. |

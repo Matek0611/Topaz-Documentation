@@ -1,4 +1,5 @@
 ---
+description: Core.GUI provides desktop windows, controls, drawing surfaces, and an application event loop.
 icon: material/window-maximize
 tags:
     - Standard Library
@@ -20,6 +21,8 @@ tags:
 | Show, hide, or style scrollbars | [Scrollbars](components.md#scrollbars) |
 | Share commands between buttons, menus, and toolbars | [Actions and Menus](actions-and-menus.md) |
 | Draw on an image or implement a custom control | [Graphics and Custom Drawing](drawing.md) |
+| Animate controls and values | [Animations](animations.md) |
+| Play sound and video | [Media playback](media.md) |
 | Respond to interaction | [Events](events.md) |
 | Choose built-in or bundled controls | [System components](system-components.md) |
 | Ask the user to choose files, fonts, or actions | [Native dialogs](dialogs.md) |
@@ -42,5 +45,5 @@ tags:
 
 The table identifies the backend present in source rather than promising identical visuals or feature coverage. Test layout, input, and window behavior on each desktop you ship to.
 
-For styled controls, component-based editors, docking, and ribbons, see the [Crystal component reference](../../preinstalled-packages/crystal/index.md). A built-in `Button` and a `CrystalButton` are different types. In particular, native controls typically use `Events['click']`, while many Crystal components expose an argument-free `OnClick` property.
+For styled controls, component-based editors, docking, and ribbons, see the [Crystal component reference](../../preinstalled-packages/crystal/index.md). A built-in `Button` and a `CrystalButton` are different types. In particular, native controls typically use `Events['click']`, while many Crystal components expose an `OnClick` property.
 

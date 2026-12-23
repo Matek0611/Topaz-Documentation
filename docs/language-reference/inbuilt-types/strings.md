@@ -1,4 +1,5 @@
 ---
+description: String types and how Topaz stores and converts text.
 icon: material/text-long
 tags:
     - Build-in Type

@@ -1,4 +1,5 @@
 ---
+description: UnitTest is the unit testing package shipped with the interpreter.
 icon: material/test-tube
 tags:
     - Standard Library

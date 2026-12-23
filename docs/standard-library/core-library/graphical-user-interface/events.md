@@ -1,4 +1,5 @@
 ---
+description: React to clicks, keys, changes and other events of a control.
 tags:
     - Standard Library
     - Core Library
@@ -101,7 +102,7 @@ See [Touch and gestures](#touch-and-gestures) for what the current interpreter s
 | `AfterPaint` | Painting has finished. |
 | `DrawItem` | An owner-drawn `ComboBox` item needs drawing. The details include `Canvas`, `Index` and `Selected`. |
 | `AnimationFrame` | An animation advances by one frame. |
-| `AnimationEnd` | An animation finished. |
+| `AnimationEnd` | An [animation](animations.md) finished. |
 
 ### Drag and drop
 
@@ -113,6 +114,19 @@ See [Touch and gestures](#touch-and-gestures) for what the current interpreter s
 | `DragLeave` | A drag leaves the element. |
 | `Drop` | Something is dropped on the element. |
 | `DragEnd` | The drag finished. |
+
+### Media
+
+A [`VideoView`](media.md#show-a-video) raises these events.
+
+| Event | Raised when |
+|---|---|
+| `Loaded` | The size and duration are known. |
+| `Play` | Playback starts. |
+| `Pause` | Playback pauses. |
+| `TimeUpdate` | The position changes during playback. |
+| `Ended` | Playback reaches the end. |
+| `Error` | The media can't be played. |
 
 ### Application and system
 

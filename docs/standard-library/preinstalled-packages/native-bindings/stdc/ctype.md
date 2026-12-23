@@ -1,6 +1,8 @@
 ---
+description: The C ctype.h character classification and case conversion functions.
 tags:
     - Standard Library
+    - Preinstalled Packages
     - Native Bindings
 ---
 
@@ -9,12 +11,8 @@ tags:
 The C `ctype.h` character classification and case conversion functions. They work on character codes.
 
 ```topaz
-use StdC.Ctype(...);
+use StdC.Ctype(*);
 ```
-
-Requires a 64-bit target.
-
-The signatures below are copied from the package source. See [StdC](index.md) for conventions that apply to every module.
 
 ## Example: Classify and convert characters
 

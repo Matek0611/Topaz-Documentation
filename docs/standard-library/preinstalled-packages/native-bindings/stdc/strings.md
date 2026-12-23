@@ -1,6 +1,8 @@
 ---
+description: The C string.h functions for memory blocks and null-terminated strings, plus Blank for creating output buffers.
 tags:
     - Standard Library
+    - Preinstalled Packages
     - Native Bindings
 ---
 
@@ -9,12 +11,8 @@ tags:
 The C `string.h` functions for memory blocks and null-terminated strings, plus `Blank` for creating output buffers.
 
 ```topaz
-use StdC.Strings(...);
+use StdC.Strings(*);
 ```
-
-Requires a 64-bit target.
-
-The signatures below are copied from the package source. See [StdC](index.md) for conventions that apply to every module.
 
 ## Example: Measure and compare C strings
 

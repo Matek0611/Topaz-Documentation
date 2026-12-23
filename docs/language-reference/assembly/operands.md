@@ -1,4 +1,5 @@
 ---
+description: An instruction works on registers, constants, and memory operands that name Topaz data.
 icon: material/code-brackets
 tags:
     - Language Reference

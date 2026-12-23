@@ -1,4 +1,5 @@
 ---
+description: Properties expose a typed value with custom get and set accessors.
 icon: material/tag-outline
 tags:
     - COP

@@ -1,4 +1,5 @@
 ---
+description: How the interpreter runs a program and how to configure it.
 icon: material/cog-outline
 tags:
     - Language Reference

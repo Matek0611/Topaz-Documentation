@@ -1,4 +1,5 @@
 ---
+description: Replace real code during a test and check how it was called.
 icon: material/account-eye
 tags:
     - Standard Library

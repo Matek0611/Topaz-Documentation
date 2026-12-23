@@ -1,4 +1,5 @@
 ---
+description: Numbers in Topaz come in fixed-width integer, floating point and exact decimal forms.
 icon: material/calculator
 tags:
     - Standard Library

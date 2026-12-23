@@ -1,8 +1,8 @@
 ---
+description: A terminal screen control with colors, mouse reporting and scrollback.
 tags:
     - Standard Library
     - GUI
-status: new
 ---
 
 # Crystal Terminal

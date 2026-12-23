@@ -1,4 +1,5 @@
 ---
+description: The 32-bit and 64-bit floating-point types.
 icon: material/decimal
 tags:
     - Build-in Type

@@ -1,4 +1,5 @@
 ---
+description: Topaz uses .. to declare a range type or specify the bounds of a counted loop.
 icon: material/numeric-9-plus-circle-outline
 tags:
     - Build-in Type

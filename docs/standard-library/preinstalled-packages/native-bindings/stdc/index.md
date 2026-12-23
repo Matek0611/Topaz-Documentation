@@ -1,6 +1,9 @@
 ---
+description: Call the C standard library from Topaz.
 tags:
     - Standard Library
+    - Preinstalled Packages
+    - Native Bindings
 ---
 
 # StdC

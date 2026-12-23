@@ -1,4 +1,5 @@
 ---
+description: Lexical and source-file rules determine how Topaz reads a program before execution.
 icon: material/text-box-outline
 tags:
     - Language Reference

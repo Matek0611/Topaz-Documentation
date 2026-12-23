@@ -1,4 +1,5 @@
 ---
+description: Read and write delimited text files.
 tags:
     - Standard Library
     - Core Library

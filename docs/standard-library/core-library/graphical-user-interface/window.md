@@ -1,4 +1,5 @@
 ---
+description: Create a window and control its title, size, position and appearance.
 tags:
     - Standard Library
     - Core Library
@@ -16,6 +17,9 @@ tags:
 | `Title` | `String` | The caption presented by the desktop. |
 | `Resizeable` | `Boolean` | Whether the user can resize the window. The API spells this property `Resizeable`. |
 | `Focusable` | `Boolean` | Whether the window can receive focus. Leave enabled for a window with keyboard input. A hint or tool popup must not be focusable. |
+| `MinWidth`, `MinHeight` | `LongInteger` | The smallest size the user can give the window. A smaller window grows to it. `0` means no minimum. |
+| `FullScreen` | `Boolean` | Whether the window covers the whole screen without its frame. |
+| `MousePosition` | map | Read-only pointer position in the window, with the keys `X` and `Y`. |
 | `TopMost` | `Boolean` | Requests placement above ordinary windows. Reserve it for windows that should stay visible without repeatedly stealing focus. |
 | `PPI` | `SmallNatural` | Read-only display scaling value on a 96-PPI baseline. Whether it tracks the current monitor depends on the [desktop backend](#display-scaling-dpi). |
 | `Opacity` | `Byte` | Whole-window opacity from `0` (invisible) to `255` (opaque, the default). |
@@ -42,16 +46,21 @@ Assign an options map with only the keys you want to change. For `Effects` and `
 | `Show()` | Makes the window visible. Does not run the event loop. |
 | `Hide()` | Hides the window so it can be shown again without rebuilding its contents. |
 | `IsActive()` | Reports whether the window is the active one. |
-| `ToggleZoom()` | Switches between the zoomed (maximized) and normal size. |
+| `Minimize()` | Minimizes the window. |
+| `ToggleZoom()`, `IsZoomed()` | Switches between the zoomed (maximized) and normal size, and reports which one is active. |
+| `ToggleFullScreen()` | Enters or leaves full screen. |
 | `BeginMove()` | Starts a window drag. Call it from a mouse-down handler on your own title bar. |
-| `SetTitlebarHeight(Height)`, `SetTitlebarCaption(Show, Right)`, `TitlebarMetrics(Compact)` | Support for drawing your own title bar. Use [`CrystalTitleBar`](../../preinstalled-packages/crystal/title-bar.md) instead of calling them directly. |
+| `SetTitlebarHeight(Height)`, `SetTitlebarCaption(Show, Right)`, `SetCaptionAreas(Areas)`, `TitlebarMetrics(Compact)` | Support for drawing your own title bar. Use [`CrystalTitleBar`](../../preinstalled-packages/crystal/title-bar.md) instead of calling them directly. |
 | `FadeIn(Duration)` | Shows the window with a fade-in animation of the given length. |
 | `SetAnimationOpacity(Value)` | Sets the opacity used by an animation, from `0` to `255`. Other values raise an error. This is separate from `Opacity`. |
 | `ShowAtScreen(X, Y, AtPointer)` | Shows the window at screen coordinates. |
 | `ShowRelative(Anchor, X, Y, AlternateX, AlternateY)` | Shows the window next to a control, such as a popup under a button. The alternate offsets are used when the first position would leave the screen. |
 | `ShowHintRelative(...)`, `ShowToolRelative(...)` | Same arguments as `ShowRelative`, for a passive hint or a clickable tool popup. The window must not be `Focusable`, otherwise an error is raised. |
 | `MeasureTextWidth(Text, Size)` | Returns the width the text would take at the given size. |
-| `Close()` | In the current implementation, requests **application termination**. Do not use it to dismiss only a secondary window. |
+| `HasVisibleText(Text)` | Reports whether the text contains anything other than spaces and control characters. |
+| `NavigationKey(Key)` | Converts a key code of the current system to a common one: `13` Enter, `27` Escape, `32` Space, and `37` to `40` for the arrow keys. Returns `0` for other keys. |
+| `SendNativeMessage(Message, Param1[, Param2, Param3])` | Sends a message to the native window and returns its result. The meaning of the values depends on the operating system. |
+| `Close()` | Closes this window. The `CloseQuery` event can prevent it. Other windows stay open, and the application ends when its last visible window closes. |
 | `Dispose()` | Releases that window's native resources. Do not use the disposed window as though it were merely hidden. |
 | `BeginUpdate()`, `EndUpdate()` | Batch changes to a window. Pair calls with `try` and `finally` so a failure in the middle does not leave updating suspended. |
 
@@ -157,7 +166,7 @@ App.Run();
 MainWindow.Titlebar := #['Color': $2E7D32FF, 'Buttons': 'x'];
 ```
 
-![A window with a green title bar that has only a close button](../../../assets/images/examples/window-titlebar-color.png){ .screenshot loading=lazy }
+![A window with a green title bar that has only a close button](../../../assets/images/examples/window-titlebar-color.png){ .screenshot loading=lazy width=360 }
 
 Set `Visible` to `false` to remove the title bar. The user can then no longer move or close the window with it, so provide another way to close it.
 
@@ -165,7 +174,7 @@ Set `Visible` to `false` to remove the title bar. The user can then no longer mo
 MainWindow.Titlebar := #['Visible': false];
 ```
 
-![A window without a title bar](../../../assets/images/examples/window-titlebar-hidden.png){ .screenshot loading=lazy }
+![A window without a title bar](../../../assets/images/examples/window-titlebar-hidden.png){ .screenshot loading=lazy width=372 }
 
 ### Border
 
@@ -175,13 +184,13 @@ MainWindow.Titlebar := #['Visible': false];
 MainWindow.Border := #['Style': 'dialog', 'Color': $CC3344FF];
 ```
 
-![A window using the dialog border style](../../../assets/images/examples/window-border-dialog.png){ .screenshot loading=lazy }
+![A window using the dialog border style](../../../assets/images/examples/window-border-dialog.png){ .screenshot loading=lazy width=360 }
 
 ```topaz
 MainWindow.Border := #['Style': 'plain', 'Color': $1F5BBFFF];
 ```
 
-![A window using the plain border style with no title bar](../../../assets/images/examples/window-border-plain.png){ .screenshot loading=lazy }
+![A window using the plain border style with no title bar](../../../assets/images/examples/window-border-plain.png){ .screenshot loading=lazy width=360 }
 
 ### Color and opacity
 
@@ -191,7 +200,7 @@ MainWindow.Border := #['Style': 'plain', 'Color': $1F5BBFFF];
 MainWindow.Color := $FFF3D6FF;
 ```
 
-![A window with a warm cream background](../../../assets/images/examples/window-color.png){ .screenshot loading=lazy }
+![A window with a warm cream background](../../../assets/images/examples/window-color.png){ .screenshot loading=lazy width=360 }
 
 `Opacity` makes the whole window, including its title bar and controls, partly transparent. The value is a byte, so `255` is fully opaque and `0` is invisible. The screenshot shows a window at `160` over a plain background color.
 
@@ -199,7 +208,7 @@ MainWindow.Color := $FFF3D6FF;
 MainWindow.Opacity := 160;
 ```
 
-![A semi-transparent window with a plain orange background visible through it](../../../assets/images/examples/window-opacity.png){ .screenshot loading=lazy }
+![A semi-transparent window with a plain orange background visible through it](../../../assets/images/examples/window-opacity.png){ .screenshot loading=lazy width=399 }
 
 ### Effects
 
@@ -220,13 +229,13 @@ Support for each effect depends on the desktop. An effect the backend does not p
 MainWindow.Effects := #['Dark': true];
 ```
 
-![A window with a dark title bar](../../../assets/images/examples/window-effect-dark.png){ .screenshot loading=lazy }
+![A window with a dark title bar](../../../assets/images/examples/window-effect-dark.png){ .screenshot loading=lazy width=360 }
 
 ```topaz
 MainWindow.Effects := #['Backdrop': true, 'Dark': true];
 ```
 
-![A window with a dark title bar showing the desktop backdrop material](../../../assets/images/examples/window-effect-backdrop.png){ .screenshot loading=lazy }
+![A window with a dark title bar showing the desktop backdrop material](../../../assets/images/examples/window-effect-backdrop.png){ .screenshot loading=lazy width=359 }
 
 Read the property to see every effect at once:
 

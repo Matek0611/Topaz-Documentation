@@ -1,4 +1,5 @@
 ---
+description: Arithmetic operators and how operand types affect the result.
 icon: material/multiplication
 tags:
     - Operations

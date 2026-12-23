@@ -1,4 +1,5 @@
 ---
+description: Share one command between menus, buttons and shortcuts.
 tags:
     - Standard Library
     - Core Library

@@ -1,6 +1,8 @@
 ---
+description: The C time.h functions for clocks and calendar time.
 tags:
     - Standard Library
+    - Preinstalled Packages
     - Native Bindings
 ---
 
@@ -9,12 +11,8 @@ tags:
 The C `time.h` functions.
 
 ```topaz
-use StdC.Time(...);
+use StdC.Time(*);
 ```
-
-Requires a 64-bit target.
-
-The signatures below are copied from the package source. See [StdC](index.md) for conventions that apply to every module.
 
 ## Functions
 

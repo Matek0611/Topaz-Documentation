@@ -1,4 +1,5 @@
 ---
+description: Registers are typed scratch values that exist only inside an assembly block or function.
 icon: material/memory
 tags:
     - Language Reference

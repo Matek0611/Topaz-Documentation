@@ -1,4 +1,5 @@
 ---
+description: synchronized executes a statement or block while holding the interpreter VM's synchronization lock.
 icon: material/lock-outline
 tags:
     - Language Reference

@@ -1,4 +1,5 @@
 ---
+description: Check assumptions, inspect values and measure how long code takes.
 tags:
     - Standard Library
     - Core Library
@@ -90,6 +91,13 @@ The output is `1234`, `3`, and `false`. `WithField` adds context without modifyi
 |---|---|
 | Inspect the value's type | `IsEnum(Value)` tests for an enum. `TypeDisplayName(Value)` obtains a descriptive type label. |
 | Inspect component metadata | `GetPropertyAttributes` returns metadata for a named property. `HasHandler` checks whether a named event has a handler. |
+| Read a public field | `GetFieldValue(Value, Name)` raises if the component has no public field with that name. |
+| Work with methods | `GetMethodNames(Value)`, `GetMethodAttributes(Value, Name)` and `CallMethod(Value, Name, Argument)`. `CallMethod` works with methods that take one argument. |
+| Connect an event | `SetEventHandler(Value, Event, Handler)` replaces the handlers of an event. Pass `nil` to remove them. A handler with an unsuitable signature raises. |
+| Create a component | `CreateInstance(Type)` calls the constructor without arguments. |
+| Find a module member | `GetFunction(Module, Name)` and `GetModuleType(Module, Name)` return the function or type itself. |
+| Read declaration hints | `HasHint(Function, Name)` and `HintMessage(Function, Name)` read attributes such as `@Deprecated`. `HintMessage` raises if the hint is absent. |
+| Read compiled code | `GetFunctionCode(Function)` returns the bytecode listing of a function, or the generated code of a native function or kernel. |
 | Inspect a loaded module | `GetModuleMembers(Module)` returns strings in the form `kind\|name\|detail`. Overloaded functions can produce multiple entries, with a signature in the detail field. |
 | List names by category | `GetModuleFunctions`, `GetModuleVariables`, `GetModuleConstants`, and `GetModuleTypes` take a module name and return names rather than detailed records. |
 
@@ -101,6 +109,39 @@ PrintLine(GetModuleMembers('Core.Collections').Size());
 ```
 
 The output is `true` followed by `0`. The first module exports functions, while [Core.Collections](../index.md#corecollections) is registered without public members.
+
+### Example: call a method by name
+
+```topaz
+use Core.Reflection(CreateInstance, GetFieldValue, CallMethod, HintMessage);
+
+type Greeter = component
+  public var Greeting: String;
+
+  constructor();
+    Self.Greeting := 'Hello';
+  end;
+
+  public method Greet(Name: String): String;
+    Result := Self.Greeting + ', ' + Name;
+  end;
+end;
+
+@Deprecated('Use Greeter')
+function OldGreet();
+end;
+
+var Instance := CreateInstance(Greeter);
+PrintLine(GetFieldValue(Instance, 'Greeting'));
+PrintLine(CallMethod(Instance, 'Greet', 'Ada'));
+PrintLine(HintMessage(OldGreet, 'deprecated'));
+```
+
+```text
+Hello
+Hello, Ada
+Use Greeter
+```
 
 ## Intercept a function or method
 

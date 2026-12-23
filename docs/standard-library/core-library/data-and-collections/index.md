@@ -1,4 +1,5 @@
 ---
+description: Sequences, structured text formats, calendar values and saved settings.
 icon: material/database-outline
 tags:
     - Standard Library

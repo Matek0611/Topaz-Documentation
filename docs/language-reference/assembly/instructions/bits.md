@@ -1,4 +1,5 @@
 ---
+description: Logic, shifts, and bit counting on w and x registers.
 icon: material/matrix
 tags:
     - Language Reference

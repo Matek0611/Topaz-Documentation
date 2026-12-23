@@ -1,4 +1,5 @@
 ---
+description: Create maps that associate keys with values, and read and change their entries.
 icon: material/book-settings-outline
 tags:
     - Build-in Type

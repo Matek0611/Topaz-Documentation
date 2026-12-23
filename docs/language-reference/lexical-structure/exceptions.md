@@ -1,4 +1,5 @@
 ---
+description: Use an exception handler to recover from an operation that failed.
 icon: material/alert-circle-outline
 tags:
     - Language Reference

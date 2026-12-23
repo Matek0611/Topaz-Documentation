@@ -1,4 +1,5 @@
 ---
+description: Declare event types and assign anonymous functions to them.
 icon: material/lightning-bolt-outline
 tags:
     - COP

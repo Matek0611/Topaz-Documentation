@@ -1,4 +1,5 @@
 ---
+description: Instructions that read, change and write shared data as one step.
 icon: material/lock
 tags:
     - Language Reference

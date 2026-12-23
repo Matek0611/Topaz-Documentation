@@ -1,4 +1,5 @@
 ---
+description: Core.Language analyzes Topaz source text for editors and other developer tools.
 tags:
     - Standard Library
     - Core Library
@@ -35,6 +36,7 @@ These are editor-facing functions. Do not assume that all of them use the diagno
 | `Complete(Text, Line, Column): array of String` | Returns context-aware completion records. Use it instead of `Keywords()` when symbols and members should be suggested as well. |
 | `Format(Text, Width): String` | Returns formatted source text without running it. |
 | `Members(Text): array of String` | Lists the declarations in the text with their members. Each entry is `depth\|line\|kind\|name\|signature`, with a zero-based line. Use it for a structure view. |
+| `Resolve(Text, Line, Name): array of String` | Finds the declaration of `Name` as seen from a line. Returns the file, line and column. The file is empty when the declaration is in the same text. |
 | `Provide(Path, Text)` | Makes the analysis read `Text` instead of the file at `Path`, for unsaved editor buffers. Pass an empty text to remove it. It does not affect what a running program imports. |
 
 ## Edit portable assembly

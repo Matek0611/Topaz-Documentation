@@ -1,4 +1,5 @@
 ---
+description: The bundled REST package builds local HTTP and HTTPS APIs on top of Core.HTTP.
 icon: material/api
 tags:
     - Standard Library

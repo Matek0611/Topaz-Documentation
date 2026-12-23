@@ -1,4 +1,5 @@
 ---
+description: "Assembly has two forms: an inline asm block among Topaz statements, and a whole assembly function marked with @Assembly."
 icon: material/function-variant
 tags:
     - Language Reference

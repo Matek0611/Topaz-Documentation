@@ -1,4 +1,5 @@
 ---
+description: Topaz is a composition-oriented language with explicit type annotations and runtime dispatch.
 icon: material/file-document-multiple-outline
 tags:
     - Language Reference

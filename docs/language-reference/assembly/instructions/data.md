@@ -1,4 +1,5 @@
 ---
+description: Instructions that move values between registers, variables and the private stack.
 icon: material/swap-horizontal
 tags:
     - Language Reference

@@ -1,4 +1,5 @@
 ---
+description: Core.Encoding converts text to and from Base64, hexadecimal, percent-encoded URL values, and escaped HTML.
 tags:
     - Standard Library
     - Core Library

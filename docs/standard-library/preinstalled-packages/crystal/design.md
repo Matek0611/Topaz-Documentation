@@ -1,4 +1,5 @@
 ---
+description: Crystal.Design defines Topaz features that Crystal controls compose.
 tags:
     - Standard Library
     - GUI
@@ -44,7 +45,7 @@ Read-write name of an action in a form action list. Setting this property is not
 
 ## `EventSource` feature
 
-Shares callback wiring across controls. The composing component supplies the backing control and callback fields. The callbacks use `ControlEvent`, an argument-free function type.
+Shares callback wiring across controls. The composing component supplies the backing control and callback fields. The callbacks use `ControlEvent`, a function type with one [`EventArgs`](forms.md#eventargs) parameter. A function without parameters is accepted as well.
 
 ### `EventSource.BindAction(Action)`
 
@@ -53,6 +54,18 @@ Set `OnClick` to call the supplied action's `Execute()` method. Also copy `Enabl
 ### `EventSource.WireClick()` and `EventSource.WireEvents()`
 
 Attach handlers to the backing control. `WireClick` installs the bridge from the backing control's `Click` event to `OnClick`. `WireEvents` installs bridges for other interactions such as double-click, mouse, keyboard, and focus events. These methods are for components that wire up their own backing controls. For an existing `CrystalButton`, assign its `OnClick` callback rather than replacing activation wiring.
+
+## `ExtendedControl` feature
+
+Adds the callbacks `OnMouseMove`, `OnChar`, `OnShow`, `OnHide` and `OnDragEnd`. A component that includes the feature calls `WireMoreEvents()` in its constructor.
+
+## `AnnotatedControl` feature
+
+Adds the `Tag` property, which stores any text your program wants to keep with a control, and the `OnResize` callback. A component that includes the feature calls `WireAnnotated()` in its constructor.
+
+## `ThemedControl` feature
+
+Adds the `Colors` settings, which replace colors of the theme for one control. A value of `0` follows the theme.
 
 ## `LayoutHost` feature
 

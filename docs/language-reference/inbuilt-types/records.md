@@ -1,4 +1,5 @@
 ---
+description: Records store named fields together. Choose a record for a value whose shape is known, such as a point or a fixed layout expected by an external interface.
 icon: material/card-bulleted-outline
 tags:
     - Build-in Type

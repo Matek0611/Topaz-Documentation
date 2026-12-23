@@ -1,7 +1,0 @@
-arrange:
-  - index
-  - appkit
-  - crystal
-  - rest
-  - unittest
-  - native-bindings

@@ -1,4 +1,5 @@
 ---
+description: Use this reference to look up Topaz syntax, runtime behavior, and built-in APIs.
 icon: material/book-open-page-variant
 tags:
     - Language Reference

@@ -1,0 +1,18 @@
+nav:
+  - index.md
+  - automatic-type.md
+  - booleans.md
+  - characters.md
+  - signed-integers.md
+  - unsigned-integers.md
+  - floating-point-numbers.md
+  - strings.md
+  - arrays.md
+  - maps.md
+  - ranges.md
+  - records.md
+  - enums.md
+  - pointers.md
+  - tasks.md
+  - type-holder.md
+  - "*"

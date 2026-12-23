@@ -1,4 +1,5 @@
 ---
+description: "Calling a function marked @Async schedules its body and returns a task."
 icon: material/format-list-bulleted-type
 tags:
     - Build-in Type

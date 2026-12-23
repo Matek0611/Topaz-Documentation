@@ -1,4 +1,5 @@
 ---
+description: Topaz supports line and block comments.
 icon: material/comment-multiple-outline
 tags:
     - Lexical Structure

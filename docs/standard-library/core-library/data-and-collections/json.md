@@ -1,4 +1,5 @@
 ---
+description: Use Core.Json.Document when you need to parse a document once, navigate its structure, and make several changes.
 icon: material/code-json
 tags:
     - Standard Library

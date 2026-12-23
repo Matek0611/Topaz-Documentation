@@ -1,0 +1,11 @@
+nav:
+  - index.md
+  - data-and-collections
+  - text-and-encoding
+  - files-streams-and-console
+  - math-and-computing
+  - networking-and-security
+  - graphical-user-interface
+  - operating-system-services
+  - diagnostics-and-development-tools
+  - "*"

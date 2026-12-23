@@ -1,4 +1,5 @@
 ---
+description: Call Topaz or assembly functions, call methods, and create objects.
 icon: material/phone-forward
 tags:
     - Language Reference

@@ -1,4 +1,5 @@
 ---
+description: Slots that can hold values of different types at run time.
 icon: material/auto-mode
 tags:
     - Build-in Type

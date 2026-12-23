@@ -1,4 +1,5 @@
 ---
+description: Convert a value to another type.
 icon: material/cached
 tags:
     - Operations

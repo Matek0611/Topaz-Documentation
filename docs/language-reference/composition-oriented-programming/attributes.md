@@ -1,4 +1,5 @@
 ---
+description: Declare attributes and use them to add metadata to declarations.
 icon: material/at
 tags:
     - COP

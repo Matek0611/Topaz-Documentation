@@ -1,4 +1,5 @@
 ---
+description: Every instruction of Portable Topaz Assembly, by group.
 icon: material/format-list-bulleted
 tags:
     - Language Reference

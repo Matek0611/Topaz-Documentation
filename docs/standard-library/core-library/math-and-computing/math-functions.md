@@ -1,4 +1,5 @@
 ---
+description: Rounding, powers, trigonometry and other mathematical functions.
 tags:
     - Standard Library
     - Core Library

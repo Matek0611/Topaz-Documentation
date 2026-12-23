@@ -1,4 +1,5 @@
 ---
+description: Print text and read input in a console program.
 tags:
     - Standard Library
     - Core Library

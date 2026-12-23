@@ -1,4 +1,5 @@
 ---
+description: Start with a script that prints one line, then build a console program that accepts input and a desktop program that reacts to a button click.
 title: Get started
 hide:
     - navigation
@@ -239,8 +240,8 @@ App.Run();
 Run `counter.tpz` the same way as the other scripts. A window titled **Click counter** displays **Clicks: 0**. Select **Add one** twice and the label should show **Clicks: 2**. The click handler updates the existing label rather than creating a new one. Restarting the program resets the counter because the value is stored only in memory.
 
 <div class="screenshot-row" markdown>
-![The Click counter window before any clicks, showing "Clicks: 0" above an "Add one" button](assets/images/examples/counter-initial.png){ .screenshot loading=lazy }
-![The Click counter window after two clicks, showing "Clicks: 2"](assets/images/examples/counter-clicked.png){ .screenshot loading=lazy }
+![The Click counter window before any clicks, showing "Clicks: 0" above an "Add one" button](assets/images/examples/counter-initial.png){ .screenshot loading=lazy width=360 }
+![The Click counter window after two clicks, showing "Clicks: 2"](assets/images/examples/counter-clicked.png){ .screenshot loading=lazy width=360 }
 </div>
 *The counter on launch (left) and after selecting **Add one** twice (right).*
 

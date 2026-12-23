@@ -1,4 +1,5 @@
 ---
+description: Unsigned integer types, their widths and ranges.
 icon: material/numeric
 tags:
     - Build-in Type

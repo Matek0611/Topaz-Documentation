@@ -1,4 +1,5 @@
 ---
+description: Toolbars, ribbons and status bars.
 tags:
     - Standard Library
     - GUI
@@ -21,7 +22,7 @@ Import from `Crystal.Toolbars`. Each builder returns a `ToolBarItem`, so you can
 | `LabelPosition`, `Dense`, `IconSize`, `Dock` | Configure the presentation. Keep these separate from an item's `Enabled` and `Visible` state. |
 | `Activate(Item)`, `Clear()` | Request activation or remove all items. Use `Clear()` before rebuilding the bar from a new set of commands. |
 
-Assign an argument-free `OnClick` on a `ToolBarItem` for its own command. Set `Hint` for supplemental help and use `Enabled` if the command is temporarily unavailable.
+Assign `OnClick` on a `ToolBarItem` for its own command. Set `Hint` for supplemental help and use `Enabled` if the command is temporarily unavailable.
 
 ## `CrystalStatusBar`
 
@@ -40,7 +41,7 @@ Import from `Crystal.Status`. A status bar can contain several parts. Set a part
 
 Import from `Crystal.Ribbon`. Build the hierarchy in order: ribbon, page, group, then items. `Ribbon.AddPage(Name): RibbonPage` creates a page. `RibbonPage.AddGroup(Name): RibbonGroup` creates a group on that page.
 
-`RibbonGroup` has `AddButton(Caption)`, `AddLargeButton(Caption)`, `AddCheckBox(Caption[, Checked])`, `AddDropDown(Caption)`, and `AddSeparator()`. These return a `RibbonItem`. Attach an argument-free `OnClick` to a command item. Use `Add(Item)` to add an item you already configured. Read the current zero-based page index through `Ribbon.PageIndex` or call `SelectPage(Index)` to switch pages. `ClearPages()` removes the page collection when rebuilding the ribbon.
+`RibbonGroup` has `AddButton(Caption)`, `AddLargeButton(Caption)`, `AddCheckBox(Caption[, Checked])`, `AddDropDown(Caption)`, and `AddSeparator()`. These return a `RibbonItem`. Attach an `OnClick` to a command item. Use `Add(Item)` to add an item you already configured. Read the current zero-based page index through `Ribbon.PageIndex` or call `SelectPage(Index)` to switch pages. `ClearPages()` removes the page collection when rebuilding the ribbon.
 
 ### Example: build a ribbon page
 
@@ -64,5 +65,5 @@ Application.Run();
 
 Select **Lublin** on the **Trips** page to print `Selected Lublin`. The ribbon owns the visual item. The application still decides what the command does.
 
-![A "Trip planner" window with a ribbon showing the Trips page, a Lublin button, and a Destinations group](../../../assets/images/examples/crystal-ribbon.png){ .screenshot loading=lazy }
+![A "Trip planner" window with a ribbon showing the Trips page, a Lublin button, and a Destinations group](../../../assets/images/examples/crystal-ribbon.png){ .screenshot loading=lazy width=360 }
 

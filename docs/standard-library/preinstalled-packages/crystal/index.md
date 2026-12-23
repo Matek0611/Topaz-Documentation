@@ -1,4 +1,5 @@
 ---
+description: Higher-level desktop controls for Core.GUI applications.
 icon: material/diamond-stone
 tags:
     - Standard Library
@@ -16,6 +17,10 @@ Crystal adds higher-level desktop controls to [Core.GUI](../../core-library/grap
 | Display and edit form values | [Form controls](form-controls.md) covers labels, text boxes, checkboxes, lists, dropdowns, sliders, and page containers. |
 | Expose commands and status | [Toolbars, status bars, and ribbons](command-surfaces.md) covers the container and item APIs. |
 | Edit documents, inspect data, or arrange a workspace | [Editors, data views, and docking](editors-and-views.md) covers both editor types, item and grid views, the property grid, and the docking model. |
+| Show a context menu or a hint | [Context menus and hints](menus-and-hints.md) covers `CrystalContextMenu` and `RichHint`. |
+| Ask for a file, color, font or answer | [Dialogs](dialogs.md) covers the dialog components. |
+| Show pictures and video | [Pictures and video](media.md) covers `CrystalGraphicView`, `CrystalVideoView` and playback actions. |
+| Connect events to methods | [Forms and event handlers](forms.md) covers `@Handles`, `BindHandlers` and `EventArgs`. |
 | Share control settings and inspectable metadata | [Design features](design.md) covers feature members and the component root. |
 | Draw the title bar yourself | [Title bar](title-bar.md) covers `CrystalTitleBar`. |
 | Show a program running in a terminal | [Terminal](terminal.md) covers `CrystalTerminal`. |
@@ -31,6 +36,9 @@ Crystal components use Topaz's desktop backends. They do not remove the need for
 | Build forms and menus | `Buttons`, `Boxes`, `Menus`, `Hints`, `Sliders`, `Status` |
 | Organize application commands and panels | `Toolbars`, `Ribbon`, `Docking`, `Gallery` |
 | Present and edit data or documents | `Views`, `Editor`, `Documents`, `RichText`, `RichLayout` |
+| Show pictures and media | `Images`, `VideoViews`, `Media` |
+| Ask the user | `Dialogs` |
+| Connect events to methods | `Forms` |
 | Share styling, resources, or layout logic | `Themes`, `Resources`, `Design`, `Attributes`, `Math` |
 | Window chrome, terminals and startup | `TitleBar`, `Terminal`, `Splash` |
 | Show desktop notifications with actions, input, or progress | [`Toasts`](toasts.md) |
@@ -56,7 +64,7 @@ Application.Run();
 
 The window displays a button labeled **Refresh**. The label does not attach an action. Register a click handler when the button should update application state. This example requires a working desktop backend.
 
-![A "Crystal example" window containing a single button labeled Refresh](../../../assets/images/examples/crystal-button.png){ .screenshot loading=lazy }
+![A "Crystal example" window containing a single button labeled Refresh](../../../assets/images/examples/crystal-button.png){ .screenshot loading=lazy width=360 }
 
 
 ### `CrystalButton.New(Caption: String): CrystalButton`
@@ -81,7 +89,7 @@ Set `Toggle` to make activation flip the `Checked` value. Read `Checked` for the
 
 ### `CrystalButton.Activate()`
 
-Run the button's activation behavior. If enabled and configured as a toggle, update `Checked` before invoking the argument-free `OnClick` callback, if assigned. This method returns no value.
+Run the button's activation behavior. If enabled and configured as a toggle, update `Checked` before invoking the `OnClick` callback, if assigned. This method returns no value.
 
 ### `CrystalButton.SetGraphic(Graphic)`
 

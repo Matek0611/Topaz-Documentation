@@ -1,4 +1,5 @@
 ---
+description: The interpreter accepts a bytecode optimization level from 0 to 4.
 icon: material/speedometer
 tags:
     - Language Reference

@@ -1,4 +1,5 @@
 ---
+description: Core.GUI.TrayIcon adds an entry to the Windows notification area, the macOS menu bar, or a Linux desktop tray.
 tags:
     - Standard Library
     - Core Library

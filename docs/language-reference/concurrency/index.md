@@ -1,4 +1,5 @@
 ---
+description: Topaz can run functions asynchronously using the interpreter's task pool.
 icon: material/source-branch
 tags:
     - Language Reference

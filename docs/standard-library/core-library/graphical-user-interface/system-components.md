@@ -1,4 +1,5 @@
 ---
+description: Labels, buttons, inputs, lists and other native desktop controls.
 tags:
     - Standard Library
     - Core Library
@@ -100,7 +101,7 @@ App.Run();
 
 The window shows a heading, a text box, a combo box with **Warszawa** selected, a checked check box, a slider at 60, a progress bar at 40, and a **Save trip** button. Appearance follows the host desktop theme.
 
-![A "Trip form" window with a heading, text box, combo box, check box, slider, progress bar and Save trip button](../../../assets/images/examples/gui-form.png){ .screenshot loading=lazy }
+![A "Trip form" window with a heading, text box, combo box, check box, slider, progress bar and Save trip button](../../../assets/images/examples/gui-form.png){ .screenshot loading=lazy width=420 }
 
 
 ## List and tree models
@@ -135,7 +136,7 @@ Contacts.SetCell(ContactId, CityColumn, 'Siedlce');
 
 Attach `Contacts` to a window to display the row. Its second cell shows **Siedlce**. Keep the ID returned by `AddRow()` if a later command will edit that contact.
 
-![A ListView in a "Contacts" window with Name and City columns and one row: Zofia Wiśniewska, Siedlce](../../../assets/images/examples/gui-listview.png){ .screenshot loading=lazy }
+![A ListView in a "Contacts" window with Name and City columns and one row: Zofia Wiśniewska, Siedlce](../../../assets/images/examples/gui-listview.png){ .screenshot loading=lazy width=360 }
 
 
 ## Status and command bars

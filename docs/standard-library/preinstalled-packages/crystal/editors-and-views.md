@@ -1,4 +1,5 @@
 ---
+description: Text editors, grids, trees and other data views.
 tags:
     - Standard Library
     - GUI
@@ -59,7 +60,7 @@ PrintLine(Routes.GetCell(1, 0), ' -> ', Routes.GetCell(1, 1));
 
 The output is `Warszawa -> Łuków`. Attach `Routes` to a window to display the grid.
 
-![A "Routes" window with a GridView showing From and To in the first row and Warszawa and Łuków in the second](../../../assets/images/examples/crystal-gridview.png){ .screenshot loading=lazy }
+![A "Routes" window with a GridView showing From and To in the first row and Warszawa and Łuków in the second](../../../assets/images/examples/crystal-gridview.png){ .screenshot loading=lazy width=360 }
 
 
 ### `PropertyGrid`

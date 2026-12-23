@@ -1,6 +1,8 @@
 ---
+description: "Topaz helpers for raw memory: allocation, pointer arithmetic and typed reads and writes."
 tags:
     - Standard Library
+    - Preinstalled Packages
     - Native Bindings
 ---
 
@@ -9,12 +11,8 @@ tags:
 Topaz helpers for raw memory: allocation, pointer arithmetic and typed reads and writes. Access is unchecked.
 
 ```topaz
-use StdC.Memory(...);
+use StdC.Memory(*);
 ```
-
-Requires a 64-bit target.
-
-The signatures below are copied from the package source. See [StdC](index.md) for conventions that apply to every module.
 
 ## Example: Allocate a block and use it as two integers
 

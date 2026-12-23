@@ -1,4 +1,5 @@
 ---
+description: Components are concrete types. A component can compose features and declare fields, methods, properties, constructors, destructors, and operator overloads.
 icon: material/tag-multiple-outline
 tags:
     - COP

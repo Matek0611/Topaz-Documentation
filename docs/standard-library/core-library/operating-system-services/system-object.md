@@ -1,4 +1,5 @@
 ---
+description: The System object, which is available without an import.
 tags:
     - Standard Library
     - Core Library

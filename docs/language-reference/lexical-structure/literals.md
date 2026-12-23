@@ -1,4 +1,5 @@
 ---
+description: How to write integer, floating-point, text, array and map values in source code.
 icon: material/text-recognition
 tags:
     - Lexical Structure

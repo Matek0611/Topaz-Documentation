@@ -1,8 +1,11 @@
 ---
+description: Download the Topaz interpreter for Windows, Linux or macOS, and read about its license and languages.
 title: Download
 hide:
   - toc
   - navigation
+tags:
+    - Releases
 ---
 
 # Download Topaz

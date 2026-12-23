@@ -1,4 +1,5 @@
 ---
+description: The Topaz extension adds syntax highlighting, bracket matching, auto-indent, snippets, and a basic outline to VS Code.
 title: Visual Studio Code
 tags:
     - Editor Extensions
@@ -26,7 +27,7 @@ Open Settings and search for `@ext:Matek0611.topaz`. Set only the paths that VS 
 | `topaz.useLanguageServer` | Enabled by default. Turn it off for syntax-only editing without the language server. |
 | `topaz.packageSet` | A [package set](../packages/index.md#package-sets), a `.zip` file or a folder. It is passed to the interpreter as `--package-set`. |
 | `topaz.packageSources` | Extra folders that [tpm](../packages/tpm.md) searches when it installs a package. |
-| `topaz.tpmPath` | Path to `tpm.tpz`. When empty, the extension looks in `tools/tpm` of the Topaz folder, next to the interpreter, and in a trusted workspace. |
+| `topaz.tpmPath` | Path to the `main.tpz` file of tpm. When empty, the extension looks in `tools/tpm` of the Topaz folder, next to the interpreter, and in a trusted workspace. |
 | `topaz.messageLanguage` | `en`, `pl`, or `auto`. Defaults to `en`. |
 | `topaz.indentWidth` | Formatter indent width. Defaults to two spaces. |
 

@@ -1,4 +1,5 @@
 ---
+description: Operators that combine values into expressions.
 icon: material/calculator-variant-outline
 tags:
     - Language Reference

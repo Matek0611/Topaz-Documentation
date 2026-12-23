@@ -1,4 +1,5 @@
 ---
+description: Ordinary strings, enhanced strings, escapes and interpolation.
 icon: material/text
 tags:
     - Lexical Structure

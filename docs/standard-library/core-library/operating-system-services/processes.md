@@ -1,4 +1,5 @@
 ---
+description: Core.OS.Process launches an executable with an argument array.
 tags:
     - Standard Library
     - Core Library

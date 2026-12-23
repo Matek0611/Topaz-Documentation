@@ -1,4 +1,5 @@
 ---
+description: Crystal buttons, boxes and sliders for forms.
 tags:
     - Standard Library
     - GUI
@@ -17,7 +18,7 @@ Import form components from `Crystal.Buttons`, `Crystal.Boxes`, or `Crystal.Slid
 | `CrystalLabel` | `Align`, `Tone`, `Theme` | Set label alignment and appearance. Use the same theme as related controls for a consistent look. |
 | `CrystalTextBox` | `Text: String`, `Placeholder: String` | `Text` is the current editor value. The placeholder is a hint, not a starting value. |
 | `CrystalTextBox` | `Multiline`, `Password: Boolean` | Allow several lines or mask the displayed characters. Reading `Text` still returns the entered text. |
-| `CrystalTextBox` | `OnChange` | Called without arguments on input. Read the updated `Text` from the textbox. Assigning `Text` is not a request to simulate user input. |
+| `CrystalTextBox` | `OnChange` | Runs on input. Read the updated `Text` from the textbox. Assigning `Text` is not a request to simulate user input. |
 
 ## Buttons and Boolean choices
 
@@ -57,7 +58,7 @@ Cities.Select(-1);
 
 The callback runs twice. The first line is `1: Warszawa`. The second starts with `-1:` and has no city name. No window is needed to exercise this selection logic.
 
-![A "Cities" window with a CrystalListBox listing Siedlce, Warszawa and Łuków, with Warszawa selected](../../../assets/images/examples/crystal-listbox.png){ .screenshot loading=lazy }
+![A "Cities" window with a CrystalListBox listing Siedlce, Warszawa and Łuków, with Warszawa selected](../../../assets/images/examples/crystal-listbox.png){ .screenshot loading=lazy width=360 }
 
 
 ## `CrystalSlider`

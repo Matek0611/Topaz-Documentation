@@ -1,4 +1,5 @@
 ---
+description: Information about the host system, command-line arguments and processes.
 icon: material/cog-outline
 tags:
     - Standard Library

@@ -1,0 +1,9 @@
+nav:
+  - index.md
+  - get-started.md
+  - download.md
+  - language-reference
+  - standard-library
+  - tools
+  - blog
+  - "*"

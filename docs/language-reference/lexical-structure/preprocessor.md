@@ -1,4 +1,5 @@
 ---
+description: The preprocessor selects and expands source before normal parsing.
 icon: material/filter-cog-outline
 tags:
     - Lexical Structure

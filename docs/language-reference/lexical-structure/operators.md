@@ -1,4 +1,5 @@
 ---
+description: The operator symbols that the lexer recognizes.
 icon: material/plus-minus
 tags:
     - Lexical Structure

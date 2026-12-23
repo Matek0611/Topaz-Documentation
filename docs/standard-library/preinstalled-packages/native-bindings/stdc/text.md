@@ -1,6 +1,8 @@
 ---
+description: Topaz helpers that convert between Topaz strings and null-terminated C text.
 tags:
     - Standard Library
+    - Preinstalled Packages
     - Native Bindings
 ---
 
@@ -9,12 +11,8 @@ tags:
 Topaz helpers that convert between Topaz strings and null-terminated C text.
 
 ```topaz
-use StdC.Text(...);
+use StdC.Text(*);
 ```
-
-Requires a 64-bit target.
-
-The signatures below are copied from the package source. See [StdC](index.md) for conventions that apply to every module.
 
 ## Example: Round-trip UTF-8 text through C memory
 

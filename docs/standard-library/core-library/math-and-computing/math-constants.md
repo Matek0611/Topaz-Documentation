@@ -1,4 +1,5 @@
 ---
+description: Mathematical constants and the predicates for special values.
 tags:
     - Standard Library
     - Core Library

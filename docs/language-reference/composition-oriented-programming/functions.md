@@ -1,4 +1,5 @@
 ---
+description: Declare functions, parameters, default values and result types.
 icon: material/function
 tags:
     - COP

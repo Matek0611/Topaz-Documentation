@@ -1,4 +1,5 @@
 ---
+description: Resizable byte arrays and exact decimal numbers.
 tags:
     - Standard Library
     - Core Library

@@ -1,4 +1,5 @@
 ---
+description: Topaz AppKit is a package of application helpers, not Apple's AppKit framework.
 icon: material/application-cog-outline
 tags:
     - Standard Library
@@ -45,9 +46,51 @@ The handler prints `report.txt`. Keep the subscription token so you can unregist
 
 Use [Core.Storage](../core-library/data-and-collections/storage.md) when you need to address several application identifiers explicitly. Neither API is a credential store.
 
+| Function | Contract |
+|---|---|
+| `Configure(Name)` | Selects the application whose settings are used. |
+| `GetText(Key[, Default]): String`, `SetText(Key, Value): Boolean` | Read and write text. |
+| `GetInt(Key, Default): Integer`, `SetInt(Key, Value): Boolean` | Read and write a whole number. |
+| `GetBool(Key, Default): Boolean`, `SetBool(Key, Value): Boolean` | Read and write a Boolean. |
+| `GetList(Key): array of String`, `SetList(Key, Items): Boolean` | Read and write a list. Empty items are skipped. |
+| `FilePath(): String` | Returns the path of the settings file. |
+
+## I18n: translate the interface
+
+`I18n` keeps English text in the source and takes other languages from `<code>.po` files. It saves the chosen language with `Settings` and publishes a `language` event when it changes.
+
+```topaz
+use AppKit.I18n(T, TN, Fmt, Language);
+
+PrintLine(Language());
+PrintLine(T('app.open', 'Open'));
+PrintLine(Fmt(TN('app.files', '{0} file', '{0} files', 3), '3'));
+```
+
+```text
+en
+Open
+3 files
+```
+
+| Function | Contract |
+|---|---|
+| `Configure(Folder)` | Sets the folder with the catalogs. |
+| `Init()` | Restores the saved language. The first time, uses the language of the operating system if there is a catalog for it. |
+| `SetLanguage(Code): Boolean` | Switches the language. Returns `false` if the catalog can't be loaded. |
+| `Language(): String` | Returns `en`, `custom` or the code of the catalog. |
+| `T(Id, Default): String` | Translates a text. Returns the default when there is no translation or its placeholders differ. |
+| `TN(Id, Singular, Plural, Count): String` | Translates a text that depends on a number. |
+| `Fmt(Text[, A0, A1, A2]): String` | Replaces `{0}`, `{1}` and `{2}`. |
+| `LoadCustom(Path): Boolean` | Loads and activates a translation from a `.po` or `.json` file. |
+| `CustomPath()`, `CustomName()` | Return the file and the name of the custom translation. |
+| `CatalogSize(): Integer` | Returns the number of entries in the active catalog. |
+
+See [Core.Localization](../core-library/text-and-encoding/localization.md) for the catalog format.
+
 ## Log: inspect recent lines
 
-`SetLevel(Level)` sets a threshold using `debug`, `info`, `warn`, or `error`. `Warn(Text)` logs at warning level and `Fail(Text)` uses the error level. `Count()` reports the number of retained lines. `Line(Index)` uses a zero-based index and returns empty text when the index is outside the buffer. The buffer keeps at most 2,000 lines.
+`SetLevel(Level)` sets a threshold using `debug`, `info`, `warn`, or `error`. `Debug(Text)`, `Info(Text)`, `Warn(Text)` and `Fail(Text)` log at a fixed level, where `Fail` uses the error level. `Write(Level, Text)` takes the level as text. `Count()` reports the number of retained lines. `Line(Index)` uses a zero-based index and returns empty text when the index is outside the buffer. The buffer keeps at most 2,000 lines.
 
 ```topaz
 use AppKit.Log(SetLevel, Info, Warn, Count);

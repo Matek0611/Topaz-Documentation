@@ -1,6 +1,8 @@
 ---
+description: "The C stdlib.h functions: allocation, number conversion, sorting, searching and environment access."
 tags:
     - Standard Library
+    - Preinstalled Packages
     - Native Bindings
 ---
 
@@ -9,12 +11,8 @@ tags:
 The C `stdlib.h` functions: allocation, number conversion, sorting, searching and environment access.
 
 ```topaz
-use StdC.StdLib(...);
+use StdC.StdLib(*);
 ```
-
-Requires a 64-bit target.
-
-The signatures below are copied from the package source. See [StdC](index.md) for conventions that apply to every module.
 
 ## Example: Convert text and take an absolute value
 

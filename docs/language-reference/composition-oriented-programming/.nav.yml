@@ -1,0 +1,9 @@
+nav:
+  - index.md
+  - functions.md
+  - components.md
+  - features.md
+  - properties.md
+  - events.md
+  - attributes.md
+  - "*"

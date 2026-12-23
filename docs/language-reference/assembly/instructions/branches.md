@@ -1,4 +1,5 @@
 ---
+description: Labels, comparisons and jumps that control the flow of an assembly block.
 icon: material/source-branch
 tags:
     - Language Reference

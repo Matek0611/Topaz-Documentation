@@ -1,4 +1,5 @@
 ---
+description: Operators that combine Boolean values.
 icon: material/ampersand
 tags:
     - Operations

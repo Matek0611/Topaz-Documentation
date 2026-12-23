@@ -1,4 +1,5 @@
 ---
+description: Features define reusable behavior and the fields that behavior needs.
 icon: material/tag-text-outline
 tags:
     - COP

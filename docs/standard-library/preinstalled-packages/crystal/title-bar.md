@@ -1,8 +1,8 @@
 ---
+description: A title bar that can hold controls.
 tags:
     - Standard Library
     - GUI
-status: new
 ---
 
 # Crystal Title Bar

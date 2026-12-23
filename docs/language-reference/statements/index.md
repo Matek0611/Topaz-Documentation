@@ -1,4 +1,5 @@
 ---
+description: Statements that perform actions and control the flow of a program.
 icon: material/code-braces
 tags:
     - Language Reference

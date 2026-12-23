@@ -1,0 +1,8 @@
+nav:
+  - index.md
+  - appkit.md
+  - crystal
+  - rest.md
+  - unittest
+  - native-bindings
+  - "*"

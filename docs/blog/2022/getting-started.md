@@ -1,6 +1,8 @@
 ---
 date: 2022-05-29
-description: First notes.
+description: Why I started building a new programming language.
+tags:
+    - Releases
 ---
 
 # Getting Started

@@ -1,4 +1,5 @@
 ---
+description: Character types, literals and conversions.
 icon: material/format-text-variant
 tags:
     - Build-in Type

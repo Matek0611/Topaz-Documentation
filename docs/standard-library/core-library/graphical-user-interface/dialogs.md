@@ -1,4 +1,5 @@
 ---
+description: Show messages, ask questions and let people choose files, colors and fonts.
 tags:
     - Standard Library
     - Core Library
@@ -67,3 +68,5 @@ Use `Owner` when a dialog must be associated with an existing window. `OwnerPare
   ]
 }
 :::
+
+For dialogs that keep their settings and check the answer, see [Crystal.Dialogs](../../preinstalled-packages/crystal/dialogs.md).

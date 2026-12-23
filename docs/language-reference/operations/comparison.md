@@ -1,4 +1,5 @@
 ---
+description: Operators that compare two values.
 icon: material/less-than-or-equal
 tags:
     - Operations

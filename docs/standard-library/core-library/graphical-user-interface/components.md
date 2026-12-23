@@ -1,4 +1,5 @@
 ---
+description: Lay out controls in panels and scroll views.
 tags:
     - Standard Library
     - Core Library
@@ -30,7 +31,7 @@ App.Run();
 
 The window displays a **Ready** label in a panel with padding. Use direct properties for individual changes and `Update` with a property map to configure related settings together. Attach children to the container responsible for their layout rather than relying on construction order to make them appear.
 
-![A window titled "Component layout" with a padded "Ready" label](../../../assets/images/examples/gui-component-layout.png){ .screenshot loading=lazy }
+![A window titled "Component layout" with a padded "Ready" label](../../../assets/images/examples/gui-component-layout.png){ .screenshot loading=lazy width=360 }
 
 
 ## Shared members
@@ -129,7 +130,7 @@ With the default `'block'` display, children stack vertically in the order you a
 Content.Update(#['Padding': 12, 'Width': '100%', 'Height': '100%']);
 ```
 
-![A window with two labels, a button that keeps its own width, and a last label stacked vertically](../../../assets/images/examples/layout-block.png){ .screenshot loading=lazy }
+![A window with two labels, a button that keeps its own width, and a last label stacked vertically](../../../assets/images/examples/layout-block.png){ .screenshot loading=lazy width=440 }
 
 #### Flex row
 
@@ -141,7 +142,7 @@ Content.Update(#['Display': 'flex', 'FlexDirection': 'row',
 Middle.Update(#['FlexGrow': 1]);
 ```
 
-![A row of three buttons: a narrow Fixed button, a wide Grows button filling the spare width, and another narrow Fixed button](../../../assets/images/examples/layout-flexrow.png){ .screenshot loading=lazy }
+![A row of three buttons: a narrow Fixed button, a wide Grows button filling the spare width, and another narrow Fixed button](../../../assets/images/examples/layout-flexrow.png){ .screenshot loading=lazy width=440 }
 
 By default the children also stretch to the height of the row. In the screenshot, each button is as tall as the panel.
 
@@ -154,7 +155,7 @@ Content.Update(#['Display': 'flex', 'FlexDirection': 'column',
   'Padding': 12, 'Gap': 8, 'Width': '100%', 'Height': '100%']);
 ```
 
-![A column with a Title label, a full-width text box and a full-width Save button](../../../assets/images/examples/layout-flexcol.png){ .screenshot loading=lazy }
+![A column with a Title label, a full-width text box and a full-width Save button](../../../assets/images/examples/layout-flexcol.png){ .screenshot loading=lazy width=440 }
 
 #### Grid
 
@@ -165,7 +166,7 @@ Content.Update(#['Display': 'grid', 'GridColumns': '100 1fr',
   'Padding': 12, 'Gap': 8, 'Width': '100%', 'Height': '100%']);
 ```
 
-![A form with a Name, City and Phone label in a fixed-width left column and a text box for each in the wide right column](../../../assets/images/examples/layout-grid.png){ .screenshot loading=lazy }
+![A form with a Name, City and Phone label in a fixed-width left column and a text box for each in the wide right column](../../../assets/images/examples/layout-grid.png){ .screenshot loading=lazy width=440 }
 
 #### Hidden children
 
@@ -177,7 +178,7 @@ Content.Update(#['Display': 'flex', 'FlexDirection': 'column',
 Hidden.Update(#['Display': 'none']);
 ```
 
-![A window showing two labels one under the other, with no empty space where the hidden label would be](../../../assets/images/examples/layout-none.png){ .screenshot loading=lazy }
+![A window showing two labels one under the other, with no empty space where the hidden label would be](../../../assets/images/examples/layout-none.png){ .screenshot loading=lazy width=440 }
 
 #### Nested containers
 
@@ -196,7 +197,7 @@ Content.AddChild(Bar);
 Content.AddChild(Form);
 ```
 
-![A window with an Open and Save button row above a two-column form with Name and City fields](../../../assets/images/examples/layout-nested.png){ .screenshot loading=lazy }
+![A window with an Open and Save button row above a two-column form with Name and City fields](../../../assets/images/examples/layout-nested.png){ .screenshot loading=lazy width=440 }
 
 ## Scrollbars
 
@@ -215,7 +216,7 @@ Scrollbars follow the WinUI 3 interaction model, so they are not drawn permanent
 
 The screenshots below were taken with the pointer over the scrollbar, so the bar is revealed and expanded. Each shows 20 rows in a 140-pixel-high viewport, with only six rows visible at a time.
 
-![A window whose ScrollView shows the default expanded scrollbar with a gray thumb, arrow buttons and a light track](../../../assets/images/examples/scrollbar-default.png){ .screenshot loading=lazy }
+![A window whose ScrollView shows the default expanded scrollbar with a gray thumb, arrow buttons and a light track](../../../assets/images/examples/scrollbar-default.png){ .screenshot loading=lazy width=357 }
 
 | Key for `Update` or `Retrieve` | Accepted values for `Update` |
 |---|---|
@@ -250,7 +251,7 @@ MainWindow.Show();
 App.Run();
 ```
 
-![The same ScrollView with a 12-pixel scrollbar using a blue thumb and a pale blue track](../../../assets/images/examples/scrollbar-custom.png){ .screenshot loading=lazy }
+![The same ScrollView with a 12-pixel scrollbar using a blue thumb and a pale blue track](../../../assets/images/examples/scrollbar-custom.png){ .screenshot loading=lazy width=357 }
 
 Call `View.Update(...)` again to change the settings at runtime. Use `View.Update(#['ScrollbarWidth': 'none'])` to hide the bars without disabling scrolling. To restore the defaults, use `View.Update(#['ScrollBars': true, 'ScrollbarWidth': 'auto', 'ScrollbarColor': 'auto'])`.
 
@@ -262,7 +263,7 @@ Pass a pixel size to `ScrollbarWidth` for a bar thicker than the default, for ex
 View.Update(#['ScrollbarWidth': 24]);
 ```
 
-![A ScrollView with a 24-pixel scrollbar, noticeably wider than the default, with a large gray thumb and arrow buttons](../../../assets/images/examples/scrollbar-wide.png){ .screenshot loading=lazy }
+![A ScrollView with a 24-pixel scrollbar, noticeably wider than the default, with a large gray thumb and arrow buttons](../../../assets/images/examples/scrollbar-wide.png){ .screenshot loading=lazy width=357 }
 
 ### Thin and hidden scrollbars
 
@@ -272,7 +273,7 @@ Set `ScrollbarWidth` to `'thin'` for a narrower bar, for example in a dense list
 View.Update(#['ScrollbarWidth': 'thin']);
 ```
 
-![A ScrollView with the thin scrollbar setting, revealed while the pointer is over it](../../../assets/images/examples/scrollbar-thin.png){ .screenshot loading=lazy }
+![A ScrollView with the thin scrollbar setting, revealed while the pointer is over it](../../../assets/images/examples/scrollbar-thin.png){ .screenshot loading=lazy width=357 }
 
 Set it to `'none'` to remove the bars while keeping the mouse wheel and touch scrolling. With the pointer over the same area, no bar appears.
 
@@ -280,4 +281,4 @@ Set it to `'none'` to remove the bars while keeping the mouse wheel and touch sc
 View.Update(#['ScrollbarWidth': 'none']);
 ```
 
-![A ScrollView with scrollbars hidden: the content overflows but no bar is shown even with the pointer over it](../../../assets/images/examples/scrollbar-none.png){ .screenshot loading=lazy }
+![A ScrollView with scrollbars hidden: the content overflows but no bar is shown even with the pointer over it](../../../assets/images/examples/scrollbar-none.png){ .screenshot loading=lazy width=357 }

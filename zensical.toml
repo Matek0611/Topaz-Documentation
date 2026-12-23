@@ -155,7 +155,7 @@ github.name = "GitHub"
 new = "Recently added"
 
 [project.plugins]
-"awesome-pages" = {}
+"awesome-nav" = { logs = { no_matches = "info" } }
 "git-revision-date-localized" = { type = "date", locale = "en", fallback_to_build_date = true }
 
 [project.plugins.macros]

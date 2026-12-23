@@ -1,4 +1,5 @@
 ---
+description: Core.HTTP serves local tools that need an HTTP or HTTPS endpoint.
 tags:
     - Standard Library
     - Core Library

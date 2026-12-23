@@ -1,4 +1,5 @@
 ---
+description: Core.Streams provides byte streams, UTF-8 text readers and writers, and lazy sequence operations.
 tags:
     - Standard Library
     - Core Library

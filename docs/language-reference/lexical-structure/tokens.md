@@ -1,4 +1,5 @@
 ---
+description: The lexer separates source text into identifiers, keywords, literals, operators, and punctuation.
 icon: material/symbol
 tags:
     - Lexical Structure

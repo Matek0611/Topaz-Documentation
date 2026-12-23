@@ -1,4 +1,5 @@
 ---
+description: The types that hold the results of a search.
 tags:
     - Standard Library
     - Core Library

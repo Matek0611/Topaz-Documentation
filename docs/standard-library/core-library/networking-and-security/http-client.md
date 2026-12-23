@@ -1,4 +1,5 @@
 ---
+description: Use Core.Net to send HTTP requests or save a response to a local file.
 tags:
     - Standard Library
     - Core Library

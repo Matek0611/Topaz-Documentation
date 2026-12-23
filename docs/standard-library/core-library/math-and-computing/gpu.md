@@ -1,4 +1,5 @@
 ---
+description: "Topaz provides small vector and matrix operations through Core.GPU and compute kernels through the @Kernel attribute."
 tags:
     - Standard Library
     - Core Library

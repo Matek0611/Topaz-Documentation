@@ -1,6 +1,8 @@
 ---
 date: 2024-04-16
-description: Massive overhaul of the language codebase.
+description: The interpreter moves from a stack machine to register-based bytecode.
+tags:
+    - Releases
 ---
 
 # Structural Changes

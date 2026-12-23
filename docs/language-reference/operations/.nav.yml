@@ -1,0 +1,9 @@
+nav:
+  - index.md
+  - arithmetic.md
+  - comparison.md
+  - logical.md
+  - bitwise.md
+  - nil-operators.md
+  - typecasting.md
+  - "*"

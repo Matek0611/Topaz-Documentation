@@ -21,7 +21,7 @@ Put documentation for programs and file formats (interpreter command line, termi
 
 ## Tags and status markers
 
-Every page declares `tags:` in its front matter. Use the canonical names below; do not invent variants such as `COP` or `Build-in Type`.
+Every page declares `tags:` in its front matter. Use the canonical names below. Do not invent variants such as `COP` or `Build-in Type`.
 
 | Kind | Tags |
 |---|---|
@@ -29,8 +29,8 @@ Every page declares `tags:` in its front matter. Use the canonical names below; 
 | Topic | `Lexical Structure`, `Operations`, `Built-in Type`, `Composition-Oriented Programming`, `Concurrency`, `Runtime`, `GUI`, `IO`, `Math`, `Networking`, `RegEx`, `Packages`, `Localization`, and similar short nouns |
 | Status | `Planned` (not implemented yet), `Experimental`, `Partial Support`, `Parse-only`, `Deprecated` |
 
-Add a status tag whenever a page documents something that is unfinished, and explain the limit in the page with an admonition (`!!! warning "Not implemented yet"`, `!!! note "Experimental"`). Use `status: new` in the front matter of a newly added page.
+Add a status tag whenever a page documents something that is unfinished, and explain the limit in the page with an admonition (`!!! warning "Not implemented yet"`, `!!! note "Experimental"`).
 
 ## Language Reference layout
 
-Put syntax and type references under `docs/language-reference/`, grouped by topic directory. Keep an `index.md` in each browsable section to introduce its scope and link to the detailed pages; use the adjacent `.pages` file to order pages and topic directories in the sidebar. Add cross-links where a feature spans sections, such as async function declarations and task types. Document platform limits in the relevant API page and summarize only important backend requirements in the compatibility tables. Do not infer platform support from source availability or a successful import.
+Put syntax and type references under `docs/language-reference/`, grouped by topic directory. Keep an `index.md` in each browsable section to introduce its scope and link to the detailed pages. Use the adjacent `.nav.yml` file to order pages and topic directories in the sidebar. Add cross-links where a feature spans sections, such as async function declarations and task types. Document platform limits in the relevant API page and summarize only important backend requirements in the compatibility tables. Do not infer platform support from source availability or a successful import.

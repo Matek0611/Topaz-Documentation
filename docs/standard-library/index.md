@@ -1,4 +1,5 @@
 ---
+description: The modules built into the interpreter and the packages that come with it.
 icon: material/bookshelf
 tags:
     - Standard Library

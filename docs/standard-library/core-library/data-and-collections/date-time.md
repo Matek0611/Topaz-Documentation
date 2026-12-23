@@ -1,4 +1,5 @@
 ---
+description: Work with dates, local clock time, time zones and durations.
 tags:
     - Standard Library
     - Core Library

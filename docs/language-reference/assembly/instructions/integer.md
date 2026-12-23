@@ -1,4 +1,5 @@
 ---
+description: Integer arithmetic on 32-bit and 64-bit registers.
 icon: material/calculator
 tags:
     - Language Reference

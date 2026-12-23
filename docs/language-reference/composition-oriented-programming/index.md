@@ -1,4 +1,5 @@
 ---
+description: Topaz composes behavior through concrete components and reusable features instead of relying on class inheritance.
 icon: material/puzzle-outline
 tags:
     - Language Reference

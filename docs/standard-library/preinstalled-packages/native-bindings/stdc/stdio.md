@@ -1,6 +1,8 @@
 ---
+description: The C stdio.h functions, including the variadic printf family.
 tags:
     - Standard Library
+    - Preinstalled Packages
     - Native Bindings
 ---
 
@@ -9,12 +11,8 @@ tags:
 The C `stdio.h` functions, including the variadic `printf` family.
 
 ```topaz
-use StdC.Stdio(...);
+use StdC.Stdio(*);
 ```
-
-Requires a 64-bit target.
-
-The signatures below are copied from the package source. See [StdC](index.md) for conventions that apply to every module.
 
 ## Constants
 

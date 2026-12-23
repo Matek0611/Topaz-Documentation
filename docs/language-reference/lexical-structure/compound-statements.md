@@ -1,4 +1,5 @@
 ---
+description: Group statements and declarations into blocks.
 icon: material/graph-outline
 tags:
     - Lexical Structure

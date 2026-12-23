@@ -1,4 +1,5 @@
 ---
+description: Process values one at a time with lazy sequences.
 icon: material/view-list-outline
 tags:
     - Standard Library

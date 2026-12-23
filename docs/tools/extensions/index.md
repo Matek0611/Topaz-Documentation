@@ -1,4 +1,5 @@
 ---
+description: Use a Topaz editor extension to highlight code, start scripts from the editor, and get feedback as you type.
 title: Extensions
 tags:
     - Editor Extensions

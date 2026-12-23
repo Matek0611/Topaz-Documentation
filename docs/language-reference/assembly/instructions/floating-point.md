@@ -1,4 +1,5 @@
 ---
+description: Arithmetic on s (Single) and d (Double) registers.
 icon: material/decimal
 tags:
     - Language Reference

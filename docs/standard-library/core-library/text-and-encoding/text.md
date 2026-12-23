@@ -1,4 +1,5 @@
 ---
+description: Normalize, search, split and join text.
 tags:
     - Standard Library
     - Core Library

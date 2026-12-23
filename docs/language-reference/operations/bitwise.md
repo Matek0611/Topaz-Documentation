@@ -1,4 +1,5 @@
 ---
+description: Operators that combine, flip and shift bits.
 icon: material/gate-xor
 tags:
     - Operations

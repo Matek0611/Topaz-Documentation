@@ -1,4 +1,5 @@
 ---
+description: Show desktop notifications with replies and progress.
 tags:
     - Standard Library
     - GUI

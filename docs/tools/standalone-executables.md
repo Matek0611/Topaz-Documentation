@@ -4,7 +4,6 @@ description: Build a program and the packages it uses into one executable.
 tags:
     - Tools
     - Packages
-status: new
 ---
 
 # Standalone executables
@@ -76,4 +75,4 @@ A `console` project produces a plain executable on every system.
 
 A macOS `.app` built on macOS is signed for local use unless `sign` names an identity. It is not notarized. Other executables are signed only by your signing command.
 
-The [Visual IDE](visual-ide.md) edits these settings in its project options.
+The [Visual IDE](visual-ide/index.md) edits these settings in its project options.

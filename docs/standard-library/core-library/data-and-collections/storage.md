@@ -1,4 +1,5 @@
 ---
+description: Core.Storage keeps small string preferences in a per-application file.
 tags:
     - Standard Library
     - Core Library

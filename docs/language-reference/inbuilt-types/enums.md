@@ -1,4 +1,5 @@
 ---
+description: Declare types with named integer values.
 icon: material/format-list-group
 tags:
     - Build-in Type

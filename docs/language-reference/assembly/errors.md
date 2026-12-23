@@ -1,4 +1,5 @@
 ---
+description: Error messages of the Topaz assembler, what they mean and how to fix them.
 icon: material/alert-circle
 tags:
     - Language Reference

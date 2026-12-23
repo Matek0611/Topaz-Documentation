@@ -1,0 +1,11 @@
+title: Portable Assembly
+nav:
+  - index.md
+  - quick-start.md
+  - blocks-and-functions.md
+  - registers.md
+  - operands.md
+  - instructions
+  - performance.md
+  - errors.md
+  - "*"

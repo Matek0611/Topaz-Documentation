@@ -1,4 +1,5 @@
 ---
+description: Use Core.IO for small UTF-8 text files and filesystem operations.
 tags:
     - Standard Library
     - Core Library

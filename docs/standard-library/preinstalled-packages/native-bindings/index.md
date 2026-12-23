@@ -1,7 +1,10 @@
 ---
+description: The native-binding packages let Topaz code call operating-system and C library functions directly, without writing a native extension.
 icon: material/power-plug-outline
 tags:
     - Standard Library
+    - Preinstalled Packages
+    - Native Bindings
 ---
 
 # Native Bindings
@@ -23,6 +26,8 @@ Run scripts that use them with the package folder on the path:
 ```powershell
 topaz -p packages script.tpz
 ```
+
+Each package page lists the declarations of its modules. Their names and behavior follow the documentation of the operating system.
 
 ## Choose a package
 

@@ -17,7 +17,7 @@ An installed Topaz is one folder. Pages in this documentation give paths relativ
 |---|---|
 | `bin` | The `topaz` interpreter, `topaz-lsp` and the `topazlib` library for [embedding](../language-reference/extending-and-embedding.md). |
 | `packages` | The [preinstalled packages](../standard-library/preinstalled-packages/index.md). This is the default packages directory. |
-| `tools` | Tools written in Topaz, such as the [Visual IDE](visual-ide.md) in `tools/tvide`. |
+| `tools` | Tools written in Topaz, such as the [Visual IDE](visual-ide/index.md) in `tools/tvide`. |
 | `stubs` | Interpreters for other systems, used to [build executables](standalone-executables.md#build-for-another-system). |
 | `tests` | Test scripts for the interpreter. |
 | `lang` | Message translations. |
@@ -34,7 +34,7 @@ In the source checkout this folder is called `release`.
 
     Edit, run, and debug in a text-mode IDE with tabs, a messages panel, and a bytecode debugger.
 
--   :material-application-brackets-outline: __[Visual IDE](visual-ide.md)__
+-   :material-application-brackets-outline: __[Visual IDE](visual-ide/index.md)__
 
     Edit code, design windows, and debug in a graphical IDE.
 
@@ -71,6 +71,8 @@ In the source checkout this folder is called `release`.
 | `.tpz` | Topaz source: a script or a module. Save as UTF-8 without a byte-order mark. |
 | `.tpk` | Package manifest, always named `package.tpk`. See [Manifest reference](packages/manifest.md). |
 | `.tpkg` | Package archive made by [tpm](packages/tpm.md). A zip file with one package folder. |
+| `.tpzw` | Window design of the [Visual IDE](visual-ide/window-designer.md). |
+| `.tpzproj` | Project settings. See [Project files](standalone-executables.md#project-files). |
 | `.po`, `.pot` | Translation files and templates. See [Localization](localization.md). |
 
 For editor integrations, see [Extensions](extensions/index.md).

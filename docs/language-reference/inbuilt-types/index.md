@@ -1,4 +1,5 @@
 ---
+description: Every type built into Topaz, with its values, operations and conversions.
 icon: material/code-brackets
 tags:
     - Language Reference

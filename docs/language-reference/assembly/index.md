@@ -1,4 +1,5 @@
 ---
+description: Portable Topaz Assembly is a small, ARM64-flavored instruction set that you can write directly inside a Topaz program.
 title: Portable Assembly
 icon: material/chip
 tags:

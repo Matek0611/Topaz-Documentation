@@ -1,4 +1,5 @@
 ---
+description: Use a type as a value at run time.
 icon: material/information-box-outline
 tags:
     - Build-in Type

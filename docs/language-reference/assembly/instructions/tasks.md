@@ -1,4 +1,5 @@
 ---
+description: Instructions that produce values from a generator and wait for tasks.
 icon: material/timer-sand
 tags:
     - Language Reference

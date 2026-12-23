@@ -1,4 +1,5 @@
 ---
+description: The reserved words of Topaz.
 icon: material/key
 tags:
     - Lexical Structure

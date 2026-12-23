@@ -1,4 +1,5 @@
 ---
+description: Bulk instructions that work on many array elements at once.
 icon: material/content-copy
 tags:
     - Language Reference

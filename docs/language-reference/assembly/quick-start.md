@@ -1,4 +1,5 @@
 ---
+description: Sum an array with an inline assembly block, then write a complete assembly function.
 icon: material/rocket-launch
 tags:
     - Language Reference

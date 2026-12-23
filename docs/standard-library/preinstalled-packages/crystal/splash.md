@@ -1,8 +1,8 @@
 ---
+description: Show the application icon while the program loads.
 tags:
     - Standard Library
     - GUI
-status: new
 ---
 
 # Crystal Splash Screen

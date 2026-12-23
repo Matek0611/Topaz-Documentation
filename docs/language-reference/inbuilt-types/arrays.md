@@ -1,4 +1,5 @@
 ---
+description: Create, index and change dynamically sized arrays.
 icon: material/view-list-outline
 tags:
     - Build-in Type

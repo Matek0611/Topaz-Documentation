@@ -1,4 +1,5 @@
 ---
+description: These modules talk to other programs over a network, secure that traffic and produce random or protected values.
 icon: material/shield-lock-outline
 tags:
     - Standard Library

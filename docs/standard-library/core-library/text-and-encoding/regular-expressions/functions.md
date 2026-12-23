@@ -1,4 +1,5 @@
 ---
+description: Test, search, replace and split text with a pattern.
 tags:
     - Standard Library
     - Core Library

@@ -1,0 +1,11 @@
+nav:
+  - index.md
+  - command-line.md
+  - terminal-ide.md
+  - visual-ide
+  - standalone-executables.md
+  - packages
+  - localization.md
+  - language-server.md
+  - extensions
+  - "*"

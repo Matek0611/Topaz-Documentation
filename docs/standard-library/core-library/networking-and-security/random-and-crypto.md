@@ -1,4 +1,5 @@
 ---
+description: Use Core.Random.RandomGenerator for repeatable simulations or tests.
 tags:
     - Standard Library
     - Core Library

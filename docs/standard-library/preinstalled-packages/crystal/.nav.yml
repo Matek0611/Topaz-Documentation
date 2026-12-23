@@ -1,0 +1,16 @@
+title: Crystal
+nav:
+  - index.md
+  - form-controls.md
+  - command-surfaces.md
+  - menus-and-hints.md
+  - editors-and-views.md
+  - dialogs.md
+  - media.md
+  - forms.md
+  - design.md
+  - title-bar.md
+  - terminal.md
+  - splash.md
+  - toasts.md
+  - "*"

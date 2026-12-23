@@ -1,4 +1,5 @@
 ---
+description: The Topaz plugin adds highlighting, bracket matching, commenting, live templates, and file templates to IntelliJ IDEA.
 title: IntelliJ IDEA
 tags:
     - Editor Extensions
@@ -35,7 +36,7 @@ Open **Settings > Languages & Frameworks > Topaz**. Set the interpreter path to 
 
 Empty executable paths use `TOPAZ_HOME`, then the `bin` folder of a Topaz folder in a trusted project or up to three parent directories (in a source checkout that folder is `release`), then `PATH`. By default, the packages directory sits alongside the executable's directory, as in `packages` beside `bin` in the Topaz folder.
 
-To use a [package set](../packages/index.md#package-sets), enter it in **Package set**. Run configurations pass it to the interpreter as `--package-set`. Set **tpm.tpz** to the path of the [tpm](../packages/tpm.md) script when the plugin cannot find it.
+To use a [package set](../packages/index.md#package-sets), enter it in **Package set**. Run configurations pass it to the interpreter as `--package-set`. Set **Package manager (tpm main.tpz)** to the `main.tpz` file of [tpm](../packages/tpm.md) when the plugin cannot find it.
 
 The **Topaz Packages** tool window, on the right side, shows the installed packages and uses `tpm` to install and remove them.
 

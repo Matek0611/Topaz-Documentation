@@ -1,4 +1,5 @@
 ---
+description: Search, cut, match, encode and translate text.
 icon: material/format-text
 tags:
     - Standard Library

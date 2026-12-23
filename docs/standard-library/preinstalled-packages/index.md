@@ -1,4 +1,5 @@
 ---
+description: Preinstalled packages are source modules shipped alongside the interpreter rather than built-in Core modules.
 icon: material/package-variant-closed
 tags:
     - Standard Library

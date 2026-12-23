@@ -1,4 +1,5 @@
 ---
+description: Core.TUI is the built-in terminal drawing, input, and control module.
 icon: material/console
 tags:
     - Standard Library

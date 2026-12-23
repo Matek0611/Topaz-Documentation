@@ -1,4 +1,5 @@
 ---
+description: Programs read data from files, move bytes through streams and talk to a person through the console or a terminal screen.
 icon: material/folder-open-outline
 tags:
     - Standard Library
