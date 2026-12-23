@@ -25,11 +25,38 @@ Options come first. The first argument that is not an option is the script file,
 | Run inline code | `topaz -c "PrintLine(6 * 7);"` | Runs the text and prints `42`. |
 | Start an interactive session | `topaz -i` | Prints the version banner, then prompts with `>>> `. |
 | Open the terminal IDE | `topaz --tui` | See [Terminal IDE](terminal-ide.md). |
-| Run a program folder | `topaz release/tools/tvide` | Runs `main.tpz` in that folder. |
+| Run a program folder | `topaz -m myapp` | Runs `main.tpz` in that folder. See [Run programs and bundled tools](#run-programs-and-bundled-tools). |
+| Run a bundled tool | `topaz -m tpm list` | Runs a [tool that ships with Topaz](#run-programs-and-bundled-tools) from any folder. |
 | Build an executable | `topaz --build=hello.tpz` | See [Standalone executables](standalone-executables.md). |
 | Show the version or help | `topaz --version`, `topaz --help` | Prints the text and exits. |
 
 Running `topaz` without a file or inline code prints the version banner and returns.
+
+### Run programs and bundled tools
+
+A *program* is a `.tpz` file, or a folder that holds a `main.tpz` file. You can name it directly or with `-m` (`--module`). Both forms work the same way, and everything after the name is passed to the program:
+
+```powershell
+topaz -m report.tpz sales.csv
+```
+
+When the name is a relative path and nothing by that name exists in the current folder, the interpreter looks for it in two more places:
+
+1. the [Topaz folder](index.md#the-topaz-folder), which is the folder above `bin`
+2. the `tools` folder inside it
+
+This is why the bundled tools and tests run from any folder:
+
+| Command | Runs |
+|---|---|
+| `topaz -m tpm list` | [tpm](packages/tpm.md), the package manager |
+| `topaz -m tvide` | The [Visual IDE](visual-ide/index.md) |
+| `topaz -m tests` | The test scripts that need no user input |
+| `topaz -m tests language gpu` | Only the named test folders |
+
+A file or folder in the current directory always wins. If you have your own folder called `tests`, `topaz -m tests` runs yours.
+
+The interpreter does not add an extension for you. Write `topaz -m report.tpz`, not `topaz -m report`.
 
 ### Interactive session
 
@@ -58,7 +85,7 @@ PrintLine(X + 1);
 | `-i`, `--interactive` | none | Start the [interactive session](#interactive-session). |
 | `--tui` | none | Start the [terminal IDE](terminal-ide.md). Implies interactive mode. |
 | `-c`, `--code` | source text | Run the given source. With `--tui`, open it in a new editor tab instead. |
-| `-m`, `--module` | file | With `--tui`, open the file in the initial editor tab. |
+| `-m`, `--module` | file or folder | [Run a program](#run-programs-and-bundled-tools). With `--tui`, open the file in the initial editor tab instead. |
 | `-p`, `--packages` | directory | Directory that contains package folders. See [Packages](packages/index.md). |
 | `--package-set` | `.zip` file or folder | Load packages from a [package set](packages/index.md#package-sets). Its packages take precedence over the packages directory. |
 | `-O`, `--optimization-level` | `0`–`4` | Select the bytecode and JIT [optimization level](../language-reference/runtime/optimization.md). |

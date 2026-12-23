@@ -11,10 +11,10 @@ tags:
 `tpm` installs, removes and inspects [Topaz packages](index.md), much like `pip` does for Python. When you install a package it also installs everything the package [requires](manifest.md#requires). `tpm` is a [program folder](../command-line.md) written in Topaz, so pass the folder to the interpreter:
 
 ```powershell
-topaz tools\tpm [options] command [arguments]
+topaz -m tpm [options] command [arguments]
 ```
 
-Paths on this page are relative to the Topaz folder. In the examples, `tpm` stands for `topaz tools\tpm`. Run it without a command to print the help.
+`tpm` lives in `tools/tpm` of the [Topaz folder](../index.md#the-topaz-folder), and [`-m` finds it](../command-line.md#run-programs-and-bundled-tools) from any folder. In the examples, `tpm` stands for `topaz -m tpm`. Run it without a command to print the help.
 
 `tpm` installs into the packages directory of the interpreter, which is the `packages` folder beside `bin`. Use `--packages=DIR` to work on another directory. The examples below use one named `pk`.
 

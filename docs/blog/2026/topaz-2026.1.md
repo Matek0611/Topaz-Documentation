@@ -1,5 +1,5 @@
 ---
-date: 2026-10-01
+date: 2026-12-23
 description: What the first public version of Topaz contains.
 tags:
     - Releases
@@ -7,7 +7,7 @@ tags:
 
 # Topaz *2026.1*
 
-The first public version of Topaz will likely be released in **December 2026**.
+The first public version of Topaz was released on **23 December 2026**.
 
 It includes:
 

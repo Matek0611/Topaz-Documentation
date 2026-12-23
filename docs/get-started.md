@@ -14,7 +14,7 @@ Start with a script that prints one line, then build a console program that acce
 
 ### Download and check the interpreter
 
-Open the [Download page](download.md) and choose a release for your operating system and processor architecture. Extract the release if it is an archive. Open a terminal in the directory containing the executable and check that it starts.
+Open the [Download page](download.md) and choose a release for your operating system and processor architecture. Unpack the archive and keep its folders together, because `topaz` looks for `packages` next to `bin`. Open a terminal in the `bin` folder and check that the interpreter starts.
 
 === "Windows PowerShell"
 

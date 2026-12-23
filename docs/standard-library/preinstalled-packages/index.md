@@ -23,6 +23,8 @@ PrintLine(SubscriberCount('viewer.refresh'));
 
 With no subscriptions, the result is `0`.
 
+The preinstalled packages are versioned together with the interpreter, so the packages of release 2026.1 report version `2026.1`. Check yours with [`topaz -m tpm list`](../../tools/packages/tpm.md).
+
 Terminal drawing and input are provided by the built-in [`Core.TUI`](../core-library/files-streams-and-console/terminal.md) module.
 
 ## Application and desktop libraries

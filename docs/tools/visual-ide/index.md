@@ -25,16 +25,16 @@ Topaz Visual IDE (`tvide`) is a graphical development environment for Topaz. It 
 
 ## Start the IDE
 
-The IDE is in `tools/tvide` in the [Topaz folder](../index.md#the-topaz-folder). Pass that folder to the interpreter:
+The IDE is in `tools/tvide` in the [Topaz folder](../index.md#the-topaz-folder). Start it from any folder with [`-m`](../command-line.md#run-programs-and-bundled-tools):
 
 ```bash
-topaz tools/tvide
+topaz -m tvide
 ```
 
 To open files at the same time, add their paths:
 
 ```bash
-topaz tools/tvide Contacts.tpzproj MainForm.tpzw
+topaz -m tvide Contacts.tpzproj MainForm.tpzw
 ```
 
 The IDE needs a desktop session. For work in a terminal, use the [Terminal IDE](../terminal-ide.md).

@@ -16,6 +16,41 @@ Get the Topaz interpreter for your operating system and CPU architecture. The su
 
 [Latest release :material-arrow-top-right:](https://github.com/Matek0611/Topaz-Interpreter/releases){ .md-button }
 
+## Install
+
+1. Download the archive for your system. It is a `.zip` file for Windows and a `.tar.gz` file for Linux and macOS.
+2. Unpack it. Keep the folders together, because `topaz` looks for `packages` next to `bin`.
+3. Add the `bin` folder to your `PATH`.
+4. Check the installation:
+
+    ```powershell
+    topaz --version
+    ```
+
+The [Topaz folder](tools/index.md#the-topaz-folder) page describes what each folder of the archive holds. Continue with [Get started](get-started.md).
+
+## Build from source
+
+You need the current stable [Lazarus](https://www.lazarus-ide.org/). Clone the [repository](https://github.com/Matek0611/Topaz-Interpreter), then run these commands from its folder:
+
+```powershell
+lazbuild --add-package-link package/topazpkg.lpk
+```
+
+```powershell
+lazbuild -B package/topazpkg.lpk
+```
+
+```powershell
+lazbuild -B interpreter/tpzx/topazx.lpi
+```
+
+```powershell
+lazbuild -B interpreter/tpzlsp/topazlsp.lpi
+```
+
+On macOS, add `--ws=cocoa` to each command. The programs are written to `release/bin`.
+
 ## License
 
 Topaz is open source under the **Apache License 2.0**, except the logo and icons, which are [all rights reserved](https://github.com/Matek0611/Topaz-Interpreter/blob/main/ARTWORK.md). Copyright 2022-2026 Marcin Stefanowicz.

@@ -146,7 +146,7 @@ Use a package set to ship an application together with its dependencies, or to t
 [tpm](tpm.md) installs a package by name, installs everything it requires, and lists, inspects and removes installed packages. It also builds `.tpkg` archives that you can hand to other people.
 
 ```powershell
-topaz tools\tpm install Shout
+topaz -m tpm install Shout
 ```
 
 ## Limits

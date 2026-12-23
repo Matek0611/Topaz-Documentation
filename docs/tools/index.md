@@ -17,12 +17,14 @@ An installed Topaz is one folder. Pages in this documentation give paths relativ
 |---|---|
 | `bin` | The `topaz` interpreter, `topaz-lsp` and the `topazlib` library for [embedding](../language-reference/extending-and-embedding.md). |
 | `packages` | The [preinstalled packages](../standard-library/preinstalled-packages/index.md). This is the default packages directory. |
-| `tools` | Tools written in Topaz, such as the [Visual IDE](visual-ide/index.md) in `tools/tvide`. |
+| `tools` | Tools written in Topaz, such as the [Visual IDE](visual-ide/index.md) in `tools/tvide` and [tpm](packages/tpm.md) in `tools/tpm`. |
 | `stubs` | Interpreters for other systems, used to [build executables](standalone-executables.md#build-for-another-system). |
-| `tests` | Test scripts for the interpreter. |
+| `tests` | Test scripts for the interpreter. Run them with `topaz -m tests`. |
 | `lang` | Message translations. |
 
 In the source checkout this folder is called `release`.
+
+You can [run the tools and tests by name](command-line.md#run-programs-and-bundled-tools) from any folder, for example `topaz -m tvide`.
 
 <div class="grid cards" markdown>
 
